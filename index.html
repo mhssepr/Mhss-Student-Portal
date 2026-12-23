@@ -5,6 +5,7 @@
 <title>MHSS Student Academic Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&family=Abyssinica+SIL&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
 <style>
 :root{--gold:#d4af37;--gold2:#f1d77b;--navy:#101d34;--navy2:#172b4b;--blue:#294c7e;--bg:#0b1425;--surface:rgba(20,35,59,.78);--surface2:rgba(255,255,255,.055);--text:#f5f7fb;--muted:#aab6c9;--line:rgba(255,255,255,.12);--shadow:0 24px 70px rgba(0,0,0,.28);--success:#54c48b;--danger:#ff817b}
 html[data-theme="light"]{--bg:#f2f5fa;--surface:rgba(255,255,255,.9);--surface2:rgba(20,39,70,.045);--text:#18263d;--muted:#65748b;--line:rgba(26,45,75,.12);--shadow:0 20px 55px rgba(22,42,74,.1)}
@@ -146,61 +147,282 @@ html[data-theme="light"] .sidebar{background:rgba(255,255,255,.56)}
 @media(max-width:900px){.portal-layout{grid-template-columns:205px minmax(0,1fr)}.sidebar{padding-left:12px}.portal-main{padding:19px 15px 40px}.payment-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.portal-layout{display:block}.sidebar{display:none}.portal-main{padding:14px 12px 100px}.portal-main .profile-hero{grid-template-columns:auto 1fr;gap:13px;padding:15px;border-radius:18px}.profile-photo-wrap{width:72px;height:72px;border-radius:19px}.profile-photo{border-radius:15px}.profile-info h2{font-size:19px}.profile-meta{font-size:9px;gap:5px 10px}.profile-badge{display:none}.topbar{padding:10px 12px}.brand img{width:37px;height:37px}.brand h1{font-size:11px}.brand p{font-size:8px}.topbar-context{display:none}.top-actions{gap:4px}.icon-btn{height:34px;padding:0 8px;font-size:9px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quick-card{padding:13px;min-height:105px}.view-heading h2{font-size:18px}.profile-grid,.profile-edit-grid,.settings-grid{grid-template-columns:1fr}.payment-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.payment-row{grid-template-columns:minmax(0,1fr) auto;gap:7px}.payment-row .payment-state{grid-column:1/-1;justify-self:start}.mobile-nav{position:fixed;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;left:9px;right:9px;bottom:9px;z-index:50;padding:7px;border:1px solid var(--line);border-radius:18px;background:rgba(10,20,37,.92);backdrop-filter:blur(22px);box-shadow:0 12px 38px rgba(0,0,0,.32);padding-bottom:max(7px,env(safe-area-inset-bottom))}html[data-theme="light"] .mobile-nav{background:rgba(255,255,255,.94)}.mobile-nav .nav-item{display:flex;flex-direction:column;gap:3px;justify-content:center;align-items:center;text-align:center;padding:7px 2px;font-size:8px;border-radius:11px}.mobile-nav .nav-icon{width:24px;height:22px;font-size:12px}.mobile-nav .nav-item.active{box-shadow:inset 0 -2px 0 var(--gold)}.mobile-more-panel{position:fixed;display:none;z-index:49;right:14px;bottom:82px;width:min(230px,calc(100vw - 28px));padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--surface);backdrop-filter:blur(20px);box-shadow:var(--shadow)}.mobile-more-panel.open{display:grid;gap:4px}.mobile-more-panel .nav-item{padding:10px}.attendance-toolbar select{min-width:150px}}
 
+
+/* === Luxury refresh === */
+body,button,select,input{font-family:"Plus Jakarta Sans","Noto Sans Ethiopic",system-ui,sans-serif}
+.ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.topbar{padding:12px clamp(14px,3vw,36px);background:linear-gradient(180deg,rgba(13,24,44,.94),rgba(9,17,32,.86));border-bottom:0;box-shadow:0 1px 0 rgba(212,175,55,.35),0 14px 34px rgba(0,0,0,.22)}
+html[data-theme="light"] .topbar{background:rgba(255,253,248,.93)}
+.brand img{border-radius:50%;box-shadow:0 0 0 1px var(--gold),0 0 0 4px rgba(212,175,55,.14)}
+.greet{display:flex;align-items:center;gap:11px;margin-left:auto;padding:7px 18px 7px 8px;border-radius:99px;border:1px solid rgba(212,175,55,.26);background:rgba(212,175,55,.07);min-width:0}
+.greet strong{display:block;font-size:12.5px;color:var(--text);white-space:nowrap}
+.greet .topbar-context{margin:0;max-width:170px;text-overflow:ellipsis}
+.greet-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,var(--gold2),var(--gold));color:#211a08;flex:none}
+.top-actions{align-items:center}
+.top-actions .icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:38px;height:38px;border-radius:12px}
+.sidebar .nav-item{padding:9px 10px;font-size:12px;border-radius:15px}
+.sidebar .nav-item .nav-icon,.mobile-more-panel .nav-icon{width:36px;height:36px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);color:var(--gold)}
+.nav-item.active{box-shadow:0 10px 24px rgba(212,175,55,.12)}
+.sidebar .nav-item.active .nav-icon{background:linear-gradient(140deg,var(--gold2),var(--gold));border-color:transparent;color:#211a08;box-shadow:0 6px 16px rgba(212,175,55,.35)}
+.mobile-nav .nav-icon{display:grid;place-items:center;background:none}
+.mobile-nav .nav-item.active .nav-icon{background:var(--gold);color:#211a08;border-radius:10px}
+.quick-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.3);color:var(--gold)}
+.quick-icon .ic{width:23px;height:23px}
+.quick-card,.insight-panel{border-radius:22px}
+.quick-card:hover{border-color:var(--gold)}
+html[data-theme="light"] :is(.quick-icon,.sidebar .nav-icon){color:#8a6b12}
+html[data-theme="light"] .nav-item.active .nav-icon{color:#211a08}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:900px){.brand p{display:none}}
+@media(max-width:680px){.topbar{flex-wrap:wrap;align-items:center}.greet{order:3;width:100%;margin:0}}
+
+/* === Header v2 + welcome === */
+.topbar{top:10px;margin:10px clamp(8px,1.6vw,22px) 0;padding:11px 18px;border-radius:22px;border:1px solid transparent;background:linear-gradient(115deg,#0c172b,#172b4b 55%,#0c172b) padding-box,linear-gradient(100deg,#8a6b12,#f6e3a1 30%,#8a6b12 60%,#f1d77b) border-box;box-shadow:0 18px 40px rgba(0,0,0,.32)}
+html[data-theme="light"] .topbar{background:linear-gradient(115deg,#fffdf7,#fbf3da 55%,#fffdf7) padding-box,linear-gradient(100deg,#b8912a,#f1d77b,#b8912a) border-box;box-shadow:0 14px 32px rgba(90,70,20,.14)}
+.brand img{width:48px;height:48px}
+.brand h1{font-weight:800;letter-spacing:0;background:linear-gradient(100deg,#f6e3a1,#d4af37);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="light"] .brand h1{background-image:linear-gradient(100deg,#7a5c0a,#a8851f)}
+.topbar .topbar-context{margin-left:auto;padding:8px 15px;border-radius:99px;border:1px solid rgba(212,175,55,.35);font-size:11px;font-weight:600;color:var(--text)}
+.topbar .topbar-context:empty{border:0}
+.topbar .top-actions{gap:5px;padding:4px;border-radius:16px;background:rgba(127,127,127,.12)}
+.topbar .icon-btn{border-color:transparent}
+.topbar .icon-btn.active{background:linear-gradient(140deg,#f1d77b,#d4af37);color:#211a08}
+.sidebar{top:96px;height:calc(100vh - 96px)}
+.welcome{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-bottom:18px;padding:22px 26px;border-radius:25px;border:1px solid rgba(212,175,55,.35);background:radial-gradient(circle at 92% 0,rgba(212,175,55,.22),transparent 45%),var(--surface);box-shadow:var(--shadow)}
+.w-icon{width:56px;height:56px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(140deg,#f1d77b,#d4af37);color:#211a08}
+.w-icon .ic{width:30px;height:30px}
+.w-text{flex:1;min-width:200px}.w-text strong{font-size:23px;color:var(--text)}.w-text p{margin:5px 0 0;font-size:13px;line-height:1.7;color:var(--muted)}
+.w-clock{text-align:right;font-variant-numeric:tabular-nums}.w-clock b{display:block;font-size:25px;color:var(--gold)}.w-clock span{font-size:12px;color:var(--muted)}
+@media(max-width:680px){.topbar{top:6px;margin:6px 8px 0;padding:10px}.topbar .topbar-context{display:none}.welcome{padding:18px}.w-clock{text-align:left;width:100%}}
+
+/* === Login v5 === */
+#welcome.lg{display:flex;flex-direction:column;align-items:stretch;min-height:100svh;padding:20px clamp(14px,4vw,56px) 32px;background:#070e1d;color:#fff;overflow:hidden;position:relative;isolation:isolate}
+#welcome.lg::before,#welcome.lg::after{display:none}
+.lg-slides{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.lg-slide{position:absolute;inset:0;margin:0;display:flex;gap:4px;opacity:0;transition:opacity 1.8s ease}
+.lg-slide.on{opacity:1}
+.lg-slide img{width:100%;height:100%;min-width:0;object-fit:cover;opacity:.62;transform:scale(1.14);transition:transform 1.8s ease}
+.lg-slide.on img{transform:scale(1);transition:transform 8s cubic-bezier(.2,.6,.3,1)}
+.lg-slide:nth-child(even) img{transform:scale(1)}
+.lg-slide:nth-child(even).on img{transform:scale(1.1)}
+.lg-slide.m-only{display:none}
+.lg-slides::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,14,29,.78),rgba(7,14,29,.12) 55%,rgba(7,14,29,.45)),linear-gradient(0deg,rgba(7,14,29,.7),transparent 40%)}
+.lg-slides::before{content:"";position:absolute;z-index:2;top:-20%;bottom:-20%;width:20%;left:-40%;background:linear-gradient(90deg,transparent,rgba(255,226,140,.18),transparent);transform:skewX(-18deg);pointer-events:none}
+.lg-slides.sweep::before{animation:sweep 1.8s ease}
+.lg-top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lg-brand{display:flex;align-items:center;gap:13px}
+.lg-brand img{width:66px;height:66px;border-radius:50%;background:#fff;padding:3px;border:2px solid #d4af37;object-fit:contain}
+.lg-brand b{display:block;font-size:15px}.lg-brand span{font-size:9px;letter-spacing:.18em;color:#e8c65a;font-weight:800}
+.lg-tools{display:flex;gap:8px}
+.lg-pill{display:flex;padding:3px;gap:3px;border-radius:99px;border:1px solid rgba(212,175,55,.55);background:rgba(7,14,29,.45);backdrop-filter:blur(10px)}
+.lg-pill button{min-width:46px;height:30px;border:0;border-radius:99px;background:transparent;color:inherit;font-weight:800;font-size:12px;display:grid;place-items:center}
+.lg-pill button.active,#welcomeThemeBtn{background:linear-gradient(135deg,#f6e3a1,#d4af37);color:#211a08}
+#welcomeThemeBtn{min-width:34px}
+.lg-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,6vw,90px);align-items:center;width:100%;max-width:1320px;margin:24px auto 0}
+.lg-intro{animation:up .9s ease both;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.lg-intro h1{margin:0;font-size:clamp(28px,3.7vw,54px);line-height:1.45;font-weight:800}
+.lg-intro h1 em{font-style:normal;color:#f1d77b}
+.lg-en{margin:14px 0 0;font:italic 500 clamp(17px,1.8vw,24px)/1.5 Georgia,serif;color:#f6e3a1}
+.lg-lead{margin:18px 0 0;font-size:14px;line-height:1.9;color:#dbe2ef}
+.lg-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:20px 0 0}
+.lg-chips li{padding:7px 14px;border-radius:99px;border:1px solid rgba(212,175,55,.4);background:rgba(7,14,29,.35);font-size:11px;font-weight:700}
+.lg-intro blockquote{margin:22px 0 0;padding-left:14px;border-left:2px solid #d4af37;font-size:12.5px;line-height:1.9;color:#e8edf6;max-width:520px}
+.lg-intro cite{font-style:normal;font-weight:800;color:#f1d77b;white-space:nowrap}
+.lg-show{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
+#slideCap{margin:0;font-size:13px;font-weight:700;color:#f1d77b}
+#slideCap.show{animation:up .9s ease both}
+.lg-nav{display:flex;align-items:center;gap:10px}
+.lg-nav button{border:0;padding:0;background:none;cursor:pointer}
+#slidePause{width:28px;height:28px;border-radius:50%;border:1px solid #d4af37;color:#f1d77b;font-size:9px}
+#slideDots{display:flex;gap:6px}
+#slideDots button{width:20px;height:20px;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)) center/100% 3px no-repeat}
+#slideDots button.on{width:40px;background-image:linear-gradient(#e8c65a,#e8c65a)}
+.lg-card{padding:clamp(22px,2.4vw,34px);border-radius:26px;border:1px solid rgba(246,227,161,.3);background:rgba(10,19,38,.5);backdrop-filter:blur(22px) saturate(130%);-webkit-backdrop-filter:blur(22px) saturate(130%);box-shadow:0 30px 80px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1);animation:up .9s .15s ease both}
+.lg-card h2{margin:0;font-size:25px;color:#fff}
+.lg-card h2::after{content:"";display:block;width:46px;height:3px;margin-top:10px;border-radius:9px;background:linear-gradient(90deg,#f6e3a1,#b8891d)}
+.lg-card .lg-sub{margin:13px 0 8px;font-size:11.5px;line-height:1.8;color:#c9d2e2}
+.lg-field{display:flex;align-items:center;gap:12px;margin-top:13px;padding:9px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);transition:.25s}
+.lg-field:focus-within{border-color:#e8c65a;box-shadow:0 0 0 4px rgba(212,175,55,.18)}
+.lg-field>svg{width:22px;height:22px;flex:none;fill:none;stroke:#f1d77b;stroke-width:1.6}
+.lg-field div{flex:1;min-width:0}
+.lg-field label{display:block;font-size:10.5px;font-weight:700;color:#d9e0ec}
+#welcome.lg .lg-field input{width:100%;height:28px;padding:0;border:0;outline:0;background:transparent;box-shadow:none;color:#fff;font-size:16px}
+#welcome.lg .lg-field input::placeholder{color:#8e9ab2;font-size:13px}
+.lg-eye{width:36px;height:36px;flex:none;border:0;background:transparent;color:#f1d77b;display:grid;place-items:center}
+.lg-eye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
+.lg-eye .slash{display:none}.lg-eye.off .slash{display:block}
+.lg-card .remember{display:flex;align-items:center;gap:9px;margin:14px 2px 0;font-size:12px;cursor:pointer}
+.remember input{width:17px;height:17px;accent-color:#d4af37}
+.lg-btn{width:100%;min-height:52px;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:14px;color:#211a08;font-size:15px;font-weight:800;background:linear-gradient(135deg,#f8e5a0,#d4af37 60%,#b8891d);box-shadow:0 10px 28px rgba(212,175,55,.3);transition:transform .2s}
+.lg-btn:hover{transform:translateY(-2px)}.lg-btn:disabled{opacity:.6;cursor:wait}
+.lg-btn i{font-style:normal}
+.lg-card .login-help{margin:14px 0 0;font-size:10px;line-height:1.8;color:#b9c3d6;text-align:center}
+.lg-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+@keyframes sweep{to{left:130%}}
+html[data-theme="light"] #welcome.lg{background:#fbf6e9;color:#18263d}
+html[data-theme="light"] .lg-slide img{opacity:.35}
+html[data-theme="light"] .lg-slides::after{background:linear-gradient(90deg,rgba(255,251,240,.85),rgba(255,251,240,.3) 55%,rgba(255,251,240,.6))}
+html[data-theme="light"] .lg-intro{text-shadow:none}
+html[data-theme="light"] :is(.lg-intro h1 em,.lg-en,.lg-intro cite,#slideCap,.lg-brand span,#slidePause){color:#7a5c0a}
+html[data-theme="light"] :is(.lg-lead,.lg-intro blockquote,.lg-card h2,.lg-sub,.lg-field label,.login-help){color:#18263d}
+html[data-theme="light"] :is(.lg-chips li,.lg-pill){background:rgba(255,255,255,.7)}
+html[data-theme="light"] .lg-card{background:rgba(255,255,255,.72)}
+html[data-theme="light"] .lg-field{background:#fff;border-color:#d8cda8}
+html[data-theme="light"] #welcome.lg .lg-field input{color:#18263d}
+html[data-theme="light"] :is(.lg-field>svg){stroke:#8a6b12}
+html[data-theme="light"] .lg-eye{color:#8a6b12}
+@media(max-width:860px){
+ #welcome.lg{padding:14px 14px 28px}
+ .lg-slides{height:150vw;bottom:auto;-webkit-mask-image:linear-gradient(#000 65%,transparent);mask-image:linear-gradient(#000 65%,transparent)}
+ .lg-slides::after{background:linear-gradient(rgba(7,14,29,.35),rgba(7,14,29,.55))}
+ .lg-slide .d-only{display:none}.lg-slide.m-only{display:flex}
+ .lg-brand img{width:48px;height:48px}.lg-brand b{font-size:12px}.lg-brand span{font-size:7px}
+ .lg-tools{margin-left:auto}
+ .lg-main{grid-template-columns:minmax(0,1fr);max-width:460px;gap:22px;margin-top:34px}
+ .lg-intro{text-align:center}.lg-intro h1{font-size:27px}
+ .lg-chips,.lg-intro blockquote{display:none}
+ .lg-show{justify-content:center;margin-top:18px}#slideCap{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.lg-slide img{transform:none!important}.lg-slides.sweep::before{animation:none}}
+/* === Login FX: clouds, mouse motion, glow === */
+.lg-slides{inset:-24px;translate:calc(var(--mx,0)*-20px) calc(var(--my,0)*-14px);transition:translate .5s ease-out}
+.lg-clouds{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;translate:calc(var(--mx,0)*34px) calc(var(--my,0)*18px);transition:translate .8s ease-out}
+.lg-clouds i{position:absolute;left:-60%;width:58vw;min-width:420px;height:230px;filter:blur(26px);opacity:.42;background:radial-gradient(closest-side,#fff,transparent) 8% 70%/45% 60% no-repeat,radial-gradient(closest-side,#fff,transparent) 42% 30%/50% 80% no-repeat,radial-gradient(closest-side,#fff6dc,transparent) 80% 65%/55% 65% no-repeat;animation:cloud 55s linear infinite}
+.lg-clouds i:nth-child(1){top:4%;animation-delay:-14s}
+.lg-clouds i:nth-child(2){top:42%;opacity:.16;scale:1.4;animation-duration:80s;animation-delay:-30s}
+.lg-clouds i:nth-child(3){bottom:-60px;opacity:.34;scale:1.2;animation-duration:65s;animation-delay:-48s}
+@keyframes cloud{from{transform:translateX(0)}to{transform:translateX(240vw)}}
+.lg-glow{position:absolute;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(246,213,110,.28),transparent);translate:var(--px,-999px) var(--py,-999px);transition:translate .25s ease-out}
+#welcome.lg .lg-card{animation:up .9s .15s ease backwards,aurora 4.5s 1.1s ease-in-out infinite;transform:perspective(900px) rotateX(calc(var(--my,0)*-3deg)) rotateY(calc(var(--mx,0)*4deg));transition:transform .3s ease-out}
+#welcome.lg .lg-card:focus-within{transform:none}
+@keyframes aurora{0%,100%{box-shadow:0 30px 80px rgba(0,0,0,.4),0 0 18px rgba(212,175,55,.18);border-color:rgba(246,227,161,.3)}50%{box-shadow:0 30px 80px rgba(0,0,0,.4),0 0 55px rgba(212,175,55,.45);border-color:rgba(246,227,161,.8)}}
+#welcome.lg .lg-btn{position:relative;overflow:hidden;border-radius:99px;background:linear-gradient(110deg,#c59a28,#fff1b8 25%,#d4af37 50%,#fff1b8 75%,#c59a28);background-size:220% 100%;animation:flow 4s linear infinite,pulseGold 2.2s ease-in-out infinite}
+#welcome.lg .lg-btn:hover{transform:translateY(-3px) scale(1.02)}
+#welcome.lg .lg-btn i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#1a1405;color:#f6e3a1;transition:translate .25s}
+#welcome.lg .lg-btn:hover i{translate:6px 0}
+@keyframes flow{to{background-position:-220% 0}}
+@keyframes pulseGold{0%,100%{box-shadow:0 8px 24px rgba(212,175,55,.35)}50%{box-shadow:0 8px 44px rgba(246,213,110,.75)}}
+.lg-ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:rgba(255,255,255,.7);pointer-events:none;animation:ripple .7s ease-out forwards}
+@keyframes ripple{to{scale:22;opacity:0}}
+.lg-pill button,#slidePause,.lg-eye,.lg-chips li{transition:box-shadow .25s,translate .25s,background .25s}
+.lg-pill button:hover,#slidePause:hover,.lg-eye:hover,.lg-chips li:hover{translate:0 -2px;box-shadow:0 0 18px rgba(246,213,110,.6)}
+.lg-eye{border-radius:50%}
+@media(prefers-reduced-motion:reduce){.lg-clouds i,#welcome.lg .lg-btn,#welcome.lg .lg-card{animation:none}.lg-glow{display:none}}
+/* === Intro, PIN, success, daily verse, tibeb === */
+.lg-intro blockquote cite{display:block}
+.lg-intro blockquote small{display:block;margin-bottom:4px;font-size:10px;font-weight:800;letter-spacing:.12em;color:#e8c65a}
+#welcome.lg .lg-card{position:relative;overflow:hidden;padding-top:42px;padding-bottom:40px}
+.lg-card::before,.lg-card::after{content:"";position:absolute;left:0;right:0;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16'%3E%3Cpath fill='%237a1f2b' d='M0 0h32v16H0z'/%3E%3Cpath stroke='%23e8c65a' stroke-width='1.2' d='M0 1.5h32M0 14.500h32'/%3E%3Cpath fill='%23e8c65a' d='M8 3l5 5-5 5-5-5z'/%3E%3Cpath fill='%231f7a4c' d='M8 6l2 2-2 2-2-2z'/%3E%3Cpath stroke='%23fff1b8' stroke-width='2' d='M24 4v8m-4-4h8'/%3E%3C/svg%3E") repeat-x}
+.lg-card::before{top:0}.lg-card::after{bottom:0}
+.lg-pinwrap{position:relative;height:36px}
+#welcome.lg .lg-pinwrap input{position:absolute;inset:0;height:100%;opacity:0;z-index:1;cursor:text}
+.lg-pins{position:absolute;inset:4px 0;display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.lg-pins i{display:grid;place-items:center;border-radius:7px;border:1px solid rgba(246,227,161,.35);font:800 13px/1 Inter,sans-serif;font-style:normal;transition:.2s}
+.lg-pins i.full{border-color:#e8c65a;background:rgba(212,175,55,.18);box-shadow:0 0 10px rgba(246,213,110,.45)}
+.lg-pins i.dot::after{content:"";width:8px;height:8px;border-radius:50%;background:#f6d56e;animation:pop .25s ease-out}
+.lg-field:focus-within .lg-pins i.next{border-color:#fff1b8;animation:blink 1s infinite}
+@keyframes pop{from{scale:0}}
+@keyframes blink{50%{box-shadow:0 0 12px rgba(246,213,110,.9)}}
+.lg-splash{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:20px;background:radial-gradient(circle,#172b4b,#050b17 70%);color:#fff;cursor:pointer;transition:opacity .7s,transform .7s}
+.lg-splash.out{opacity:0;transform:scale(1.08);pointer-events:none}
+.lg-ring{position:relative;width:170px;height:170px;display:grid;place-items:center;animation:zoomIn .9s cubic-bezier(.2,.8,.2,1) both}
+.lg-ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent,#d4af37,#fff1b8,transparent 75%);-webkit-mask:radial-gradient(closest-side,transparent 92%,#000 93%);mask:radial-gradient(closest-side,transparent 92%,#000 93%);animation:turn 1.3s linear infinite}
+.lg-ring img{width:136px;height:136px;border-radius:50%;object-fit:contain;background:#fff;padding:6px;box-shadow:0 0 50px rgba(212,175,55,.6)}
+.lg-ring svg{width:110px;height:110px;fill:none;stroke:#f6d56e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.lg-ring svg path{stroke-dasharray:80;stroke-dashoffset:80;animation:draw .7s .35s ease-out forwards}
+.lg-splash b{font-size:19px;color:#f6e3a1;animation:up .8s .35s ease both}
+.lg-splash span{font-size:13px;animation:up .8s .55s ease both}
+@keyframes zoomIn{from{opacity:0;scale:.5}}
+@keyframes turn{to{rotate:1turn}}
+@keyframes draw{to{stroke-dashoffset:0}}
+html[data-theme="light"] .lg-pins i{border-color:#c9b26a;color:#18263d}
+html[data-theme="light"] .lg-intro blockquote small{color:#7a5c0a}
+@media(max-width:860px){.lg-intro blockquote{display:block!important;border:0;padding:0;margin:16px auto 0}}
+@media(prefers-reduced-motion:reduce){.lg-ring,.lg-ring::before,.lg-pins i{animation:none!important}.lg-ring svg path{stroke-dashoffset:0;animation:none}}
 </style>
 </head>
 <body>
-<section id="welcome">
- <div class="welcome-tools"><button id="welcomeAmBtn" class="active">አማ</button><button id="welcomeEnBtn">ENG</button><button id="welcomeThemeBtn">☼ / ◐</button></div>
- <div class="welcome-shell">
-  <div class="welcome-copy">
-   <img class="school-mark" src="logo.png" alt="MHSS Logo" onerror="this.style.display='none'">
-   <div class="welcome-kicker">MESERETE HIWOT SUNDAY SCHOOL · ACADEMIC SERVICES</div>
-   <h1 id="welcomeTitle">እንኳን ወደ <span>መሠረተ ሕይወት</span> ሰንበት ት/ቤት የውጤት ማዕከል በደህና መጡ</h1>
-   <p id="welcomeText">የትምህርት ውጤቶቻችሁን፣ የእያንዳንዱን ትምህርት ዝርዝር እና ይፋዊ የውጤት ወረቀታችሁን በአንድ ቦታ በደህና ይመልከቱ።</p>
-   <div class="welcome-foot"><i></i><span id="welcomeFoot">የተማሪዎች የግል የአካዳሚክ መረጃ ማዕከል</span></div>
+<section id="welcome" class="lg">
+  <div class="lg-slides" aria-hidden="true">
+   <figure class="lg-slide on" data-cap="እንኳን ወደ ቤታችን በደህና መጣችሁ"><img src="slide1.jpg" alt="" style="object-position:50% 60%"></figure>
+   <figure class="lg-slide" data-cap="በአገልግሎት ደስታ"><img src="slide2.jpg" alt="" style="object-position:50% 65%"></figure>
+   <figure class="lg-slide" data-cap="በኅብረት እናገለግላለን"><img src="slide3.jpg" alt="" style="object-position:50% 65%"></figure>
+   <figure class="lg-slide" data-cap="በአንድነት እንቆማለን"><img src="slide4.jpg" alt="" style="object-position:50% 55%"></figure>
+   <figure class="lg-slide pair" data-cap="በዝማሬ እናመስግን"><img src="slide5.jpg" alt="" style="object-position:50% 62%"><img class="d-only" src="slide6.jpg" alt="" style="object-position:50% 25%"></figure>
+   <figure class="lg-slide m-only" data-cap="በደስታ እንዘምር"><img src="slide6.jpg" alt="" style="object-position:50% 28%"></figure>
   </div>
-  <div class="login-panel">
-   <div class="eyebrow" id="loginEyebrow">SECURE STUDENT ACCESS</div>
+ <header class="lg-top">
+  <div class="lg-brand"><img src="logo.png" alt="MHSS" onerror="this.style.display='none'"><div><b>መሠረተ ሕይወት ሰንበት ት/ቤት</b><span>MESERETE HIWOT SUNDAY SCHOOL</span></div></div>
+  <div class="lg-tools">
+   <div class="lg-pill"><button id="welcomeEnBtn">EN</button><button id="welcomeAmBtn" class="active">አማ</button></div>
+   <div class="lg-pill"><button id="welcomeThemeBtn" aria-label="Toggle theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5z"/></svg></button></div>
+  </div>
+ </header>
+ <div class="lg-main">
+  <div class="lg-intro">
+   <h1>እንኳን ወደ <em>መሠረተ ሕይወት</em> ሰንበት ት/ቤት የተማሪዎች ፖርታል በደህና መጣችሁ</h1>
+   <p class="lg-en" lang="en">Welcome to the Meserete Hiwot Sunday School Student Portal</p>
+   <p class="lg-lead">ውጤትዎን፣ መገኘትዎንና ክፍያዎን በአንድ ቦታ ይመልከቱ።<br><span lang="en">Your results, attendance and payments in one place.</span></p>
+   <ul class="lg-chips"><li>ውጤት · Results</li><li>ክትትል · Attendance</li><li>አፈጻጸም · Performance</li><li>ክፍያ · Payments</li></ul>
+   <blockquote>“ኢየሱስም በጥበብና በቁመት በሞገስም በእግዚአብሔርና በሰው ፊት ያድግ ነበር።” <cite>ሉቃስ 2:52</cite></blockquote>
+   <div class="lg-show"><div class="lg-nav"><button type="button" id="slidePause" aria-label="Pause slideshow">❚❚</button><span id="slideDots"></span></div><p id="slideCap"></p></div>
+  </div>
+  <div class="lg-card">
    <h2 id="loginTitle">የተማሪ መግቢያ</h2>
-   <p class="sub" id="loginSub">የተማሪ መለያ ቁጥርዎንና በት/ቤቱ የተሰጠዎትን 10 አሃዝ PIN ያስገቡ።</p>
+   <p class="lg-sub" id="loginSub"></p>
    <div id="loginNotice" class="notice" role="alert"></div>
    <form id="loginForm">
-    <div class="field"><label for="studentId" id="studentIdLabel">የተማሪ መለያ ቁጥር</label><input id="studentId" required maxlength="100" autocomplete="username" placeholder="Student ID"></div>
-    <div class="field"><label for="pin" id="pinLabel">የግል PIN</label><div class="input-wrap"><input id="pin" required type="password" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="current-password" placeholder="10-digit PIN"><button type="button" class="toggle-pin" id="togglePin">SHOW</button></div></div>
-    <div class="login-actions"><button id="loginBtn" class="btn btn-gold btn-wide" type="submit"><span id="loginBtnText">ግባ / ውጤቴን አሳይ</span><span aria-hidden="true">↗</span></button></div>
+    <div class="lg-field">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.500 4-6 8-6s7 1.500 8 6"/></svg>
+     <div><label for="studentId" id="studentIdLabel">የተማሪ መለያ ቁጥር</label><input id="studentId" required maxlength="100" autocomplete="username" placeholder="Student ID"></div>
+    </div>
+    <div class="lg-field">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+     <div><label for="pin" id="pinLabel">የግል PIN</label><input id="pin" required type="password" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="current-password" placeholder="10-digit PIN"></div>
+     <button type="button" class="lg-eye off" id="togglePin" aria-label="Show or hide PIN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.500-6 10-6 10 6 10 6-3.500 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button>
+    </div>
+    <label class="remember"><input type="checkbox" id="rememberMe"><span id="rememberText">አስታውሰኝ</span></label>
+    <button id="loginBtn" class="lg-btn" type="submit"><span id="loginBtnText">ግባ</span><i aria-hidden="true">→</i></button>
    </form>
-   <p class="login-help" id="loginHelp">PIN ከጠፋብዎ ወይም ከረሱት የሰንበት ት/ቤቱን ጽሕፈት ቤት ያነጋግሩ።</p>
-  </div>
+   <p class="login-help" id="loginHelp"></p>
  </div>
+ </div>
+ <div class="lg-hidden"><span id="welcomeTitle"></span><span id="welcomeText"></span><span id="welcomeFoot"></span></div>
 </section>
 <section id="portal" class="hidden">
  <header class="topbar">
   <div class="brand"><img src="logo.png" alt="MHSS"><div><h1 id="brandTitle">መሠረተ ሕይወት ሰንበት ት/ቤት</h1><p id="brandSub">STUDENT ACADEMIC PORTAL</p></div></div>
   <div class="topbar-context" id="topbarStudent"></div>
-  <div class="top-actions"><button class="icon-btn active" id="amBtn">አማ</button><button class="icon-btn" id="enBtn">ENG</button><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☼ / ◐</button><button class="icon-btn" id="logoutBtn">↪ <span id="logoutText">ውጣ</span></button></div>
+  <div class="top-actions"><button class="icon-btn active" id="amBtn">አማ</button><button class="icon-btn" id="enBtn">ENG</button><button class="icon-btn" id="themeBtn" aria-label="Toggle theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5z"/></svg></button><button class="icon-btn" id="logoutBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M15 8l4 4-4 4m4-4H9"/></svg> <span id="logoutText">ውጣ</span></button></div>
  </header>
  <div class="portal-layout">
   <aside class="sidebar"><div class="sidebar-kicker" id="sidebarKicker">STUDENT WORKSPACE</div><nav class="sidebar-nav" aria-label="Student navigation">
-   <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span><span data-nav-label="overview">Overview</span></button>
-   <button class="nav-item" data-view="profile"><span class="nav-icon">◉</span><span data-nav-label="profile">My Profile</span></button>
-   <button class="nav-item" data-view="results"><span class="nav-icon">▤</span><span data-nav-label="results">Results</span></button>
-   <button class="nav-item" data-view="attendance"><span class="nav-icon">▦</span><span data-nav-label="attendance">Attendance</span></button>
-   <button class="nav-item" data-view="progress"><span class="nav-icon">↗</span><span data-nav-label="progress">Academic Progress</span></button>
-   <button class="nav-item" data-view="payments"><span class="nav-icon">◇</span><span data-nav-label="payments">My Payments</span></button>
-   <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span data-nav-label="settings">Settings</span></button>
+   <button class="nav-item active" data-view="overview"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span data-nav-label="overview">Overview</span></button>
+   <button class="nav-item" data-view="profile"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6 8-6s7 1.5 8 6"/></svg></span><span data-nav-label="profile">My Profile</span></button>
+   <button class="nav-item" data-view="results"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></span><span data-nav-label="results">Results</span></button>
+   <button class="nav-item" data-view="attendance"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4m-8 8 3 3 5-5"/></svg></span><span data-nav-label="attendance">Attendance</span></button>
+   <button class="nav-item" data-view="progress"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><span data-nav-label="progress">Academic Progress</span></button>
+   <button class="nav-item" data-view="payments"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span><span data-nav-label="payments">My Payments</span></button>
+   <button class="nav-item" data-view="settings"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h2m4 0h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span data-nav-label="settings">Settings</span></button>
   </nav></aside>
   <main class="portal-main">
+   <section class="welcome">
+    <span class="w-icon" id="wIcon"></span>
+    <div class="w-text"><strong id="wGreet"></strong><p id="wMsg"></p></div>
+    <div class="w-clock"><b id="wTime"></b><span id="wDate"></span></div>
+   </section>
    <section class="profile-hero"><div class="profile-photo-wrap"><img id="studentPhoto" class="profile-photo" src="" alt="Student photo"></div><div class="profile-info"><div class="eyebrow" id="profileEyebrow">PERSONAL STUDENT RECORD</div><h2 id="studentName"></h2><div class="profile-meta"><span>▣ <b id="studentIdMeta"></b></span><span>✦ <b id="studentClassMeta"></b></span><span>◈ <b id="studentChristianMeta"></b></span></div></div><div class="profile-badge"><small id="profileBadgeLabel">STUDENT STATUS</small><strong id="profileBadgeValue">ACTIVE RECORD</strong></div></section>
    <section class="portal-view" id="view-overview">
-    <div class="view-heading"><div><h2 id="overviewTitle">አጠቃላይ እይታ</h2><p id="overviewSub">የትምህርት፣ የክትትል እና የክፍያ ሁኔታዎን በአንድ ቦታ ይመልከቱ።</p></div></div>
+    <div class="view-heading"><div><h2 id="overviewTitle">ዋና ገጽ</h2><p id="overviewSub">ውጤትዎን፣ መገኘትዎንና ክፍያዎን እዚሁ ማየት ይችላሉ።</p></div></div>
     <section class="metrics" id="overallMetrics"></section>
     <div class="quick-grid">
-     <button class="quick-card" data-view="results"><span class="quick-icon">▤</span><strong id="quickResultsTitle">My Results</strong><small id="quickResultsSub">View your semesters, subjects and official result slip.</small></button>
-     <button class="quick-card" data-view="attendance"><span class="quick-icon">▦</span><strong id="quickAttendanceTitle">Attendance</strong><small id="quickAttendanceSub">Review your monthly and daily attendance.</small></button>
-     <button class="quick-card" data-view="progress"><span class="quick-icon">↗</span><strong id="quickProgressTitle">Academic Progress</strong><small id="quickProgressSub">Compare your academic performance over time.</small></button>
-     <button class="quick-card" data-view="payments"><span class="quick-icon">◇</span><strong id="quickPaymentsTitle">My Payments</strong><small id="quickPaymentsSub">Check your payment history and balance.</small></button>
-     <button class="quick-card" data-view="profile"><span class="quick-icon">◉</span><strong id="quickProfileTitle">My Profile</strong><small id="quickProfileSub">Review your registered student information.</small></button>
-     <button class="quick-card" data-view="settings"><span class="quick-icon">⚙</span><strong id="quickSettingsTitle">Settings</strong><small id="quickSettingsSub">Change language and appearance preferences.</small></button>
+     <button class="quick-card" data-view="results"><span class="quick-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></span><strong id="quickResultsTitle">My Results</strong><small id="quickResultsSub">View your semesters, subjects and official result slip.</small></button>
+     <button class="quick-card" data-view="attendance"><span class="quick-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4m-8 8 3 3 5-5"/></svg></span><strong id="quickAttendanceTitle">Attendance</strong><small id="quickAttendanceSub">Review your monthly and daily attendance.</small></button>
+     <button class="quick-card" data-view="progress"><span class="quick-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><strong id="quickProgressTitle">Academic Progress</strong><small id="quickProgressSub">Compare your academic performance over time.</small></button>
+     <button class="quick-card" data-view="payments"><span class="quick-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span><strong id="quickPaymentsTitle">My Payments</strong><small id="quickPaymentsSub">Check your payment history and balance.</small></button>
+     <button class="quick-card" data-view="profile"><span class="quick-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6 8-6s7 1.5 8 6"/></svg></span><strong id="quickProfileTitle">My Profile</strong><small id="quickProfileSub">Review your registered student information.</small></button>
+     <button class="quick-card" data-view="settings"><span class="quick-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h2m4 0h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><strong id="quickSettingsTitle">Settings</strong><small id="quickSettingsSub">Change language and appearance preferences.</small></button>
     </div>
    </section>
    <section class="portal-view" id="view-profile" hidden>
@@ -243,30 +465,30 @@ html[data-theme="light"] .sidebar{background:rgba(255,255,255,.56)}
   </main>
  </div>
  <nav class="mobile-nav" aria-label="Mobile navigation">
-  <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span><span data-nav-label="overview">Home</span></button>
-  <button class="nav-item" data-view="results"><span class="nav-icon">▤</span><span data-nav-label="results">Results</span></button>
-  <button class="nav-item" data-view="attendance"><span class="nav-icon">▦</span><span data-nav-label="attendance">Attendance</span></button>
-  <button class="nav-item" data-view="progress"><span class="nav-icon">↗</span><span data-nav-label="progress">Progress</span></button>
-  <button class="nav-item" type="button" id="mobileMoreBtn"><span class="nav-icon">•••</span><span id="mobileMoreLabel">More</span></button>
+  <button class="nav-item active" data-view="overview"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span data-nav-label="overview">Home</span></button>
+  <button class="nav-item" data-view="results"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></span><span data-nav-label="results">Results</span></button>
+  <button class="nav-item" data-view="attendance"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4m-8 8 3 3 5-5"/></svg></span><span data-nav-label="attendance">Attendance</span></button>
+  <button class="nav-item" data-view="progress"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><span data-nav-label="progress">Progress</span></button>
+  <button class="nav-item" type="button" id="mobileMoreBtn"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="2"/><rect x="14" y="4" width="6" height="6" rx="2"/><rect x="4" y="14" width="6" height="6" rx="2"/><rect x="14" y="14" width="6" height="6" rx="2"/></svg></span><span id="mobileMoreLabel">More</span></button>
  </nav>
  <div class="mobile-more-panel" id="mobileMorePanel">
-  <button class="nav-item" data-view="profile"><span class="nav-icon">◉</span><span data-nav-label="profile">My Profile</span></button>
-  <button class="nav-item" data-view="payments"><span class="nav-icon">◇</span><span data-nav-label="payments">My Payments</span></button>
-  <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span data-nav-label="settings">Settings</span></button>
+  <button class="nav-item" data-view="profile"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6 8-6s7 1.5 8 6"/></svg></span><span data-nav-label="profile">My Profile</span></button>
+  <button class="nav-item" data-view="payments"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span><span data-nav-label="payments">My Payments</span></button>
+  <button class="nav-item" data-view="settings"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h2m4 0h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span data-nav-label="settings">Settings</span></button>
  </div>
 </section>
 <div id="printRoot"></div>
 <script type="module">
 import { supabase } from './supabaseClient.js';
 const $=id=>document.getElementById(id);let lang='am',payload=null,theme='dark',currentView='overview';
-const T={am:{welcome:'እንኳን ወደ <span>መሠረተ ሕይወት</span> ሰንበት ት/ቤት የውጤት ማዕከል በደህና መጡ',welcomeText:'የትምህርት ውጤቶቻችሁን፣ የእያንዳንዱን ትምህርት ዝርዝር እና ይፋዊ የውጤት ወረቀታችሁን በአንድ ቦታ በደህና ይመልከቱ።',welcomeFoot:'የተማሪዎች የግል የአካዳሚክ መረጃ ማዕከል',loginTitle:'የተማሪ መግቢያ',loginSub:'የተማሪ መለያ ቁጥርዎንና በት/ቤቱ የተሰጠዎትን 10 አሃዝ PIN ያስገቡ።',studentIdLabel:'የተማሪ መለያ ቁጥር',pinLabel:'የግል PIN',login:'ግባ / ውጤቴን አሳይ',help:'PIN ከጠፋብዎ ወይም ከረሱት የሰንበት ት/ቤቱን ጽሕፈት ቤት ያነጋግሩ።',logout:'ውጣ',profile:'የግል የትምህርት መዝገብ',class:'ክፍል',studentId:'መለያ ቁጥር',christian:'የክርስትና ስም',overview:'የውጤት አጠቃላይ እይታ',overviewSub:'የተመዘገቡ የትምህርት ዓመታት እና አጠቃላይ አፈጻጸም',history:'የትምህርት መዝገብ',historySub:'የትምህርት ዓመት፣ ሴሚስተር እና የትምህርት ዝርዝሮች',years:'የትምህርት ዓመታት',subjects:'ትምህርቶች',average:'አጠቃላይ አማካይ',annual:'ዓመታዊ ውጤት',semester:'ሴሚስተር',total:'ጠቅላላ',grade:'ደረጃ',details:'የውጤት ዝርዝር',assessment:'የፈተና / የምዘና ዓይነት',obtained:'ያገኘው',maximum:'ከፍተኛ ነጥብ',weight:'ክብደት',score:'ውጤት',status:'ሁኔታ',complete:'የተሟላ',incomplete:'ያልተሟላ',download:'ይፋዊ የውጤት ወረቀት',downloadSub:'ከStudent Result Center ያለውን የMHSS ይፋዊ Result Slip በPDF ወይም JPG ያውርዱ።',pdf:'PDF / አትም',jpg:'JPG አውርድ',noResults:'እስካሁን የተመዘገበ የትምህርት ውጤት የለም።',loading:'በመፈተሽ ላይ…',badLogin:'መለያ ወይም PIN ትክክል አይደለም።',slipTitle:'የተማሪ ውጤት',issue:'የተሰጠበት ቀን',name:'የተማሪ ስም',academicYear:'የትምህርት ዓመት',subject:'ትምህርት',remark:'አጠቃላይ አስተያየት',notConfigured:'ደረጃ አልተዋቀረም',outstanding:'እጅግ በጣም ጥሩ',excellent:'በጣም ጥሩ',veryGood:'በጥሩ ሁኔታ',good:'ጥሩ',satisfactory:'አማካይ',needs:'ማሻሻል ያስፈልጋል',notPassing:'የማለፊያ ውጤት አልተገኘም',progressTitle:'የትምህርት አፈጻጸም አጠቃላይ እይታ',progressSub:'የትምህርት ውጤትዎን፣ የትምህርት ጥንካሬዎን እና እድገትዎን ይመልከቱ',annualTrendTitle:'ዓመታዊ የውጤት እድገት',annualTrendSub:'የተሟሉ ዓመታዊ ውጤቶች ብቻ',semesterTrendTitle:'የሴሚስተር ንጽጽር',semesterTrendSub:'የመጀመሪያና የሁለተኛ ሴሚስተር አማካይ',attendanceTitle:'የተማሪ ክትትል',attendanceSub:'የመገኘት ሁኔታ፣ የወር ሪፖርት እና የቀን ታሪክ',attendanceRate:'የመገኘት ምጣኔ',present:'ተገኝቷል',late:'ያረፈደ',absent:'የቀረ',permission:'ፈቃድ',attendanceRecords:'የክትትል መዝገቦች',markedDays:'የተመዘገቡ ቀናት',bestAverage:'ከፍተኛ አማካይ',latestAverage:'የቅርብ ዓመት አማካይ',completedYears:'የተሟሉ ዓመታት',changeFromPrevious:'ከቀዳሚው ዓመት ለውጥ',monthlyAttendance:'ወርሃዊ የመገኘት ሪፖርት',monthlyAttendanceSub:'የተመዘገቡ የክትትል መረጃዎች',attendanceHistory:'የክትትል ታሪክ',attendanceHistorySub:'ከMHSS Attendance Records የተወሰደ',allMonths:'ሁሉም ወራት',noAttendance:'እስካሁን የክትትል መረጃ አልተመዘገበም።',noProgress:'የተሟላ ዓመታዊ ውጤት ገና የለም።',semesterOne:'ሴሚስተር 1',semesterTwo:'ሴሚስተር 2',noMonthRecords:'በዚህ ወር የተመዘገበ መረጃ የለም።',records:'መዝገቦች',lateMinutes:'የዘገየበት ደቂቃ',attendanceRateNote:'ፈቃድ በመገኘት ምጣኔ ስሌት ውስጥ አይካተትም።'},en:{welcome:'Welcome to the <span>Meserete Hiwot</span> Sunday School Result Center',welcomeText:'Securely view your academic results, detailed subject assessments, and official result slips in one place.',welcomeFoot:'Personal student academic information center',loginTitle:'Student Login',loginSub:'Enter your Student ID and the 10-digit PIN issued to you by the Sunday School.',studentIdLabel:'Student ID',pinLabel:'Personal PIN',login:'Login / View My Results',help:'If you lose or forget your PIN, contact the Sunday School office.',logout:'Log Out',profile:'PERSONAL ACADEMIC RECORD',class:'Class',studentId:'Student ID',christian:'Christian Name',overview:'Academic Overview',overviewSub:'Your registered academic years and overall performance',history:'Academic Records',historySub:'Academic years, semesters and subject details',years:'Academic Years',subjects:'Subjects',average:'Overall Average',annual:'Annual Result',semester:'Semester',total:'Total',grade:'Grade',details:'Assessment Details',assessment:'Assessment',obtained:'Obtained',maximum:'Maximum',weight:'Weight',score:'Score',status:'Status',complete:'Complete',incomplete:'Incomplete',download:'Official Result Slip',downloadSub:'Download the official MHSS result slip used by the Student Result Center as PDF or JPG.',pdf:'PDF / Print',jpg:'Download JPG',noResults:'No academic results are available yet.',loading:'Verifying…',badLogin:'Student ID or PIN is incorrect.',slipTitle:'STUDENT RESULT',issue:'Issue Date',name:'Student Name',academicYear:'Academic Year',subject:'Subject',remark:'Overall Remark',notConfigured:'Grade scale not configured',outstanding:'Outstanding',excellent:'Excellent',veryGood:'Very Good',good:'Good',satisfactory:'Satisfactory',needs:'Needs Improvement',notPassing:'Not Passing',progressTitle:'Academic Performance Overview',progressSub:'Explore your subject strengths, academic averages and progress over time',annualTrendTitle:'Annual Academic Progress',annualTrendSub:'Completed annual results only',semesterTrendTitle:'Semester Comparison',semesterTrendSub:'Semester 1 and Semester 2 averages',attendanceTitle:'Student Attendance',attendanceSub:'Attendance status, monthly report and daily history',attendanceRate:'Attendance Rate',present:'Present',late:'Late',absent:'Absent',permission:'Permission',attendanceRecords:'Attendance Records',markedDays:'Recorded Days',bestAverage:'Best Average',latestAverage:'Latest Annual Average',completedYears:'Completed Years',changeFromPrevious:'Change from Previous Year',monthlyAttendance:'Monthly Attendance Report',monthlyAttendanceSub:'Recorded attendance entries',attendanceHistory:'Attendance History',attendanceHistorySub:'Sourced from MHSS Attendance Records',allMonths:'All Months',noAttendance:'No attendance records have been recorded yet.',noProgress:'No completed annual result is available yet.',semesterOne:'Semester 1',semesterTwo:'Semester 2',noMonthRecords:'No records for this month.',records:'records',lateMinutes:'Minutes late',attendanceRateNote:'Permission is excluded from the attendance-rate calculation.'}};
+const T={am:{welcome:'እንኳን ወደ <span>መሠረተ ሕይወት</span> ሰንበት ት/ቤት የውጤት ማዕከል በደህና መጡ',welcomeText:'ውጤታችሁን፣ የእያንዳንዱን ትምህርት ነጥብና የውጤት ካርዳችሁን እዚሁ ማየት ትችላላችሁ።',welcomeFoot:'የተማሪዎች የግል ገጽ',loginTitle:'የተማሪ መግቢያ',loginSub:'የመለያ ቁጥርዎንና ትምህርት ቤቱ የሰጠዎትን 10 ቁጥር ያለው የሚስጥር ቁጥር (PIN) ያስገቡ።',studentIdLabel:'የተማሪ መለያ ቁጥር',pinLabel:'የግል PIN',login:'ግባ',help:'የሚስጥር ቁጥርዎ ከጠፋብዎ ወይም ከረሱት የሰንበት ትምህርት ቤቱን ቢሮ ይጠይቁ።',logout:'ውጣ',profile:'የግል የትምህርት መዝገብ',class:'ክፍል',studentId:'መለያ ቁጥር',christian:'የክርስትና ስም',overview:'የውጤትዎ ማጠቃለያ',overviewSub:'የተማሩባቸው ዓመታትና ያገኙት ውጤት',history:'የትምህርት መዝገብ',historySub:'የትምህርት ዓመት፣ ሴሚስተር እና የትምህርት ዝርዝሮች',years:'የትምህርት ዓመታት',subjects:'ትምህርቶች',average:'አጠቃላይ አማካይ',annual:'ዓመታዊ ውጤት',semester:'ሴሚስተር',total:'ጠቅላላ',grade:'ደረጃ',details:'የውጤት ዝርዝር',assessment:'የፈተና / የምዘና ዓይነት',obtained:'ያገኘው',maximum:'ከፍተኛ ነጥብ',weight:'ክብደት',score:'ውጤት',status:'ሁኔታ',complete:'የተሟላ',incomplete:'ያልተሟላ',download:'ይፋዊ የውጤት ወረቀት',downloadSub:'የውጤት ካርድዎን በPDF ወይም በፎቶ (JPG) ያውርዱ።',pdf:'PDF / አትም',jpg:'JPG አውርድ',noResults:'እስካሁን የተመዘገበ የትምህርት ውጤት የለም።',loading:'እያረጋገጥን ነው…',badLogin:'የመለያ ቁጥሩ ወይም PIN ተሳስቷል። እንደገና ይሞክሩ።',slipTitle:'የተማሪ ውጤት',issue:'የተሰጠበት ቀን',name:'የተማሪ ስም',academicYear:'የትምህርት ዓመት',subject:'ትምህርት',remark:'አጠቃላይ አስተያየት',notConfigured:'ደረጃ አልተዋቀረም',outstanding:'እጅግ በጣም ጥሩ',excellent:'በጣም ጥሩ',veryGood:'በጥሩ ሁኔታ',good:'ጥሩ',satisfactory:'አማካይ',needs:'ማሻሻል ያስፈልጋል',notPassing:'የማለፊያ ውጤት አልተገኘም',progressTitle:'የትምህርት ለውጥዎ',progressSub:'ውጤትዎን፣ ጎበዝ የሆኑበትን ትምህርትና ለውጥዎን ይመልከቱ',annualTrendTitle:'ዓመታዊ የውጤት እድገት',annualTrendSub:'የተሟሉ ዓመታዊ ውጤቶች ብቻ',semesterTrendTitle:'የሴሚስተር ንጽጽር',semesterTrendSub:'የመጀመሪያና የሁለተኛ ሴሚስተር አማካይ',attendanceTitle:'የተማሪ ክትትል',attendanceSub:'በየቀኑና በየወሩ የነበረዎት መገኘት',attendanceRate:'የመገኘት መቶኛ',present:'ተገኝቷል',late:'ያረፈደ',absent:'የቀረ',permission:'ፈቃድ',attendanceRecords:'የክትትል መዝገቦች',markedDays:'የተመዘገቡ ቀናት',bestAverage:'ከፍተኛ አማካይ',latestAverage:'የቅርብ ዓመት አማካይ',completedYears:'የተሟሉ ዓመታት',changeFromPrevious:'ከቀዳሚው ዓመት ለውጥ',monthlyAttendance:'ወርሃዊ የመገኘት ሪፖርት',monthlyAttendanceSub:'የተመዘገቡ የክትትል መረጃዎች',attendanceHistory:'የክትትል ታሪክ',attendanceHistorySub:'ከትምህርት ቤቱ የመገኘት መዝገብ የተወሰደ',allMonths:'ሁሉም ወራት',noAttendance:'እስካሁን የክትትል መረጃ አልተመዘገበም።',noProgress:'የተሟላ ዓመታዊ ውጤት ገና የለም።',semesterOne:'ሴሚስተር 1',semesterTwo:'ሴሚስተር 2',noMonthRecords:'በዚህ ወር የተመዘገበ መረጃ የለም።',records:'መዝገቦች',lateMinutes:'የዘገየበት ደቂቃ',attendanceRateNote:'በፈቃድ የቀሩበት ቀን በመገኘት መቶኛ ውስጥ አይቆጠርም።'},en:{welcome:'Welcome to the <span>Meserete Hiwot</span> Sunday School Result Center',welcomeText:'Securely view your academic results, detailed subject assessments, and official result slips in one place.',welcomeFoot:'Personal student academic information center',loginTitle:'Student Login',loginSub:'Enter your Student ID and the 10-digit PIN issued to you by the Sunday School.',studentIdLabel:'Student ID',pinLabel:'Personal PIN',login:'Login',help:'If you lose or forget your PIN, contact the Sunday School office.',logout:'Log Out',profile:'PERSONAL ACADEMIC RECORD',class:'Class',studentId:'Student ID',christian:'Christian Name',overview:'Academic Overview',overviewSub:'Your registered academic years and overall performance',history:'Academic Records',historySub:'Academic years, semesters and subject details',years:'Academic Years',subjects:'Subjects',average:'Overall Average',annual:'Annual Result',semester:'Semester',total:'Total',grade:'Grade',details:'Assessment Details',assessment:'Assessment',obtained:'Obtained',maximum:'Maximum',weight:'Weight',score:'Score',status:'Status',complete:'Complete',incomplete:'Incomplete',download:'Official Result Slip',downloadSub:'Download the official MHSS result slip used by the Student Result Center as PDF or JPG.',pdf:'PDF / Print',jpg:'Download JPG',noResults:'No academic results are available yet.',loading:'Verifying…',badLogin:'Student ID or PIN is incorrect.',slipTitle:'STUDENT RESULT',issue:'Issue Date',name:'Student Name',academicYear:'Academic Year',subject:'Subject',remark:'Overall Remark',notConfigured:'Grade scale not configured',outstanding:'Outstanding',excellent:'Excellent',veryGood:'Very Good',good:'Good',satisfactory:'Satisfactory',needs:'Needs Improvement',notPassing:'Not Passing',progressTitle:'Academic Performance Overview',progressSub:'Explore your subject strengths, academic averages and progress over time',annualTrendTitle:'Annual Academic Progress',annualTrendSub:'Completed annual results only',semesterTrendTitle:'Semester Comparison',semesterTrendSub:'Semester 1 and Semester 2 averages',attendanceTitle:'Student Attendance',attendanceSub:'Attendance status, monthly report and daily history',attendanceRate:'Attendance Rate',present:'Present',late:'Late',absent:'Absent',permission:'Permission',attendanceRecords:'Attendance Records',markedDays:'Recorded Days',bestAverage:'Best Average',latestAverage:'Latest Annual Average',completedYears:'Completed Years',changeFromPrevious:'Change from Previous Year',monthlyAttendance:'Monthly Attendance Report',monthlyAttendanceSub:'Recorded attendance entries',attendanceHistory:'Attendance History',attendanceHistorySub:'Sourced from MHSS Attendance Records',allMonths:'All Months',noAttendance:'No attendance records have been recorded yet.',noProgress:'No completed annual result is available yet.',semesterOne:'Semester 1',semesterTwo:'Semester 2',noMonthRecords:'No records for this month.',records:'records',lateMinutes:'Minutes late',attendanceRateNote:'Permission is excluded from the attendance-rate calculation.'}};
 const UI={
- am:{navOverview:'አጠቃላይ እይታ',navProfile:'የግል መረጃ',navResults:'ውጤቶች',navAttendance:'ክትትል',navProgress:'የትምህርት አፈጻጸም',navPayments:'ክፍያዎቼ',navSettings:'ሴቲንግ',more:'ተጨማሪ',sidebar:'የተማሪ ማዕከል',overviewSubNew:'የትምህርት፣ የክትትል እና የክፍያ ሁኔታዎን በአንድ ቦታ ይመልከቱ።',quickResults:'ውጤቶቼ',quickResultsSub:'የሴሚስተር፣ የትምህርት እና ይፋዊ ውጤት ወረቀት ይመልከቱ።',quickAttendance:'ክትትል',quickAttendanceSub:'ወርሃዊና ዕለታዊ የክትትል መረጃዎን ይመልከቱ።',quickProgress:'የትምህርት እድገት',quickProgressSub:'የውጤት እድገትዎን በጊዜ ሂደት ያነጻጽሩ።',quickPayments:'ክፍያዎቼ',quickPaymentsSub:'ከFinance Management የተመዘገቡ ክፍያዎችን ይመልከቱ።',quickProfile:'የግል መረጃ',quickProfileSub:'የተመዘገበውን የተማሪ መረጃዎን ይመልከቱ።',quickSettings:'ሴቲንግ',quickSettingsSub:'ቋንቋና የገጽታ ምርጫዎን ይቀይሩ።',profilePageTitle:'የግል መረጃ',profilePageSub:'በሰንበት ት/ቤቱ የተመዘገበ የተማሪ መረጃ።',profileDetailsTitle:'የግል መረጃ',profileDetailsSub:'በMHSS የተመዘገበ ይፋዊ መረጃ።',fullName:'ሙሉ ስም',phone:'ስልክ ቁጥር',emergency:'የአደጋ ጊዜ ተጠሪ',paymentsTitle:'የክፍያ መረጃ',paymentsSub:'ከFinance Management የተመዘገበውን የክፍያ መረጃ ይመልከቱ።',paid:'የተከፈለ',paymentHistory:'የክፍያ ታሪክ',paymentHistorySub:'በStudent ID የተመዘገቡ ክፍያዎች።',noPayments:'እስካሁን የክፍያ መዝገብ አልተገኘም።',settingsTitle:'ሴቲንግ',settingsSub:'የPortal ቋንቋና ገጽታ ምርጫዎን ያስተካክሉ።',language:'ቋንቋ',languageSub:'የሚመርጡትን የPortal ቋንቋ ይምረጡ።',appearance:'ገጽታ',appearanceSub:'Dark እና Light Mode ይቀያይሩ።',changeTheme:'ገጽታ ቀይር',paidStatus:'ተከፍሏል',pendingStatus:'በሂደት ላይ',otherStatus:'ተመዝግቧል'},
+ am:{navOverview:'ዋና ገጽ',navProfile:'የእኔ መረጃ',navResults:'ውጤቶች',navAttendance:'የመገኘት መዝገብ',navProgress:'የትምህርት ለውጥ',navPayments:'ክፍያዎቼ',navSettings:'ማስተካከያ',more:'ተጨማሪ',sidebar:'የተማሪ ገጽ',overviewSubNew:'ውጤትዎን፣ መገኘትዎንና ክፍያዎን እዚሁ ማየት ይችላሉ።',quickResults:'ውጤቶቼ',quickResultsSub:'የየሴሚስተሩን ውጤትና የውጤት ካርድዎን ይመልከቱ።',quickAttendance:'የመገኘት መዝገብ',quickAttendanceSub:'በየቀኑና በየወሩ መገኘትዎን ይመልከቱ።',quickProgress:'የትምህርት ለውጥ',quickProgressSub:'ውጤትዎ እየተሻሻለ መሆኑን ይመልከቱ።',quickPayments:'ክፍያዎቼ',quickPaymentsSub:'የከፈሉትንና የቀረብዎትን ክፍያ ይመልከቱ።',quickProfile:'የእኔ መረጃ',quickProfileSub:'ስለ እርስዎ የተመዘገበውን መረጃ ይመልከቱ።',quickSettings:'ማስተካከያ',quickSettingsSub:'ቋንቋና የገጹን ቀለም ይቀይሩ።',profilePageTitle:'የእኔ መረጃ',profilePageSub:'በሰንበት ትምህርት ቤቱ የተመዘገበው መረጃዎ።',profileDetailsTitle:'የግል መረጃ',profileDetailsSub:'በትምህርት ቤቱ መዝገብ ላይ ያለው መረጃ።',fullName:'ሙሉ ስም',phone:'ስልክ ቁጥር',emergency:'ችግር ሲኖር የሚደወልለት',paymentsTitle:'የእኔ ክፍያ',paymentsSub:'የከፈሉትንና የቀረብዎትን ክፍያ ይመልከቱ።',paid:'የተከፈለ',paymentHistory:'ከዚህ በፊት የከፈሉት',paymentHistorySub:'በመለያ ቁጥርዎ የተመዘገቡ ክፍያዎች።',noPayments:'እስካሁን የተመዘገበ ክፍያ የለም።',settingsTitle:'ማስተካከያ',settingsSub:'ገጹን ለእርስዎ እንዲመች ያድርጉ።',language:'ቋንቋ',languageSub:'የሚፈልጉትን ቋንቋ ይምረጡ።',appearance:'የገጹ ቀለም',appearanceSub:'ገጹን ጨለማ ወይም ብርሃናማ ያድርጉ።',changeTheme:'ቀለም ቀይር',paidStatus:'ተከፍሏል',pendingStatus:'ገና አልተረጋገጠም',otherStatus:'ተመዝግቧል'},
  en:{navOverview:'Overview',navProfile:'My Profile',navResults:'Results',navAttendance:'Attendance',navProgress:'Academic Performance',navPayments:'My Payments',navSettings:'Settings',more:'More',sidebar:'STUDENT WORKSPACE',overviewSubNew:'View your academic, attendance and payment information in one place.',quickResults:'My Results',quickResultsSub:'View semesters, subjects and your official result slip.',quickAttendance:'Attendance',quickAttendanceSub:'Review your monthly and daily attendance.',quickProgress:'Academic Progress',quickProgressSub:'Compare your academic performance over time.',quickPayments:'My Payments',quickPaymentsSub:'View payments recorded in Finance Management.',quickProfile:'My Profile',quickProfileSub:'Review your registered student information.',quickSettings:'Settings',quickSettingsSub:'Change your language and appearance preferences.',profilePageTitle:'My Profile',profilePageSub:'Your registered student information.',profileDetailsTitle:'Personal Information',profileDetailsSub:'Official student information registered by MHSS.',fullName:'Full Name',phone:'Phone Number',emergency:'Emergency Contact',paymentsTitle:'My Payments',paymentsSub:'View payment records from Finance Management.',paid:'Total Paid',paymentHistory:'Payment History',paymentHistorySub:'Payments recorded under your Student ID.',noPayments:'No payment records have been found yet.',settingsTitle:'Settings',settingsSub:'Personalize your portal language and appearance.',language:'Language',languageSub:'Choose your preferred portal language.',appearance:'Appearance',appearanceSub:'Switch between dark and light mode.',changeTheme:'Change Theme',paidStatus:'Paid',pendingStatus:'Pending',otherStatus:'Recorded'}
 };
 const ui=k=>UI[lang][k]??k;
 const t=k=>T[lang][k]??k;const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const fmt=v=>v==null?'—':Number(v).toFixed(2);const pct=v=>v==null?'—':fmt(v)+'%';
-function setLang(next){lang=next;document.documentElement.lang=lang;$('welcomeTitle').innerHTML=t('welcome');$('welcomeText').textContent=t('welcomeText');$('welcomeFoot').textContent=t('welcomeFoot');$('loginTitle').textContent=t('loginTitle');$('loginSub').textContent=t('loginSub');$('studentIdLabel').textContent=t('studentIdLabel');$('pinLabel').textContent=t('pinLabel');$('loginBtnText').textContent=t('login');$('loginHelp').textContent=t('help');$('logoutText').textContent=t('logout');$('profileEyebrow').textContent=t('profile');$('overviewTitle').textContent=t('overview');$('overviewSub').textContent=t('overviewSub');$('academicHistoryTitle').textContent=t('history');$('academicHistorySub').textContent=t('historySub');$('academicProgressTitle').textContent=t('progressTitle');$('academicProgressSub').textContent=t('progressSub');$('subjectOverviewTitle').textContent=lang==='am'?'የትምህርት ውጤት ትንተና':'Subject Performance Overview';$('subjectOverviewSub').textContent=lang==='am'?'በቅርብ የተሟሉ የትምህርት ውጤቶች ላይ የተመሠረተ':'Based on your latest available completed subject scores.';$('annualTrendTitle').textContent=t('annualTrendTitle');$('annualTrendSub').textContent=t('annualTrendSub');$('semesterTrendTitle').textContent=t('semesterTrendTitle');$('semesterTrendSub').textContent=t('semesterTrendSub');$('semesterOneLegend').textContent=t('semesterOne');$('semesterTwoLegend').textContent=t('semesterTwo');$('attendanceTitle').textContent=t('attendanceTitle');$('attendanceSub').textContent=t('attendanceSub');$('monthlyAttendanceTitle').textContent=t('monthlyAttendance');$('monthlyAttendanceSub').textContent=t('monthlyAttendanceSub');$('attendanceHistoryTitle').textContent=t('attendanceHistory');$('attendanceHistorySub').textContent=t('attendanceHistorySub');$('downloadTitle').textContent=t('download');$('downloadSub').textContent=t('downloadSub');$('pdfBtn').textContent=t('pdf');$('jpgBtn').textContent=t('jpg');$('amBtn').classList.toggle('active',lang==='am');$('enBtn').classList.toggle('active',lang==='en');$('welcomeAmBtn').classList.toggle('active',lang==='am');$('welcomeEnBtn').classList.toggle('active',lang==='en');$('brandTitle').textContent=lang==='am'?'መሠረተ ሕይወት ሰንበት ት/ቤት':'Meserete Hiwot Sunday School';
+function setLang(next){lang=next;document.documentElement.lang=lang;$('welcomeTitle').innerHTML=t('welcome');$('welcomeText').textContent=t('welcomeText');$('welcomeFoot').textContent=t('welcomeFoot');$('loginTitle').textContent=t('loginTitle');$('loginSub').textContent=t('loginSub');$('studentIdLabel').textContent=t('studentIdLabel');$('pinLabel').textContent=t('pinLabel');$('loginBtnText').textContent=t('login');$('loginHelp').textContent=t('help');$('logoutText').textContent=t('logout');$('profileEyebrow').textContent=t('profile');$('overviewTitle').textContent=t('overview');$('overviewSub').textContent=t('overviewSub');$('academicHistoryTitle').textContent=t('history');$('academicHistorySub').textContent=t('historySub');$('academicProgressTitle').textContent=t('progressTitle');$('academicProgressSub').textContent=t('progressSub');$('subjectOverviewTitle').textContent=lang==='am'?'የትምህርት ውጤት ትንተና':'Subject Performance Overview';$('subjectOverviewSub').textContent=lang==='am'?'በቅርቡ ሙሉ በሆነው ውጤትዎ መሠረት':'Based on your latest available completed subject scores.';$('annualTrendTitle').textContent=t('annualTrendTitle');$('annualTrendSub').textContent=t('annualTrendSub');$('semesterTrendTitle').textContent=t('semesterTrendTitle');$('semesterTrendSub').textContent=t('semesterTrendSub');$('semesterOneLegend').textContent=t('semesterOne');$('semesterTwoLegend').textContent=t('semesterTwo');$('attendanceTitle').textContent=t('attendanceTitle');$('attendanceSub').textContent=t('attendanceSub');$('monthlyAttendanceTitle').textContent=t('monthlyAttendance');$('monthlyAttendanceSub').textContent=t('monthlyAttendanceSub');$('attendanceHistoryTitle').textContent=t('attendanceHistory');$('attendanceHistorySub').textContent=t('attendanceHistorySub');$('downloadTitle').textContent=t('download');$('downloadSub').textContent=t('downloadSub');$('pdfBtn').textContent=t('pdf');$('jpgBtn').textContent=t('jpg');$('amBtn').classList.toggle('active',lang==='am');$('enBtn').classList.toggle('active',lang==='en');$('welcomeAmBtn').classList.toggle('active',lang==='am');$('welcomeEnBtn').classList.toggle('active',lang==='en');$('brandTitle').textContent=lang==='am'?'መሠረተ ሕይወት ሰንበት ት/ቤት':'Meserete Hiwot Sunday School';
  const labelMap={overview:'navOverview',profile:'navProfile',results:'navResults',attendance:'navAttendance',progress:'navProgress',payments:'navPayments',settings:'navSettings'};
  document.querySelectorAll('[data-nav-label]').forEach(el=>{el.textContent=ui(labelMap[el.dataset.navLabel]||el.dataset.navLabel)});
  const labels={sidebarKicker:'sidebar',mobileMoreLabel:'more',quickResultsTitle:'quickResults',quickResultsSub:'quickResultsSub',quickAttendanceTitle:'quickAttendance',quickAttendanceSub:'quickAttendanceSub',quickProgressTitle:'quickProgress',quickProgressSub:'quickProgressSub',quickPaymentsTitle:'quickPayments',quickPaymentsSub:'quickPaymentsSub',quickProfileTitle:'quickProfile',quickProfileSub:'quickProfileSub',quickSettingsTitle:'quickSettings',quickSettingsSub:'quickSettingsSub',profilePageTitle:'profilePageTitle',profilePageSub:'profilePageSub',profileDetailsTitle:'profileDetailsTitle',profileDetailsSub:'profileDetailsSub',detailNameLabel:'fullName',detailPhoneLabel:'phone',detailEmergencyLabel:'emergency',paymentsTitle:'paymentsTitle',paymentsSub:'paymentsSub',paymentHistoryTitle:'paymentHistory',paymentHistorySub:'paymentHistorySub',settingsTitle:'settingsTitle',settingsSub:'settingsSub',languageSettingsTitle:'language',languageSettingsSub:'languageSub',appearanceSettingsTitle:'appearance',appearanceSettingsSub:'appearanceSub',settingsThemeLabel:'changeTheme'};
@@ -358,9 +580,9 @@ function renderAcademicProgress(groups){
  $('subjectOverviewMetrics').innerHTML=[
   `<article class="subject-overview-card"><small>${lang==='am'?'የትምህርት አማካይ':'Subject Average'}</small><strong>${pct(avg)}</strong></article>`,
   `<article class="subject-overview-card"><small>${lang==='am'?'ከፍተኛ ውጤት':'Strongest Subject'}</small><strong>${strongest?esc(strongest.name):'—'}</strong></article>`,
-  `<article class="subject-overview-card"><small>${lang==='am'?'የሚያሻሽሉት ትምህርት':'Focus Subject'}</small><strong>${focus?esc(focus.name):'—'}</strong></article>`
+  `<article class="subject-overview-card"><small>${lang==='am'?'ማሻሻል ያለብዎት ትምህርት':'Focus Subject'}</small><strong>${focus?esc(focus.name):'—'}</strong></article>`
  ].join('');
- $('subjectPerformanceChart').innerHTML=subjectRows.length?subjectRows.map(row=>{const value=Math.max(0,Math.min(100,row.score));return `<div class="subject-performance-row"><span class="subject-performance-name">${esc(row.name)}</span><div class="subject-performance-track"><div class="subject-performance-fill" style="width:${value}%"></div></div><strong class="subject-performance-score">${pct(value)}</strong></div>`}).join(''):`<div class="insight-empty">${lang==='am'?'ለትንተና የተሟላ የትምህርት ውጤት ገና አልተገኘም።':'No completed subject scores are available for analysis yet.'}</div>`;
+ $('subjectPerformanceChart').innerHTML=subjectRows.length?subjectRows.map(row=>{const value=Math.max(0,Math.min(100,row.score));return `<div class="subject-performance-row"><span class="subject-performance-name">${esc(row.name)}</span><div class="subject-performance-track"><div class="subject-performance-fill" style="width:${value}%"></div></div><strong class="subject-performance-score">${pct(value)}</strong></div>`}).join(''):`<div class="insight-empty">${lang==='am'?'ውጤትዎ ገና ሙሉ ስላልሆነ ማወዳደር አልተቻለም።':'No completed subject scores are available for analysis yet.'}</div>`;
 }
 
 function attendanceStatusLabel(status){return t(({present:'present',late:'late',absent:'absent',permission:'permission'})[String(status||'').toLowerCase()]||String(status||'—'))}
@@ -387,11 +609,136 @@ function courseCard(c,sems){const keys=Object.keys(c.semesters||{}).sort((a,b)=>
 function officialSlip(){const groups=payload?.results||[];const g=groups[Number($('slipYear').value)||0];if(!g)return null;const type=$('slipType').value;const st=payload.student;const semesterRows=(g.courses||[]).map((c,i)=>{let cells='';if(type==='s1'||type==='s2'){const sem=type==='s1'?'1':'2',v=c.semesters?.[sem];cells=`<td class="num">${v?.complete?fmt(v.score):'<span class="incomplete-text">INCOMPLETE</span>'}</td><td class="num">${esc(v?.grade||'—')}</td>`}else if(type==='both'){const a=c.semesters?.['1'],b=c.semesters?.['2'];cells=`<td class="num">${a?.complete?fmt(a.score):'—'}</td><td class="num">${esc(a?.grade||'—')}</td><td class="num">${b?.complete?fmt(b.score):'—'}</td><td class="num">${esc(b?.grade||'—')}</td>`}else{cells=`<td class="num">${c.annual_complete?fmt(c.annual_score):'—'}</td><td class="num">${esc(c.annual_grade||'—')}</td>`}return `<tr><td class="num">${i+1}</td><td>${esc(c.subject)}</td>${cells}</tr>`}).join('');let headers=type==='both'?`<th>${lang==='am'?'ሴሚስተር 1':'S1'} /100</th><th>${t('grade')}</th><th>${lang==='am'?'ሴሚስተር 2':'S2'} /100</th><th>${t('grade')}</th>`:`<th>${t('score')} /100</th><th>${t('grade')}</th>`;let score=type==='s1'?g.semesters.find(s=>s.semester===1):type==='s2'?g.semesters.find(s=>s.semester===2):g.annual;const isBoth=type==='both';const totalItems=isBoth?[{l:lang==='am'?'ሴሚስተር 1 አማካይ':'Semester 1 Average',v:pct(g.semesters.find(s=>s.semester===1)?.average)},{l:lang==='am'?'ሴሚስተር 2 አማካይ':'Semester 2 Average',v:pct(g.semesters.find(s=>s.semester===2)?.average)},{l:lang==='am'?'ዓመታዊ አማካይ':'Annual Average',v:pct(g.annual?.average)},{l:lang==='am'?'ዓመታዊ ደረጃ':'Annual Grade',v:g.annual?.grade||'—'}]:[{l:lang==='am'?'ጠቅላላ ያገኘው ውጤት':'Total Obtained',v:score?.total==null?'—':fmt(score.total)},{l:lang==='am'?'ከፍተኛ ጠቅላላ':'Maximum Total',v:score?.max_total==null?'—':fmt(score.max_total)},{l:lang==='am'?'አማካይ (%)':'Average (%)',v:pct(score?.average)},{l:lang==='am'?'አጠቃላይ ደረጃ':'Overall Grade',v:score?.grade||'—'}];const title=type==='s1'?(lang==='am'?'የመጀመሪያ ሴሚስተር ውጤት':'SEMESTER 1 RESULT SLIP'):type==='s2'?(lang==='am'?'የሁለተኛ ሴሚስተር ውጤት':'SEMESTER 2 RESULT SLIP'):type==='both'?(lang==='am'?'የሁለቱም ሴሚስተሮች ውጤት':'BOTH SEMESTERS RESULT'):(lang==='am'?'የተማሪ ውጤት':'STUDENT RESULT');let date='';try{date=new Intl.DateTimeFormat(lang==='am'?'am-ET-u-ca-ethiopic':'en-ET-u-ca-ethiopic',{year:'numeric',month:'long',day:'numeric'}).format(new Date())}catch{date=new Date().toLocaleDateString(lang==='am'?'am-ET':'en-ET')}return `<article class="result-sheet"><div class="sheet-border"><div class="watermark">MHSS</div><div class="sheet-head"><img class="sheet-logo" src="logo.png" alt="MHSS logo"><div class="sheet-title"><h1>የሰሚት መንበረ ስብሐት የቅድስት ልደታ ለማርያምና የቅዱስ ዑራኤል ቤተክርስቲያን</h1><div class="school-name">የመሠረተ ሕይወት ሰንበት ት/ቤት</div><h2>SEMIT MENBERE SIBIHAT St. LIDETA LEMARIYAM AND ANGEL St. URAEL CHURCH MESERETE HIWOT SUNDAY SCHOOL</h2><p>${lang==='am'?'የትምህርት መረጃ':'ACADEMIC INFORMATION'}</p><div class="report-title">${title}</div></div><img class="sheet-logo" src="logo.png" alt="MHSS logo"></div><div class="student-meta"><div><b>${t('name')}:</b> ${esc(st.name)}</div><div><b>${t('studentId')}:</b> ${esc(st.id)}</div><div><b>${t('christian')}:</b> ${esc(st.christian_name||'—')}</div><div><b>${t('class')}:</b> ${esc(g.class_name||'—')}</div><div><b>${t('academicYear')}:</b> ${esc(g.academic_year)}</div><div><b>${t('issue')}:</b> ${esc(date)} (E.C.)</div></div><table class="sheet-table"><thead><tr><th class="num">${lang==='am'?'ተ.ቁ':'No.'}</th><th>${t('subject')}</th>${headers}</tr></thead><tbody>${semesterRows}</tbody></table><div class="totals">${totalItems.map(x=>`<div class="total"><small>${esc(x.l)}</small><strong>${esc(x.v)}</strong></div>`).join('')}</div><div class="result-remark"><b>${t('remark')}:</b> ${esc(gradeRemark(score?.grade,score?.average,score?.complete))}${score?.complete?'':` · <span class="incomplete-text">${lang==='am'?'ያልተሟላ — የጎደሉ ውጤቶች እንደ ዜሮ አይቆጠሩም።':'INCOMPLETE — missing marks are not counted as zero.'}</span>`}</div><div class="signatures"><div><div class="signature-space"><img src="sign.png" alt="Sunday School Leader signature" onerror="this.style.display='none'"></div><div class="signature-line">የሰንበት ት/ቤት ኃላፊ ፊርማ / Sunday School Leader Signature</div></div><div><div class="signature-space"><img src="stamp.png" alt="Official MHSS stamp" onerror="this.style.display='none'"></div><div class="signature-line">የሰንበት ት/ቤቱ ማህተም / Sunday School Official Stamp</div></div></div><div class="sheet-foot">ይህ የመሠረተ ሕይወት ሰንበት ት/ቤት ይፋዊ የትምህርት ውጤት ነው። እርማት ካስፈለገ የሰንበት ትምህርት ቤቱን ጽሕፈት ቤት ያነጋግሩ። / This is an official MHSS academic record. Verify with the Academic Office if correction is required. · MHSS ERP</div></div></article>`}
 function prepareSlip(){const html=officialSlip();if(!html){showNotice(t('noResults'));return false}$('printRoot').innerHTML=html;return true}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginBtn');btn.disabled=true;$('loginBtnText').textContent=t('loading');$('loginNotice').className='notice';try{const {data,error}=await supabase.functions.invoke('mhss-student-portal',{body:{action:'student_login',student_id:$('studentId').value.trim(),pin:$('pin').value.trim()}});if(error)throw error;if(data?.error)throw new Error(data.error);if(!data?.success)throw new Error(t('badLogin'));payload=data;renderDashboard(data);$('welcome').classList.add('hidden');$('portal').classList.remove('hidden');showView('overview');$('pin').value='';window.scrollTo({top:0,behavior:'smooth'})}catch(err){let message=err.message||t('badLogin');try{const j=await err.context?.json();if(j?.error)message=j.error}catch{}showNotice(message)}finally{btn.disabled=false;$('loginBtnText').textContent=t('login')}});
-$('togglePin').onclick=()=>{const p=$('pin');p.type=p.type==='password'?'text':'password';$('togglePin').textContent=p.type==='password'?'SHOW':'HIDE'};
-$('logoutBtn').onclick=()=>{payload=null;currentView='overview';$('portal').classList.add('hidden');$('welcome').classList.remove('hidden');$('loginForm').reset();$('loginNotice').className='notice';$('pin').type='password';$('togglePin').textContent='SHOW';$('studentId').focus();$('printRoot').innerHTML=''};
+$('togglePin').onclick=()=>{const p=$('pin');p.type=p.type==='password'?'text':'password';$('togglePin').classList.toggle('off',p.type==='password')};
+$('logoutBtn').onclick=()=>{payload=null;currentView='overview';$('portal').classList.add('hidden');$('welcome').classList.remove('hidden');$('loginForm').reset();$('loginNotice').className='notice';$('pin').type='password';$('togglePin').classList.add('off');$('studentId').focus();$('printRoot').innerHTML=''};
 $('amBtn').onclick=()=>setLang('am');$('enBtn').onclick=()=>setLang('en');$('welcomeAmBtn').onclick=()=>setLang('am');$('welcomeEnBtn').onclick=()=>setLang('en');const toggleTheme=()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme};$('themeBtn').onclick=toggleTheme;$('welcomeThemeBtn').onclick=toggleTheme;$('settingsThemeBtn').onclick=toggleTheme;$('settingsAmBtn').onclick=()=>setLang('am');$('settingsEnBtn').onclick=()=>setLang('en');
 $('pdfBtn').onclick=()=>{if(!prepareSlip())return;window.print()};
 $('jpgBtn').onclick=async()=>{const b=$('jpgBtn');if(!prepareSlip())return;b.disabled=true;try{const {default:html2canvas}=await import('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/+esm');const root=$('printRoot');const prior={display:root.style.display,position:root.style.position,left:root.style.left,top:root.style.top};root.style.display='block';root.style.position='fixed';root.style.left='-12000px';root.style.top='0';const node=root.querySelector('.result-sheet');let canvas;try{canvas=await html2canvas(node,{backgroundColor:'#ffffff',scale:2,useCORS:true,windowWidth:1200})}finally{Object.assign(root.style,prior)}const a=document.createElement('a');a.href=canvas.toDataURL('image/jpeg',.96);const g=payload.results[Number($('slipYear').value)||0];a.download=`MHSS-${String(payload.student.id).replace(/[^a-z0-9_-]/gi,'_')}-${String(g.academic_year).replace(/[^a-z0-9_-]/gi,'_')}-Result.jpg`;a.click()}catch(e){alert(lang==='am'?'JPG ማውረድ አልተሳካም። PDF / Print ይጠቀሙ።':'JPG export failed. Please use PDF / Print.')}finally{b.disabled=false}};
 setLang('am');
+</script>
+<script>
+(()=>{const q=id=>document.getElementById(id),p=n=>String(n).padStart(2,'0');
+const sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const half='<path d="M12 3v6m-3-3 3-3 3 3M4 18h2m12 0h2M5.6 11.6 7 13m11.4-1.4L17 13M8 18a4 4 0 0 1 8 0M3 22h18"/>';
+const moon='<path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5z"/>';
+const months=['መስከረም','ጥቅምት','ኅዳር','ታኅሣሥ','ጥር','የካቲት','መጋቢት','ሚያዝያ','ግንቦት','ሰኔ','ሐምሌ','ነሐሴ','ጳጉሜን'];
+const days=['እሑድ','ሰኞ','ማክሰኞ','ረቡዕ','ሐሙስ','ዓርብ','ቅዳሜ'];
+function tick(){
+ const ms=Date.now()+3*36e5,d=new Date(ms),h=d.getUTCHours();
+ const j=Math.floor(ms/864e5)+2440588-1723856,r=j%1461,n=r%365+365*Math.floor(r/1460);
+ const y=4*Math.floor(j/1461)+Math.floor(r/365)-Math.floor(r/1460);
+ const en=q('enBtn').classList.contains('active');
+ const g=h>=5&&h<12?['እንደምን አደራችሁ','Good morning',half]:h>=12&&h<17?['እንደምን ዋላችሁ','Good afternoon',sun]:h>=17&&h<21?['እንደምን አመሻችሁ','Good evening',half]:['ደህና እደሩ','Good night',moon];
+ const part=h<6?'ሌሊት':h<12?'ጠዋት':h<18?'ቀን':'ምሽት';
+ q('wGreet').textContent=g[en?1:0];
+ q('wIcon').innerHTML='<svg class="ic" viewBox="0 0 24 24">'+g[2]+'</svg>';
+ q('wMsg').textContent=en?'Welcome to Meserete Hiwot Sunday School.':'እንኳን ወደ መሠረተ ሕይወት ሰንበት ት/ቤት በደህና መጣችሁ።';
+ q('wTime').textContent=((h+6)%12||12)+':'+p(d.getUTCMinutes())+':'+p(d.getUTCSeconds())+' '+part;
+ q('wDate').textContent=days[d.getUTCDay()]+'፣ '+months[Math.floor(n/30)]+' '+(n%30+1)+' ቀን '+y+' ዓ.ም';
+}
+new MutationObserver(tick).observe(q('enBtn'),{attributes:true,attributeFilter:['class']});
+tick();setInterval(tick,1000)})();
+</script>
+<script>
+(()=>{const q=id=>document.getElementById(id),K='mhss-student-id';
+const load=()=>{let v='';try{v=localStorage.getItem(K)||''}catch{}if(v){q('studentId').value=v;q('rememberMe').checked=true}};
+const save=()=>{try{q('rememberMe').checked?localStorage.setItem(K,q('studentId').value.trim()):localStorage.removeItem(K)}catch{}};
+q('loginForm').addEventListener('submit',save);
+q('rememberMe').addEventListener('change',()=>{if(!q('rememberMe').checked)save()});
+q('logoutBtn').addEventListener('click',()=>setTimeout(load));
+const label=()=>q('rememberText').textContent=q('welcomeEnBtn').classList.contains('active')?'Remember me':'አስታውሰኝ';
+new MutationObserver(label).observe(q('welcomeEnBtn'),{attributes:true,attributeFilter:['class']});
+load();label()})();
+</script>
+<script>
+(()=>{const q=id=>document.getElementById(id),box=document.querySelector('.lg-slides'),mq=matchMedia('(max-width:860px)');
+const all=[...box.children],dots=q('slideDots'),cap=q('slideCap');let list=[],i=0,timer,paused=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function show(n,sweep=true){
+ i=(n+list.length)%list.length;
+ all.forEach(s=>s.classList.toggle('on',s===list[i]));
+ [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+ cap.textContent=list[i].dataset.cap;cap.classList.remove('show');box.classList.remove('sweep');void cap.offsetWidth;cap.classList.add('show');
+ if(sweep)box.classList.add('sweep');
+}
+function play(){clearInterval(timer);q('slidePause').textContent=paused?'▶':'❚❚';q('slidePause').setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');
+ if(!paused)timer=setInterval(()=>{if(!document.hidden&&!q('welcome').classList.contains('hidden'))show(i+1)},6000)}
+function build(){list=all.filter(s=>mq.matches||!s.classList.contains('m-only'));dots.innerHTML='';
+ list.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(k+1));b.onclick=()=>{show(k);play()};dots.appendChild(b)});
+ show(0,false);play()}
+q('slidePause').onclick=()=>{paused=!paused;play()};
+mq.addEventListener('change',build);build()})();
+</script>
+<script>
+(()=>{const q=s=>document.querySelector(s),root=q('#welcome');
+/* ደመናና የማውዝ ብርሃን */
+root.insertAdjacentHTML('afterbegin','<div class="lg-clouds" aria-hidden="true"><i></i><i></i><i></i></div><div class="lg-glow" aria-hidden="true"></div>');
+if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ root.addEventListener('pointermove',e=>{const r=root.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  root.style.setProperty('--px',x+'px');root.style.setProperty('--py',y+'px');
+  root.style.setProperty('--mx',(x/r.width*2-1).toFixed(3));root.style.setProperty('--my',(y/r.height*2-1).toFixed(3))});
+ root.addEventListener('pointerleave',()=>['--mx','--my','--px','--py'].forEach(v=>root.style.removeProperty(v)));
+}
+q('#loginBtn').addEventListener('pointerdown',e=>{const b=e.currentTarget,r=b.getBoundingClientRect(),s=document.createElement('span');s.className='lg-ripple';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';b.appendChild(s);setTimeout(()=>s.remove(),700)});
+/* ቋንቋ */
+const T={
+am:{brand:'መሠረተ ሕይወት ሰንበት ት/ቤት',sub:'የተማሪዎች ፖርታል',title:'እንኳን ወደ <em>መሠረተ ሕይወት</em> ሰንበት ት/ቤት የተማሪዎች ፖርታል በደህና መጣችሁ',tag:'በእምነትና በዕውቀት የማደግ ጉዞዎ',lead:'ውጤትዎን፣ ክትትልዎንና ክፍያዎን በአንድ ስፍራ በቀላሉ ይከታተሉ።',chips:['ውጤት','ክትትል','አፈጻጸም','ክፍያ'],verse:'“ኢየሱስም በጥበብና በቁመት በሞገስም በእግዚአብሔርና በሰው ፊት ያድግ ነበር።” <cite>ሉቃስ 2:52</cite>',id:'መለያ ቁጥር ያስገቡ',pin:'10 አሃዝ PIN'},
+en:{brand:'Meserete Hiwot Sunday School',sub:'STUDENT PORTAL',title:'Welcome to the <em>Meserete Hiwot</em> Sunday School Student Portal',tag:'Growing in faith and knowledge',lead:'Follow your results, attendance and payments with ease, all in one place.',chips:['Results','Attendance','Performance','Payments'],verse:'“And Jesus increased in wisdom and stature, and in favour with God and man.” <cite>Luke 2:52</cite>',id:'Enter your Student ID',pin:'10-digit PIN'}};
+const CAP={'እንኳን ወደ ቤታችን በደህና መጣችሁ':'Welcome home','በአገልግሎት ደስታ':'The joy of service','በኅብረት እናገለግላለን':'Serving together','በአንድነት እንቆማለን':'Standing as one','በዝማሬ እናመስግን':'Praise in song','በደስታ እንዘምር':'Sing with joy'};
+const cap=q('#slideCap');
+function caption(){const am=q('.lg-slide.on')?.dataset.cap;if(!am)return;const v=document.documentElement.lang==='en'?CAP[am]:am;if(cap.textContent!==v)cap.textContent=v}
+function apply(){const t=T[document.documentElement.lang]||T.am;
+ q('.lg-brand b').textContent=t.brand;q('.lg-brand span').textContent=t.sub;q('.lg-intro h1').innerHTML=t.title;q('.lg-en').textContent=t.tag;q('.lg-lead').textContent=t.lead;
+ root.querySelectorAll('.lg-chips li').forEach((li,i)=>li.textContent=t.chips[i]);
+ q('.lg-intro blockquote').innerHTML=t.verse;q('#studentId').placeholder=t.id;q('#pin').placeholder=t.pin;caption()}
+new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+new MutationObserver(caption).observe(cap,{childList:true});
+apply()})();
+</script>
+<script>
+(()=>{const q=s=>document.querySelector(s),root=q('#welcome'),en=()=>document.documentElement.lang==='en';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* 1. የመክፈቻና 2. የስኬት ገጽ */
+function splash(icon,title,sub,ms){
+ const d=document.createElement('div');d.className='lg-splash';d.setAttribute('role','status');
+ d.innerHTML='<div class="lg-ring">'+icon+'</div><b></b><span></span>';
+ d.querySelector('b').textContent=title;d.querySelector('span').textContent=sub;
+ const close=()=>{d.classList.add('out');setTimeout(()=>d.remove(),700)};
+ d.onclick=close;document.body.appendChild(d);setTimeout(close,ms);
+}
+let seen=false;try{seen=sessionStorage.getItem('mhss-intro');sessionStorage.setItem('mhss-intro','1')}catch{}
+if(!seen&&!calm)splash('<img src="logo.png" alt="" onerror="this.style.visibility=\'hidden\'">','መሠረተ ሕይወት ሰንበት ት/ቤት','MESERETE HIWOT SUNDAY SCHOOL',2200);
+
+let closed=q('#portal').classList.contains('hidden');
+new MutationObserver(()=>{const now=q('#portal').classList.contains('hidden');
+ if(closed&&!now)splash('<svg viewBox="0 0 48 48"><path d="M10 25l10 10 19-21"/></svg>',en()?'Welcome!':'እንኳን ደህና መጣችሁ!',q('#studentName').textContent,2300);
+ closed=now;draw()}).observe(q('#portal'),{attributes:true,attributeFilter:['class']});
+
+/* 3. PIN ማስገቢያ */
+const pin=q('#pin'),wrap=document.createElement('div');wrap.className='lg-pinwrap';
+pin.replaceWith(wrap);wrap.innerHTML='<span class="lg-pins" aria-hidden="true">'+'<i></i>'.repeat(10)+'</span>';wrap.appendChild(pin);
+const boxes=wrap.querySelectorAll('i');
+function draw(){const v=pin.value;boxes.forEach((b,i)=>{const c=v[i];b.textContent=c&&pin.type==='text'?c:'';
+ b.classList.toggle('full',!!c);b.classList.toggle('dot',!!c&&pin.type==='password');b.classList.toggle('next',i===v.length)})}
+pin.addEventListener('input',()=>{pin.value=pin.value.replace(/\D/g,'').slice(0,10);draw()});
+new MutationObserver(draw).observe(pin,{attributes:true,attributeFilter:['type']});
+q('#loginForm').addEventListener('reset',()=>setTimeout(draw));
+draw();
+
+/* 4. የዕለቱ ጥቅስ፦ ከኢትዮጵያ ኦርቶዶክስ ተዋሕዶ መጽሐፍ ቅዱስ */
+const V=[
+['አምናችሁም በጸሎት የምትለምኑትን ሁሉ ትቀበላላችሁ፤','21፥22'],
+['እስከ መጨረሻ የሚጸና ግን እርሱ ይድናል።','24፥13'],
+['ሰማይና ምድር ያልፋሉ፤ ቃሌ ግን አያልፍም።','24፥35'],
+['መልካም ሰው ከልቡ መልካም መዝገብ መልካም ነገርን ያወጣል፤ ክፉ ሰውም ከክፉ መዝገብ ክፉ ነገርን ያወጣል።','12፥35'],
+['ጌታችሁ በምን ሰዓት እንዲመጣ አታውቁምና እንግዲህ ንቁ።','24፥42'],
+['በሰማያት ያለውን የአባቴን ፈቃድ የሚያደርግ ሁሉ፥ እርሱ ወንድሜ እኅቴም እናቴም ነውና፤','12፥50']];
+const quote=q('.lg-intro blockquote');
+function verse(){const [text,ref]=V[Math.floor((Date.now()+3*36e5)/864e5)%V.length];
+ const html='<small>'+(en()?'VERSE OF THE DAY':'የዕለቱ ጥቅስ')+'</small>“'+text+'” <cite>'+(en()?'Matthew '+ref.replace('፥',':'):'ማቴዎስ '+ref)+'</cite>';
+ if(quote.dataset.v!==html){quote.dataset.v=html;quote.innerHTML=html}}
+new MutationObserver(()=>{if(!quote.querySelector('small')){delete quote.dataset.v;verse()}}).observe(quote,{childList:true});
+new MutationObserver(verse).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+verse();setInterval(verse,6e4)})();
 </script>
 </body></html>
