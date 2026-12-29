@@ -552,6 +552,43 @@ html[data-theme="light"] #view-progress .insight-metric,html[data-theme="light"]
 ::highlight(mhss-study-highlight){background:rgba(255,210,65,.62);color:inherit}
 @media(max-width:700px){.learning-material-grid{grid-template-columns:1fr}.learning-toolbar input{max-width:none;width:100%}.learning-material-preview{height:160px}}
 
+
+/* Personal attendance calendar: scoped to the attendance page. */
+#personalAttendanceCalendar{margin-bottom:16px}
+.pc-gregorian-date{display:block;color:var(--muted);font-size:10px;margin:4px 0 8px}
+.personal-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.personal-calendar-grid .pc-weekday{text-align:center;color:var(--muted);font-size:10px;padding:6px 0}
+.personal-calendar-grid .pc-day{min-height:52px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font:inherit;font-size:13px}
+.personal-calendar-grid .pc-day small{font-size:8px;line-height:1.2}
+.personal-calendar-grid .pc-day:disabled{cursor:default;opacity:.55}
+.personal-calendar-grid .pc-day[aria-pressed="true"]{outline:2px solid var(--gold);outline-offset:1px}
+.personal-calendar-grid .pc-day.present{background:rgba(34,197,94,.15);color:#16a34a}
+.personal-calendar-grid .pc-day.late{background:rgba(245,158,11,.17);color:#b7790b}
+.personal-calendar-grid .pc-day.absent{background:rgba(239,68,68,.15);color:#dc2626}
+.personal-calendar-grid .pc-day.permission{background:rgba(59,130,246,.15);color:#3b82f6}
+.personal-calendar-detail{margin-top:12px;color:var(--text);font-size:12px;line-height:1.7}
+.personal-calendar-detail .pc-detail-row{border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:6px;background:var(--surface2)}
+@media(max-width:480px){.personal-calendar-grid{gap:3px}.personal-calendar-grid .pc-day{min-height:40px;font-size:11px;border-radius:6px}.personal-calendar-grid .pc-day small{font-size:7px}}
+
+.pc-navigation{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.pc-navigation button,.pc-navigation select{border:1px solid var(--line,rgba(160,140,100,.4));border-radius:10px;background:transparent;color:inherit;padding:9px 13px;font:inherit}.pc-navigation button{cursor:pointer}.pc-navigation select{flex:1;min-width:120px}.pc-navigation button:hover{background:rgba(180,150,90,.15)}
+
+/* First-login notification permission explainer */
+.student-push-permission-overlay{position:fixed;inset:0;z-index:150;background:rgba(7,14,27,.68);backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px}
+.student-push-permission-overlay.hidden{display:none}
+.student-push-permission-card{width:min(460px,100%);padding:28px;border:1px solid rgba(212,175,55,.38);border-radius:24px;background:var(--surface);color:var(--text);box-shadow:0 28px 90px rgba(0,0,0,.34);text-align:center;animation:mhssPushIn .24s ease-out}
+.student-push-permission-icon{width:62px;height:62px;margin:0 auto 17px;display:grid;place-items:center;border-radius:20px;background:rgba(212,175,55,.14);font-size:29px}
+.student-push-permission-kicker{font-size:9px;letter-spacing:.16em;font-weight:900;color:var(--gold)}
+.student-push-permission-card h2{font-size:22px;margin:8px 0 9px;color:var(--text)}
+.student-push-permission-card p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+.student-push-permission-note{display:grid;gap:4px;text-align:left;margin:19px 0;padding:13px 14px;border:1px solid var(--edge);border-radius:14px;background:var(--surface2);font-size:11px;color:var(--muted)}
+.student-push-permission-note strong{color:var(--gold)}
+.student-push-permission-actions{display:flex;gap:9px}.student-push-permission-actions button{flex:1;min-height:45px;border-radius:12px;font-size:11px;font-weight:850;cursor:pointer}
+.student-push-secondary{border:1px solid var(--edge);background:var(--surface2);color:var(--text)}
+.student-push-primary{border:1px solid #c59a28;background:linear-gradient(135deg,#f3dc8d,#c59a28 58%,#f1d77b);color:#211a08;box-shadow:0 8px 22px rgba(212,175,55,.2)}
+.student-push-status{min-height:16px;margin-top:11px;font-size:10px;color:var(--muted)}
+@keyframes mhssPushIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){.student-push-permission-card{padding:22px 18px;border-radius:21px}.student-push-permission-actions{flex-direction:column-reverse}}
+
 </style>
 <style id="exam-mode-styles">
 body.exam-mode{overflow:hidden}
@@ -641,6 +678,23 @@ body.exam-mode #examRunner .exam-runner-actions{display:flex;justify-content:spa
 .mark-pill.total{border-color:var(--gold);background:#0e1b33;color:#f1d77b}.mark-pill.total b,.mark-pill.total i{color:#f1d77b!important}
 .mark-pill.pending{font-size:11px;color:var(--muted)}
 @media print{body{display:none!important}}
+</style>
+
+<style id="mhss-mobile-performance-optimization">
+/* Mobile performance: preserve the visual design while reducing continuous GPU/compositing work. */
+@media (max-width: 680px) and (hover: none) {
+  #welcome .lg-clouds, #welcome .lg-glow { display:none !important; }
+  #welcome .lg-slides { translate:none !important; transition:none !important; }
+  #welcome .lg-slide { transition:opacity .35s ease !important; }
+  #welcome .lg-slide img, #welcome .lg-slide.on img, #welcome .lg-slide:nth-child(even).on img { transform:none !important; transition:opacity .35s ease !important; }
+  #welcome .login-panel, #welcome .lg-card { backdrop-filter:blur(8px) !important; -webkit-backdrop-filter:blur(8px) !important; }
+  #welcome.lg .lg-btn { animation:none !important; background:linear-gradient(135deg,#fbe9a8,#d4af37 58%,#a97c12) !important; box-shadow:0 6px 16px rgba(212,175,55,.2) !important; }
+  #welcome.lg .lg-btn::before, #welcome.lg .lg-btn::after { display:none !important; animation:none !important; }
+  #welcome .lg-ripple { display:none !important; }
+}
+@media (max-width: 680px) and (prefers-reduced-motion: reduce) {
+  #welcome .lg-slide, #welcome .lg-slide img { transition:none !important; }
+}
 </style>
 </head>
 <body>
@@ -785,8 +839,9 @@ body.exam-mode #examRunner .exam-runner-actions{display:flex;justify-content:spa
      <div class="attendance-hero-copy"><span class="premium-kicker" id="attendanceHeroKicker">YOUR ATTENDANCE</span><h3 id="attendanceHeroTitle">Every day is a step forward.</h3><p id="attendanceHeroSub">Your recorded attendance, presented in one clear view.</p><div class="attendance-hero-pills" id="attendanceHeroPills"></div></div>
     </section>
     <section class="insight-metrics" id="attendanceMetrics"></section>
+    <section class="insight-panel" id="personalAttendanceCalendar"><div class="insight-panel-head"><div><h3 id="personalCalendarTitle">My Attendance Calendar</h3><p id="personalCalendarSub">Select a day to view its attendance details.</p></div></div><div class="pc-navigation"><button type="button" id="pcPrev" aria-label="Previous month">‹</button><select id="pcMonth" aria-label="Calendar month"></select><button type="button" id="pcNext" aria-label="Next month">›</button><button type="button" id="pcToday">Today</button></div><div id="personalMonthSummary" class="personal-calendar-detail"></div><div id="personalCalendarGrid" class="personal-calendar-grid"></div><div id="personalCalendarDetail" class="personal-calendar-detail" aria-live="polite"></div></section>
     <section class="insight-panel"><div class="insight-panel-head"><div><h3 id="monthlyAttendanceTitle">Monthly Attendance Report</h3><p id="monthlyAttendanceSub">Recorded attendance entries.</p></div></div><div class="annual-chart" id="monthlyAttendanceChart"></div></section>
-    <section class="insight-panel"><div class="insight-panel-head"><div><h3 id="attendanceHistoryTitle">Attendance History</h3><p id="attendanceHistorySub">Sourced from MHSS Attendance Records.</p></div></div><div class="attendance-records" id="attendanceRecords"></div></section>
+    
    </section>
    <section class="portal-view" id="view-learning" hidden>
     <div class="view-heading"><div><h2 id="learningPageTitle">My Learning</h2><p id="learningPageSub">Learning materials assigned to your class.</p></div><button class="btn btn-glass" id="learningRefreshBtn" type="button">↻ Refresh</button></div>
@@ -858,6 +913,17 @@ body.exam-mode #examRunner .exam-runner-actions{display:flex;justify-content:spa
    <div id="studentNotificationList" class="student-notification-list"><div class="empty">No notifications yet.</div></div>
   </section>
  </div>
+ <div id="studentPushPermissionModal" class="student-push-permission-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="studentPushPermissionTitle">
+  <section class="student-push-permission-card">
+   <div class="student-push-permission-icon">🔔</div>
+   <div class="student-push-permission-kicker">MESERETE HIWOT SUNDAY SCHOOL</div>
+   <h2 id="studentPushPermissionTitle">Stay updated with MHSS</h2>
+   <p id="studentPushPermissionText">Allow notifications to receive important school announcements, examination updates and published results.</p>
+   <div class="student-push-permission-note"><strong>የእርስዎ ምርጫ ነው</strong><span id="studentPushPermissionNote">You can change notification permission later in your browser settings.</span></div>
+   <div class="student-push-permission-actions"><button type="button" id="studentPushNotNow" class="student-push-secondary">Not now</button><button type="button" id="studentPushAllow" class="student-push-primary">Allow Notifications</button></div>
+   <div id="studentPushPermissionStatus" class="student-push-status" aria-live="polite"></div>
+  </section>
+ </div>
  <div id="firstPasswordModal" class="password-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="firstPasswordTitle">
   <section id="firstPasswordPanel" class="password-modal-card" aria-live="polite">
    <div class="password-modal-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z"/><path d="m9 15 2 2 4-4"/></svg></div>
@@ -882,7 +948,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.121.0';
 // The existing portal stays connected to the ERP project. Examination requests use the separate LMS project.
 const lmsSupabase = createClient('https://pbaybfpvwaoqfavrbths.supabase.co', 'sb_publishable_WTKgQp0Aul8iShrFVD5xNg_jjzJRt5a', { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
 const $=id=>document.getElementById(id);const browserLang=(navigator.language||navigator.userLanguage||'en').toLowerCase().startsWith('am')?'am':'en';let lang=(()=>{try{return localStorage.getItem('mhss-student-language')||browserLang}catch{return browserLang}})(),payload=null,theme=(()=>{try{return localStorage.getItem('mhss-student-theme')||'light'}catch{return 'light'}})(),currentView='overview',lmsExamToken=null;document.documentElement.dataset.theme=theme;
-const examState={exams:[],selected:null,runner:null,answers:{},current:0,timer:null,autosave:null,periodicSave:null,history:[],result:null,receipt:null,tab:'all',marked:new Set(),sidebarOpen:true,fontSize:'medium',saveStatus:'saved',saveInFlight:null,saveQueued:false,submitting:false,warningShown:new Set(),previousRemaining:null,timeoutRetry:null,saveRetryTimer:null,lastSavedSnapshot:'{}'};
+const examState={exams:[],selected:null,runner:null,answers:{},current:0,timer:null,autosave:null,periodicSave:null,history:[],result:null,receipt:null,tab:'all',marked:new Set(),sidebarOpen:true,fontSize:'medium',saveStatus:'saved',saveInFlight:null,saveQueued:false,submitting:false,warningShown:new Set(),previousRemaining:null,securityPaused:false,pausedRemainingMs:null,securitySeenWarningCount:0,securityPoll:null,offlineDetected:false,timeoutRetry:null,saveRetryTimer:null,lastSavedSnapshot:'{}'};
 const T={am:{welcome:'እንኳን ወደ <span>መሠረተ ሕይወት</span> ሰንበት ት/ቤት የውጤት ማዕከል በደህና መጡ',welcomeText:'ውጤታችሁን፣ የእያንዳንዱን ትምህርት ነጥብና የውጤት ካርዳችሁን እዚሁ ማየት ትችላላችሁ።',welcomeFoot:'የተማሪዎች የግል ገጽ',loginTitle:'የተማሪ መግቢያ',loginSub:'የተማሪ መለያ ቁጥርዎንና ጊዜያዊ PIN ወይም የግል Password ያስገቡ።',studentIdLabel:'የተማሪ መለያ ቁጥር',pinLabel:'የግል PIN',login:'ግባ',help:'የሚስጥር ቁጥርዎ ከጠፋብዎ ወይም ከረሱት የሰንበት ትምህርት ቤቱን ቢሮ ይጠይቁ።',logout:'ውጣ',profile:'የግል የትምህርት መዝገብ',class:'ክፍል',studentId:'መለያ ቁጥር',christian:'የክርስትና ስም',overview:'የውጤትዎ ማጠቃለያ',overviewSub:'የተማሩባቸው ዓመታትና ያገኙት ውጤት',history:'የትምህርት መዝገብ',historySub:'የትምህርት ዓመት፣ ሴሚስተር እና የትምህርት ዝርዝሮች',years:'የትምህርት ዓመታት',subjects:'ትምህርቶች',average:'አጠቃላይ አማካይ',annual:'ዓመታዊ ውጤት',semester:'ሴሚስተር',total:'ጠቅላላ',grade:'ደረጃ',details:'የውጤት ዝርዝር',assessment:'የፈተና / የምዘና ዓይነት',obtained:'ያገኘው',maximum:'ከፍተኛ ነጥብ',weight:'ክብደት',score:'ውጤት',status:'ሁኔታ',complete:'የተሟላ',incomplete:'ያልተሟላ',download:'ይፋዊ የውጤት ወረቀት',downloadSub:'የውጤት ካርድዎን በፎቶ (JPG) ያውርዱ።',pdf:'PDF / አትም',jpg:'JPG አውርድ',noResults:'እስካሁን የተመዘገበ የትምህርት ውጤት የለም።',loading:'እያረጋገጥን ነው…',badLogin:'የመለያ ቁጥሩ ወይም PIN ተሳስቷል። እንደገና ይሞክሩ።',slipTitle:'የተማሪ ውጤት',issue:'የተሰጠበት ቀን',name:'የተማሪ ስም',academicYear:'የትምህርት ዓመት',subject:'ትምህርት',remark:'አጠቃላይ አስተያየት',notConfigured:'ደረጃ አልተዋቀረም',outstanding:'እጅግ በጣም ጥሩ',excellent:'በጣም ጥሩ',veryGood:'በጥሩ ሁኔታ',good:'ጥሩ',satisfactory:'አማካይ',needs:'ማሻሻል ያስፈልጋል',notPassing:'የማለፊያ ውጤት አልተገኘም',progressTitle:'የትምህርት ለውጥዎ',progressSub:'ውጤትዎን፣ ጎበዝ የሆኑበትን ትምህርትና ለውጥዎን ይመልከቱ',annualTrendTitle:'ዓመታዊ የውጤት እድገት',annualTrendSub:'የተሟሉ ዓመታዊ ውጤቶች ብቻ',semesterTrendTitle:'የሴሚስተር ንጽጽር',semesterTrendSub:'የመጀመሪያና የሁለተኛ ሴሚስተር አማካይ',attendanceTitle:'የተማሪ ክትትል',attendanceSub:'በየቀኑና በየወሩ የነበረዎት መገኘት',attendanceRate:'የመገኘት መቶኛ',present:'ተገኝቷል',late:'ያረፈደ',absent:'የቀረ',permission:'ፈቃድ',attendanceRecords:'የክትትል መዝገቦች',markedDays:'የተመዘገቡ ቀናት',bestAverage:'ከፍተኛ አማካይ',latestAverage:'የቅርብ ዓመት አማካይ',completedYears:'የተሟሉ ዓመታት',changeFromPrevious:'ከቀዳሚው ዓመት ለውጥ',monthlyAttendance:'ወርሃዊ የመገኘት ሪፖርት',monthlyAttendanceSub:'የተመዘገቡ የክትትል መረጃዎች',attendanceHistory:'የክትትል ታሪክ',attendanceHistorySub:'ከትምህርት ቤቱ የመገኘት መዝገብ የተወሰደ',allMonths:'ሁሉም ወራት',noAttendance:'እስካሁን የክትትል መረጃ አልተመዘገበም።',noProgress:'የተሟላ ዓመታዊ ውጤት ገና የለም።',semesterOne:'ሴሚስተር 1',semesterTwo:'ሴሚስተር 2',noMonthRecords:'በዚህ ወር የተመዘገበ መረጃ የለም።',records:'መዝገቦች',lateMinutes:'የዘገየበት ደቂቃ',attendanceRateNote:'በፈቃድ የቀሩበት ቀን በመገኘት መቶኛ ውስጥ አይቆጠርም።'},en:{welcome:'Welcome to the <span>Meserete Hiwot</span> Sunday School Result Center',welcomeText:'Securely view your academic results, detailed subject assessments, and official result slips in one place.',welcomeFoot:'Personal student academic information center',loginTitle:'Student Login',loginSub:'Enter your Student ID and your temporary PIN or personal password.',studentIdLabel:'Student ID',pinLabel:'Personal PIN',login:'Login',help:'If you lose or forget your PIN, contact the Sunday School office.',logout:'Log Out',profile:'PERSONAL ACADEMIC RECORD',class:'Class',studentId:'Student ID',christian:'Christian Name',overview:'Academic Overview',overviewSub:'Your registered academic years and overall performance',history:'Academic Records',historySub:'Academic years, semesters and subject details',years:'Academic Years',subjects:'Subjects',average:'Overall Average',annual:'Annual Result',semester:'Semester',total:'Total',grade:'Grade',details:'Assessment Details',assessment:'Assessment',obtained:'Obtained',maximum:'Maximum',weight:'Weight',score:'Score',status:'Status',complete:'Complete',incomplete:'Incomplete',download:'Official Result Slip',downloadSub:'Download the official MHSS result slip used by the Student Result Center as JPG.',pdf:'PDF / Print',jpg:'Download JPG',noResults:'No academic results are available yet.',loading:'Verifying…',badLogin:'Student ID or PIN is incorrect.',slipTitle:'STUDENT RESULT',issue:'Issue Date',name:'Student Name',academicYear:'Academic Year',subject:'Subject',remark:'Overall Remark',notConfigured:'Grade scale not configured',outstanding:'Outstanding',excellent:'Excellent',veryGood:'Very Good',good:'Good',satisfactory:'Satisfactory',needs:'Needs Improvement',notPassing:'Not Passing',progressTitle:'Academic Performance Overview',progressSub:'Explore your subject strengths, academic averages and progress over time',annualTrendTitle:'Annual Academic Progress',annualTrendSub:'Completed annual results only',semesterTrendTitle:'Semester Comparison',semesterTrendSub:'Semester 1 and Semester 2 averages',attendanceTitle:'Student Attendance',attendanceSub:'Attendance status, monthly report and daily history',attendanceRate:'Attendance Rate',present:'Present',late:'Late',absent:'Absent',permission:'Permission',attendanceRecords:'Attendance Records',markedDays:'Recorded Days',bestAverage:'Best Average',latestAverage:'Latest Annual Average',completedYears:'Completed Years',changeFromPrevious:'Change from Previous Year',monthlyAttendance:'Monthly Attendance Report',monthlyAttendanceSub:'Recorded attendance entries',attendanceHistory:'Attendance History',attendanceHistorySub:'Sourced from MHSS Attendance Records',allMonths:'All Months',noAttendance:'No attendance records have been recorded yet.',noProgress:'No completed annual result is available yet.',semesterOne:'Semester 1',semesterTwo:'Semester 2',noMonthRecords:'No records for this month.',records:'records',lateMinutes:'Minutes late',attendanceRateNote:'Permission is excluded from the attendance-rate calculation.'}};
 const UI={
  am:{navOverview:'ዋና ገጽ',navProfile:'የእኔ መረጃ',navResults:'ውጤቶች',navAttendance:'የመገኘት መዝገብ',navProgress:'የትምህርት ለውጥ',navExaminations:'ፈተናዎቼ',navPayments:'ክፍያዎቼ',navSettings:'ማስተካከያ',more:'ተጨማሪ',sidebar:'የተማሪ ገጽ',overviewSubNew:'ውጤትዎን፣ መገኘትዎንና ክፍያዎን እዚሁ ማየት ይችላሉ።',quickResults:'ውጤቶቼ',quickResultsSub:'የየሴሚስተሩን ውጤትና የውጤት ካርድዎን ይመልከቱ።',quickAttendance:'የመገኘት መዝገብ',quickAttendanceSub:'በየቀኑና በየወሩ መገኘትዎን ይመልከቱ።',quickProgress:'የትምህርት ለውጥ',quickProgressSub:'ውጤትዎ እየተሻሻለ መሆኑን ይመልከቱ።',quickPayments:'ክፍያዎቼ',quickPaymentsSub:'የከፈሉትንና የቀረብዎትን ክፍያ ይመልከቱ።',quickProfile:'የእኔ መረጃ',quickProfileSub:'ስለ እርስዎ የተመዘገበውን መረጃ ይመልከቱ።',quickSettings:'ማስተካከያ',quickSettingsSub:'ቋንቋና የገጹን ቀለም ይቀይሩ።',profilePageTitle:'የእኔ መረጃ',profilePageSub:'በሰንበት ትምህርት ቤቱ የተመዘገበው መረጃዎ።',profileDetailsTitle:'የግል መረጃ',profileDetailsSub:'በትምህርት ቤቱ መዝገብ ላይ ያለው መረጃ።',profilePageKicker:'የተማሪ መለያ',profileRecordStatus:'ይፋዊ የተማሪ መዝገብ',profileIdentityLabel:'የተማሪ መገለጫ',profileIdCaption:'የተማሪ መለያ',profileClassCaption:'ክፍል',profileChristianCaption:'የክርስትና ስም',profileCompletionLabel:'የመረጃ ሙሉነት',profileCompletionHint:'በትምህርት ቤቱ በተመዘገበው መረጃ መሠረት',profilePersonalKicker:'የግል መዝገብ',profileIdentityDetailsTitle:'የመለያና የትምህርት መረጃ',profileIdentityDetailsSub:'ይፋዊ የተማሪ መለያና የትምህርት መረጃዎ።',profileContactDetailsTitle:'የመገኛ መረጃ',profileContactDetailsSub:'በተማሪ መዝገብዎ ውስጥ የተመዘገበ የመገኛ መረጃ።',profileRecordNote:'ይህ ገጽ በMHSS የተማሪ መዝገብ ውስጥ ያለውን መረጃ ያሳያል። ማስተካከያ ካስፈለገ የትምህርት ቤቱን ቢሮ ያነጋግሩ።',fullName:'ሙሉ ስም',fileNumber:'የፋይል ቁጥር',gender:'ጾታ',dob:'የትውልድ ቀን',age:'ዕድሜ',address:'አድራሻ',email:'ኢሜይል',phone:'ስልክ ቁጥር',emergency:'የአደጋ ጊዜ ተጠሪ',paymentsTitle:'የእኔ ክፍያ',paymentsSub:'የከፈሉትንና የቀረብዎትን ክፍያ ይመልከቱ።',paid:'የተከፈለ',paymentHistory:'ከዚህ በፊት የከፈሉት',paymentHistorySub:'በመለያ ቁጥርዎ የተመዘገቡ ክፍያዎች።',noPayments:'እስካሁን የተመዘገበ ክፍያ የለም።',settingsTitle:'ማስተካከያ',settingsSub:'ገጹን ለእርስዎ እንዲመች ያድርጉ።',language:'ቋንቋ',languageSub:'የሚፈልጉትን ቋንቋ ይምረጡ።',appearance:'የገጹ ቀለም',appearanceSub:'ገጹን ጨለማ ወይም ብርሃናማ ያድርጉ።',changeTheme:'ቀለም ቀይር',paidStatus:'ተከፍሏል',pendingStatus:'ገና አልተረጋገጠም',otherStatus:'ተመዝግቧል'},
@@ -954,13 +1020,17 @@ function renderPayments(rows=[]){
  const payments=Array.isArray(rows)?rows:[];
  const isPaid=p=>['paid','completed','confirmed','successful','success'].includes(String(p.status||'').trim().toLowerCase());
  const isUnpaid=p=>['pending','unpaid','due','outstanding','not paid'].includes(String(p.status||'').trim().toLowerCase());
- const paidRows=payments.filter(isPaid),unpaidRows=payments.filter(isUnpaid);
- const paid=paidRows.reduce((sum,p)=>sum+(Number(p.amount)||0),0),unpaid=unpaidRows.reduce((sum,p)=>sum+(Number(p.amount)||0),0);
+ // Annual fee in ETB. The portal receives payment records from Finance Management.
+ const annualFee=600;
+ const paidRows=payments.filter(isPaid);
+ const paid=paidRows.reduce((sum,p)=>sum+(Number(p.amount)||0),0);
+ const balance=Math.max(0,annualFee-paid);
+ const credit=Math.max(0,paid-annualFee);
  $('paymentSummary').innerHTML=[
+  paymentCard(lang==='am'?'ዓመታዊ ክፍያ':'Annual Fee',money(annualFee),lang==='am'?'የአንድ ዓመት ክፍያ':'One academic year'),
   paymentCard(ui('paid'),money(paid),`${paidRows.length} ${lang==='am'?'የተከፈሉ መዝገቦች':'paid records'}`),
-  paymentCard(lang==='am'?'ያልተከፈለ / በመጠባበቅ ላይ':'Unpaid / Pending',money(unpaid),`${unpaidRows.length} ${lang==='am'?'ያልተከፈሉ መዝገቦች':'unpaid records'}`),
-  paymentCard(lang==='am'?'ጠቅላላ የተመዘገቡ':'Total Recorded',money(payments.reduce((sum,p)=>sum+(Number(p.amount)||0),0)),`${payments.length} ${lang==='am'?'መዝገቦች':'records'}`)
- ].join('');
+  paymentCard(lang==='am'?'ቀሪ ሂሳብ':'Remaining Balance',money(balance),balance>0?(lang==='am'?'ያልተከፈለ':'Outstanding'):(lang==='am'?'ሙሉ በሙሉ ተከፍሏል':'Fully paid'))
+ ].concat(credit>0?[paymentCard(lang==='am'?'ትርፍ ክፍያ':'Overpayment',money(credit))]:[]).join('');
  $('paymentHistory').innerHTML=payments.length?payments.map(p=>{const st=String(p.status||'').trim().toLowerCase(),paidFlag=isPaid(p),pendingFlag=isUnpaid(p),label=paidFlag?ui('paidStatus'):pendingFlag?(lang==='am'?'ያልተከፈለ':'Unpaid'):ui('otherStatus'),date=p.paid_date||p.ec_paid_date||p.created_at,desc=[p.period,p.plan,p.method].filter(Boolean).join(' · ');return `<article class="payment-row"><div><strong>${esc(dateLabel(date))}</strong><small>${esc(desc||p.note||'—')}</small></div><b>${esc(money(p.amount))}</b><span class="payment-state ${paidFlag?'paid':pendingFlag?'pending':''}">${esc(label)}</span></article>`}).join(''):`<div class="empty">${ui('noPayments')}</div>`;
 }
 function paymentCard(label,value,foot=''){return `<article class="payment-card"><small>${esc(label)}</small><strong>${esc(value)}</strong>${foot?`<em>${esc(foot)}</em>`:''}</article>`}
@@ -968,7 +1038,7 @@ let learningMaterialsCache=[],learningFilter='all',activeLearningMaterial=null,r
 const learningCategoryLabel=category=>({textbook:lang==='am'?'የመማሪያ መጽሐፍ':'Textbook',note:lang==='am'?'ማስታወሻ':'Note',document:lang==='am'?'ሰነድ':'Document',image:lang==='am'?'ምስል':'Image',video:lang==='am'?'ቪዲዮ':'Video',other:lang==='am'?'ሌላ':'Other'}[category]||category||'Other');
 function learningApiError(message){const n=$('learningNotice');n.textContent=message;n.className='learning-notice error';n.hidden=false;}
 function learningTypeLabel(type){const labels={note:lang==='am'?'ጽሑፍ ማስታወሻ':'Text Note',pdf:'PDF',document:lang==='am'?'ሰነድ':'Document',image:lang==='am'?'ምስል':'Image',video:lang==='am'?'ቪዲዮ':'Video'};return labels[type]||type;}
-function renderLearningMaterials(){const grid=$('learningMaterialGrid');if(!grid)return;const term=$('learningSearch').value.trim().toLowerCase();const rows=learningMaterialsCache.filter(m=>(learningFilter==='all'||(m.category||'other')===learningFilter)&&[m.title,m.description,m.target_grade,m.original_filename].some(v=>String(v||'').toLowerCase().includes(term)));if(!rows.length){grid.innerHTML=`<div class="empty">${lang==='am'?'ለክፍልዎ የተመደበ መርጃ አልተገኘም።':'No learning materials found for your class.'}</div>`;return;}grid.innerHTML=rows.map(m=>{const url=m.signed_url||'';let preview='';if(m.material_type==='image'&&url)preview=`<div class="learning-material-preview"><img src="${esc(url)}" alt="${esc(m.title)}" loading="lazy"></div>`;else if(m.material_type==='video'&&url)preview=`<div class="learning-material-preview"><video muted preload="metadata" src="${esc(url)}"></video></div>`;else preview=`<div class="learning-material-preview"><div class="learning-material-filemark">${m.material_type==='pdf'?'PDF':m.material_type==='document'?'DOC':'✎'}</div></div>`;return `<article class="learning-material-card">${preview}<div class="learning-material-body"><div class="learning-material-meta"><span>${esc(learningCategoryLabel(m.category||'other'))}</span><span>${esc(m.target_grade)}</span></div><h3>${esc(m.title)}</h3>${m.description?`<p>${esc(m.description)}</p>`:''}<div class="learning-material-actions"><button type="button" class="learning-card-open" data-learning-open="${esc(m.id)}">${lang==='am'?'በዚህ ገጽ ክፈት':'Open in Reader'} ↗</button></div></div></article>`}).join('');}
+function renderLearningMaterials(){const grid=$('learningMaterialGrid');if(!grid)return;const term=$('learningSearch').value.trim().toLowerCase();const rows=learningMaterialsCache.filter(m=>(learningFilter==='all'||(m.category||'other')===learningFilter)&&[m.title,m.description,m.target_grade,m.original_filename].some(v=>String(v||'').toLowerCase().includes(term)));if(!rows.length){grid.innerHTML=`<div class="empty">${lang==='am'?'ለክፍልዎ የተመደበ መርጃ አልተገኘም።':'No learning materials found for your class.'}</div>`;return;}grid.innerHTML=rows.map(m=>{const url=m.signed_url||'';let preview='';if(m.cover_url)preview=`<div class="learning-material-preview"><img src="${esc(m.cover_url)}" alt="${esc(m.title)}" loading="lazy" style="object-fit:contain"></div>`;else if(m.material_type==='image'&&url)preview=`<div class="learning-material-preview"><img src="${esc(url)}" alt="${esc(m.title)}" loading="lazy"></div>`;else if(m.material_type==='video'&&url)preview=`<div class="learning-material-preview"><video muted preload="metadata" src="${esc(url)}"></video></div>`;else preview=`<div class="learning-material-preview"><div class="learning-material-filemark">${m.material_type==='pdf'?'PDF':m.material_type==='document'?'DOC':'✎'}</div></div>`;return `<article class="learning-material-card">${preview}<div class="learning-material-body"><div class="learning-material-meta"><span>${esc(learningCategoryLabel(m.category||'other'))}</span><span>${esc(m.target_grade)}</span></div><h3>${esc(m.title)}</h3>${m.description?`<p>${esc(m.description)}</p>`:''}<div class="learning-material-actions"><button type="button" class="learning-card-open" data-learning-open="${esc(m.id)}">${lang==='am'?'በዚህ ገጽ ክፈት':'Open in Reader'} ↗</button></div></div></article>`}).join('');}
 function learningStorageKey(kind,id){return `mhss_lms_${kind}_${id}`;}
 function readLearningList(kind,id){try{return JSON.parse(localStorage.getItem(learningStorageKey(kind,id))||'[]')}catch{return []}}
 async function loadPdfJs(){if(window.pdfjsLib)return window.pdfjsLib;if(window.__mhssPdfJsPromise)return window.__mhssPdfJsPromise;window.__mhssPdfJsPromise=import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs').then(lib=>{lib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';window.pdfjsLib=lib;return lib;}).catch(err=>{window.__mhssPdfJsPromise=null;throw err;});return window.__mhssPdfJsPromise;}
@@ -1052,26 +1122,60 @@ function renderAcademicProgress(groups){
 
 function attendanceStatusLabel(status){return t(({present:'present',late:'late',absent:'absent',permission:'permission'})[String(status||'').toLowerCase()]||String(status||'—'))}
 function attendanceStats(rows){const c={present:0,late:0,absent:0,permission:0};(rows||[]).forEach(r=>{const k=String(r.status||'').toLowerCase();if(c[k]!==undefined)c[k]++});const marked=c.present+c.late+c.absent;return {...c,marked,rate:marked?Math.round((c.present+c.late)/marked*100):null}}
+let personalCalendarMonth='',personalCalendarDay='';
+const ecFormatter=new Intl.DateTimeFormat('en-u-ca-ethiopic-nu-latn',{year:'numeric',month:'numeric',day:'numeric',timeZone:'Africa/Addis_Ababa'});
+function ethiopianParts(value){
+ const d=value instanceof Date?new Date(Date.UTC(value.getFullYear(),value.getMonth(),value.getDate())):new Date(String(value||'').slice(0,10)+'T00:00:00Z');
+ if(Number.isNaN(d.getTime()))return null;
+ const parts=ecFormatter.formatToParts(d),get=k=>Number(parts.find(x=>x.type===k)?.value);
+ return {year:get('year'),month:get('month'),day:get('day'),date:d};
+}
+function ethiopianMonthKey(value){const p=ethiopianParts(value);return p?`${p.year}-${String(p.month).padStart(2,'0')}`:''}
+function currentMonth(){return ethiopianMonthKey(new Date())}
+function monthShift(month,delta){const [y,m]=month.split('-').map(Number);let index=y*13+(m-1)+delta;return `${Math.floor(index/13)}-${String(index%13+1).padStart(2,'0')}`}
+function ethiopianMonthDates(month){
+ const [year,monthNo]=month.split('-').map(Number), found=[];
+ // Ethiopian year begins around September Gregorian; scan a safe 400-day window.
+ const from=new Date(Date.UTC(year+7,7,20));
+ for(let i=0;i<400;i++){const d=new Date(from.getTime()+i*86400000),ep=ethiopianParts(d);if(ep&&ep.year===year&&ep.month===monthNo)found.push({day:ep.day,key:d.toISOString().slice(0,10),date:d});}
+ return found;
+}
+function ethiopianMonthLabel(month){const [y,m]=month.split('-').map(Number);const dates=ethiopianMonthDates(month);if(!dates.length)return month;return dateLabel(dates[0].key,true)}
+function gregorianSubDate(value){if(!value)return '';const d=new Date(String(value).slice(0,10)+'T00:00:00');if(Number.isNaN(d.getTime()))return '';return new Intl.DateTimeFormat(lang==='am'?'en-GB':'en-GB',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())))}
+function changeCalendarMonth(month){if(!payload)return;personalCalendarMonth=month;personalCalendarDay='';renderPersonalCalendar(payload.attendance||[],month);const list=payload.attendance||[];const st=attendanceStats(list.filter(r=>ethiopianMonthKey(r.record_date)===month));$('personalMonthSummary').innerHTML=`<strong>${esc(ethiopianMonthLabel(month))}</strong> · ${lang==='am'?'የወሩ ማጠቃለያ':'Monthly summary'}: `+[[t('present'),st.present],[t('late'),st.late],[t('absent'),st.absent],[t('permission'),st.permission]].map(([label,n])=>`${esc(label)}: <b>${n}</b>`).join(' · ');}
+$('pcPrev').onclick=()=>changeCalendarMonth(monthShift(personalCalendarMonth||currentMonth(),-1));
+$('pcNext').onclick=()=>changeCalendarMonth(monthShift(personalCalendarMonth||currentMonth(),1));
+$('pcToday').onclick=()=>changeCalendarMonth(currentMonth());
+$('pcMonth').onchange=e=>changeCalendarMonth(e.target.value);
+function renderPersonalCalendar(list,month){
+ const am=lang==='am', grid=$('personalCalendarGrid'), detail=$('personalCalendarDetail');
+ $('personalCalendarTitle').textContent=am?'የእኔ የክትትል ካላንደር':'My Attendance Calendar';
+ $('personalCalendarSub').textContent=am?'የቀኑን ዝርዝር ለማየት ቀኑን ይምረጡ።':'Select a day to view its attendance details.';
+ if(!/^\d{4}-\d{2}$/.test(month||'')){grid.innerHTML='';detail.textContent=am?'አንድ ወር ይምረጡ።':'Select a month to view the calendar.';return;}
+ if(personalCalendarMonth!==month){personalCalendarMonth=month;personalCalendarDay='';}
+ const nav=$('pcMonth'), all=[...new Set(list.map(r=>ethiopianMonthKey(r.record_date)).filter(Boolean))].sort();
+ const choices=new Set([month,currentMonth(),...all]);let start=[...choices].sort()[0],end=[...choices].sort().pop();
+ for(let x=start,n=0;x<=end&&n<1200;x=monthShift(x,1),n++)choices.add(x);
+ nav.innerHTML=[...choices].sort().reverse().map(x=>`<option value="${x}">${esc(ethiopianMonthLabel(x))}</option>`).join('');nav.value=month;$('pcToday').textContent=am?'የአሁኑ ወር':'This month';$('pcPrev').setAttribute('aria-label',am?'ያለፈው ወር':'Previous month');$('pcNext').setAttribute('aria-label',am?'ቀጣዩ ወር':'Next month');
+ const dates=ethiopianMonthDates(month);if(!dates.length){grid.innerHTML='';detail.textContent=am?'የወሩ ቀኖች ሊጫኑ አልቻሉም።':'Unable to load this Ethiopian month.';return;}
+ const first=dates[0].date,byDay=new Map();list.forEach(r=>{const ep=ethiopianParts(r.record_date);if(ep&&ep.year===Number(month.split('-')[0])&&ep.month===Number(month.split('-')[1])){if(!byDay.has(ep.day))byDay.set(ep.day,[]);byDay.get(ep.day).push(r)}});
+ const weekdays=am?['ሰኞ','ማክ','ረቡ','ሐሙ','ዓር','ቅዳ','እሑድ']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+ let html=weekdays.map(w=>`<div class="pc-weekday">${w}</div>`).join('');
+ for(let i=0;i<(first.getUTCDay()+6)%7;i++)html+='<div aria-hidden="true"></div>';
+ for(const item of dates){const records=byDay.get(item.day)||[];const statuses=[...new Set(records.map(r=>String(r.status||'').toLowerCase()))];const st=statuses.length===1&&['present','late','absent','permission'].includes(statuses[0])?statuses[0]:'';const label=records.length?(st?attendanceStatusLabel(st):(am?'ብዙ መዝገቦች':'Multiple records')):(am?'መዝገብ የለም':'No record');html+=`<button type="button" class="pc-day ${st}" data-pc-day="${item.key}" aria-pressed="${personalCalendarDay===item.key}" ${records.length?'':'disabled'}><b>${item.day}</b><small>${esc(label)}</small></button>`;}
+ grid.innerHTML=html;
+ function showDay(key){personalCalendarDay=key;grid.querySelectorAll('[data-pc-day]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pcDay===key)));const records=list.filter(r=>String(r.record_date||'').slice(0,10)===key);detail.innerHTML=records.length?`<strong>${esc(dateLabel(key))}</strong><small class="pc-gregorian-date">${esc(gregorianSubDate(key))} (G.C.)</small>`+records.map(r=>{let time='—';if(r.arrival_at){const d=new Date(r.arrival_at);if(!Number.isNaN(d.getTime()))time=new Intl.DateTimeFormat(am?'am-ET':'en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Addis_Ababa'}).format(d);}const late=r.late_minutes!=null&&Number(r.late_minutes)>0?` · ${esc(t('lateMinutes'))}: ${Math.round(Number(r.late_minutes))}`:'';return `<div class="pc-detail-row"><strong>${esc(attendanceStatusLabel(r.status))}</strong> · ${esc(r.class_name||'—')}<br>${am?'የመጡበት ሰዓት':'Arrival time'}: ${esc(time)}${late}</div>`;}).join(''):(am?'ዝርዝር ለማየት መዝገብ ያለበትን ቀን ይምረጡ።':'Select a day with a record for details.');}
+ grid.querySelectorAll('button[data-pc-day]').forEach(b=>b.addEventListener('click',()=>showDay(b.dataset.pcDay)));showDay(personalCalendarDay);
+}
 function renderAttendance(rows){
- const list=(rows||[]).slice().sort((a,b)=>String(b.record_date||'').localeCompare(String(a.record_date||'')));
- const stats=attendanceStats(list);
- const am=lang==='am',rate=stats.rate==null?0:stats.rate;
- $('attendanceRing').style.setProperty('--attendance-rate',rate+'%');$('attendanceRingValue').textContent=stats.rate==null?'—':stats.rate+'%';
- $('attendanceRingLabel').textContent=am?'የመገኘት መጠን':'ATTENDANCE RATE';
- $('attendanceHeroKicker').textContent=am?'የእርስዎ ክትትል':'YOUR ATTENDANCE';
- $('attendanceHeroTitle').textContent=am?'በየቀኑ ወደፊት የሚያደርጉት እርምጃ።':'Every day is a step forward.';
- $('attendanceHeroSub').textContent=am?'የተመዘገቡ የክትትል መረጃዎችዎ በአንድ ግልጽ እይታ።':'Your recorded attendance, presented in one clear view.';
- $('attendanceHeroPills').innerHTML=[[am?'ተገኝቷል':'PRESENT',stats.present],[am?'ዘግይቷል':'LATE',stats.late],[am?'ቀርቷል':'ABSENT',stats.absent],[am?'ፈቃድ':'PERMISSION',stats.permission]].map(([label,value])=>`<span><b>${value}</b>${label}</span>`).join('');
- $('attendanceMetrics').innerHTML=[insightMetric(t('attendanceRate'),stats.rate==null?'—':stats.rate+'%',t('attendanceRateNote')),insightMetric(t('present'),stats.present),insightMetric(t('late'),stats.late),insightMetric(t('absent'),stats.absent),insightMetric(t('permission'),stats.permission),insightMetric(t('markedDays'),stats.marked,t('attendanceRecords'))].join('');
- const monthMap=new Map();list.forEach(r=>{const key=String(r.record_date||'').slice(0,7);if(!/^\d{4}-\d{2}$/.test(key))return;if(!monthMap.has(key))monthMap.set(key,[]);monthMap.get(key).push(r)});
- const months=[...monthMap.keys()].sort().reverse();
- const select=$('attendanceMonth'),prior=select.value;
- select.innerHTML=`<option value="all">${t('allMonths')}</option>`+months.map(m=>`<option value="${esc(m)}">${esc(dateLabel(m+'-01',true))}</option>`).join('');
- select.value=months.includes(prior)?prior:'all';
- const monthly=months.slice(0,6).reverse();
- $('monthlyAttendanceChart').innerHTML=monthly.length?monthly.map(m=>{const st=attendanceStats(monthMap.get(m));const value=st.rate==null?0:st.rate;return `<div class="annual-chart-col" title="${esc(dateLabel(m+'-01',true))}: ${st.rate==null?'—':st.rate+'%'}"><strong>${st.rate==null?'—':st.rate+'%'}</strong><div class="annual-chart-track"><div class="annual-chart-fill" style="height:${value}%"></div></div><span class="annual-chart-label">${esc(dateLabel(m+'-01',true))}</span></div>`}).join(''):`<div class="insight-empty">${t('noAttendance')}</div>`;
- const filtered=select.value==='all'?list:list.filter(r=>String(r.record_date||'').slice(0,7)===select.value);
- $('attendanceRecords').innerHTML=filtered.length?filtered.slice(0,100).map(r=>{const st=String(r.status||'').toLowerCase();const late=r.late_minutes!=null&&Number(r.late_minutes)>0?` · ${t('lateMinutes')}: ${Math.round(Number(r.late_minutes))}`:'';return `<article class="attendance-record"><div><strong>${esc(dateLabel(r.record_date))}</strong><small>${esc(r.class_name||'—')}${late}</small></div><span class="attendance-status ${esc(st)}">${esc(attendanceStatusLabel(st))}</span></article>`}).join(''):`<div class="insight-empty">${select.value==='all'?t('noAttendance'):t('noMonthRecords')}</div>`;
+ const list=(rows||[]).slice().sort((a,b)=>String(b.record_date||'').localeCompare(String(a.record_date||''))),stats=attendanceStats(list),am=lang==='am',rate=stats.rate==null?0:stats.rate;
+ $('attendanceRing').style.setProperty('--attendance-rate',rate+'%');$('attendanceRingValue').textContent=stats.rate==null?'—':stats.rate+'%';$('attendanceRingLabel').textContent=am?'የመገኘት መጠን':'ATTENDANCE RATE';$('attendanceHeroKicker').textContent=am?'የእርስዎ ክትትል':'YOUR ATTENDANCE';$('attendanceHeroTitle').textContent=am?'በየቀኑ ወደፊት የሚያደርጉት እርምጃ።':'Every day is a step forward.';$('attendanceHeroSub').textContent=am?'የተመዘገቡ የክትትል መረጃዎችዎ በአንድ ግልጽ እይታ።':'Your recorded attendance, presented in one clear view.';
+ $('attendanceHeroPills').innerHTML=[[am?'ተገኝቷል':'PRESENT',stats.present],[am?'ዘግይቷል':'LATE',stats.late],[am?'ቀርቷል':'ABSENT',stats.absent],[am?'ፈቃድ':'PERMISSION',stats.permission]].map(([label,value])=>`<span><b>${value}</b>${label}</span>`).join('');$('attendanceMetrics').innerHTML=[insightMetric(t('attendanceRate'),stats.rate==null?'—':stats.rate+'%',t('attendanceRateNote')),insightMetric(t('present'),stats.present),insightMetric(t('late'),stats.late),insightMetric(t('absent'),stats.absent),insightMetric(t('permission'),stats.permission),insightMetric(t('markedDays'),stats.marked,t('attendanceRecords'))].join('');
+ const monthMap=new Map();list.forEach(r=>{const key=ethiopianMonthKey(r.record_date);if(!key)return;if(!monthMap.has(key))monthMap.set(key,[]);monthMap.get(key).push(r)});const months=[...monthMap.keys()].sort().reverse(),select=$('attendanceMonth'),prior=select.value;
+ select.innerHTML=`<option value="all">${t('allMonths')}</option>`+months.map(m=>`<option value="${esc(m)}">${esc(ethiopianMonthLabel(m))}</option>`).join('');select.value=months.includes(prior)?prior:'all';const monthly=months.slice(0,6).reverse();
+ $('monthlyAttendanceChart').innerHTML=monthly.length?monthly.map(m=>{const st=attendanceStats(monthMap.get(m));const value=st.rate==null?0:st.rate;return `<div class="annual-chart-col" title="${esc(ethiopianMonthLabel(m))}: ${st.rate==null?'—':st.rate+'%'}"><strong>${st.rate==null?'—':st.rate+'%'}</strong><div class="annual-chart-track"><div class="annual-chart-fill" style="height:${value}%"></div></div><span class="annual-chart-label">${esc(ethiopianMonthLabel(m))}</span></div>`}).join(''):`<div class="insight-empty">${t('noAttendance')}</div>`;
+ const filtered=select.value==='all'?list:list.filter(r=>ethiopianMonthKey(r.record_date)===select.value),calendarMonth=select.value==='all'?(personalCalendarMonth||currentMonth()):select.value;renderPersonalCalendar(list,calendarMonth);const monthlyStats=attendanceStats(monthMap.get(calendarMonth)||[]);$('personalMonthSummary').innerHTML=`<strong>${esc(ethiopianMonthLabel(calendarMonth))}</strong> · ${am?'የወሩ ማጠቃለያ':'Monthly summary'}: `+[[t('present'),monthlyStats.present],[t('late'),monthlyStats.late],[t('absent'),monthlyStats.absent],[t('permission'),monthlyStats.permission]].map(([label,n])=>`${esc(label)}: <b>${n}</b>`).join(' · ');
+ if($('attendanceRecords'))$('attendanceRecords').innerHTML=filtered.length?filtered.slice(0,100).map(r=>{const st=String(r.status||'').toLowerCase(),late=r.late_minutes!=null&&Number(r.late_minutes)>0?` · ${t('lateMinutes')}: ${Math.round(Number(r.late_minutes))}`:'';return `<article class="attendance-record"><div><strong>${esc(dateLabel(r.record_date))}</strong><small>${esc(gregorianSubDate(r.record_date))} (G.C.) · ${esc(r.class_name||'—')}${late}</small></div><span class="attendance-status ${esc(st)}">${esc(attendanceStatusLabel(st))}</span></article>`}).join(''):`<div class="insight-empty">${select.value==='all'?t('noAttendance'):t('noMonthRecords')}</div>`;
 }
 $('attendanceMonth').addEventListener('change',()=>{if(payload)renderAttendance(payload.attendance||[])});
 
@@ -1111,7 +1215,7 @@ let selectedStudentNotificationId=null;
 function stripNotificationMarkup(value){return String(value||'').replace(/<br\s*\/?\s*>/gi,'\n').replace(/<\/(p|div|li|h[1-6])>/gi,'\n').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/[ \t]+\n/g,'\n').trim()}
 async function markStudentNotificationRead(row){
  if(!row||row.read_at)return;
- const {data,error}=await supabase.functions.invoke('mhss-student-portal',{body:{action:'student_notification_mark_read',portal_token:lmsExamToken,notification_id:row.id}});
+ const {data,error}=await lmsSupabase.functions.invoke('lms-communications',{body:{action:'student_notification_mark_read',portal_token:lmsExamToken,notification_id:row.id}});
  if(error)throw error;if(data?.error)throw new Error(data.error);row.read_at=new Date().toISOString();
 }
 function renderStudentNotifications(){
@@ -1145,7 +1249,7 @@ function renderStudentNotifications(){
 }
 async function loadStudentNotifications(){
  if(!lmsExamToken)return;
- const {data,error}=await supabase.functions.invoke('mhss-student-portal',{body:{action:'student_notifications_list',portal_token:lmsExamToken}});
+ const {data,error}=await lmsSupabase.functions.invoke('lms-communications',{body:{action:'student_notifications_list',portal_token:lmsExamToken}});
  if(error)throw error;if(data?.error)throw new Error(data.error);
  studentNotificationRows=Array.isArray(data?.notifications)?data.notifications:[];
  renderStudentNotifications();
@@ -1159,8 +1263,40 @@ $('studentNotificationClose')?.addEventListener('click',()=>$('studentNotificati
 $('studentNotificationOverlay')?.addEventListener('click',e=>{if(e.target===$('studentNotificationOverlay'))$('studentNotificationOverlay').classList.add('hidden')});
 
 let pendingPasswordStudentId='',pendingTemporaryPin='';
- async function completeStudentLogin(loginData){payload=loginData;lmsExamToken=loginData.lms_exam_token||null;$('firstPasswordModal').classList.add('hidden');$('welcome').classList.add('hidden');$('portal').classList.remove('hidden');renderDashboard(loginData);try{await loadStudentNotifications()}catch(err){console.warn('Student notifications unavailable',err)}showView('overview');$('pin').value='';pendingPasswordStudentId='';pendingTemporaryPin='';$('firstPasswordForm').reset();updatePasswordStrength();window.scrollTo({top:0,behavior:'smooth'})}
- async function showFirstPasswordChange(studentId,tempPin,studentInfo){pendingPasswordStudentId=studentId;pendingTemporaryPin=tempPin;const firstPhoto=studentInfo?.photo||fallbackPhoto(studentInfo?.name||'MHSS Student');window.__mhssFirstLoginWelcome={name:studentInfo?.name||'',photo:firstPhoto};$('studentBrandPhoto').src='logo.png';$('wGreet').dataset.studentName=studentInfo?.name||'';$('wGreet').dataset.gender=studentInfo?.gender||'';$('loginNotice').textContent=lang==='am'?'መግባት ተረጋግጧል። አካውንትዎን ለመጠበቅ አዲስ የይለፍ ቃል ይፍጠሩ።':'Access verified. Create a new password to secure your account.';$('loginNotice').className='notice show success';await new Promise(resolve=>setTimeout(resolve,650));$('welcome').classList.add('hidden');$('portal').classList.remove('hidden');await new Promise(resolve=>setTimeout(resolve,3000));$('firstPasswordModal').classList.remove('hidden');$('firstPasswordNotice').className='notice';$('firstPasswordForm').reset();updatePasswordStrength();$('newStudentPassword').focus()}
+
+ function showStudentPushPermissionIfNeeded(){
+  const modal=$('studentPushPermissionModal');if(!modal)return;
+  if(!('Notification' in window)||!window.isSecureContext){return;}
+  let dismissed=false;try{dismissed=localStorage.getItem('mhss-push-prompt-dismissed')==='1'}catch{}
+  if(Notification.permission!=='default'||dismissed)return;
+  const am=lang==='am';
+  $('studentPushPermissionTitle').textContent=am?'ከMHSS ዜናዎች ጋር ይቆዩ':'Stay updated with MHSS';
+  $('studentPushPermissionText').textContent=am?'አስፈላጊ የትምህርት ቤት ማስታወቂያዎችን፣ የፈተና ዝመናዎችንና የውጤት መረጃዎችን ለመቀበል የማሳወቂያ ፈቃድ ይስጡ።':'Allow notifications to receive important school announcements, examination updates and published results.';
+  $('studentPushPermissionNote').textContent=am?'ፈቃድዎን በኋላ በBrowser Settings መቀየር ይችላሉ።':'You can change notification permission later in your browser settings.';
+  $('studentPushNotNow').textContent=am?'አሁን አይደለም':'Not now';$('studentPushAllow').textContent=am?'ፈቃድ ስጥ':'Allow Notifications';
+  modal.classList.remove('hidden');
+ }
+ $('studentPushNotNow')?.addEventListener('click',()=>{try{localStorage.setItem('mhss-push-prompt-dismissed','1')}catch{}$('studentPushPermissionModal').classList.add('hidden')});
+ $('studentPushAllow')?.addEventListener('click',async()=>{
+  const button=$('studentPushAllow'),status=$('studentPushPermissionStatus');button.disabled=true;
+  try{
+   const permission=await Notification.requestPermission();
+   if(permission==='granted'){
+    status.textContent=lang==='am'?'የBrowser ማሳወቂያ ፈቃድ ተሰጥቷል።':'Browser notification permission granted.';
+    try{localStorage.setItem('mhss-push-permission','granted');localStorage.setItem('mhss-push-prompt-dismissed','1')}catch{}
+    setTimeout(()=>$('studentPushPermissionModal').classList.add('hidden'),900);
+   }else if(permission==='denied'){
+    status.textContent=lang==='am'?'ፈቃዱ ተከልክሏል። ከፈለጉ በBrowser Settings ውስጥ ማስተካከል ይችላሉ።':'Permission was blocked. You can change it in your browser site settings.';
+    try{localStorage.setItem('mhss-push-prompt-dismissed','1')}catch{}
+   }else{
+    status.textContent=lang==='am'?'ፈቃዱ አልተሰጠም።':'Permission was not granted.';
+   }
+  }catch(error){status.textContent=error.message||'Could not request notification permission.'}
+  finally{button.disabled=false}
+ });
+
+ async function completeStudentLogin(loginData){payload=loginData;lmsExamToken=loginData.lms_exam_token||null;$('firstPasswordModal').classList.add('hidden');$('welcome').classList.add('hidden');$('portal').classList.remove('hidden');renderDashboard(loginData);showView('overview');$('pin').value='';pendingPasswordStudentId='';pendingTemporaryPin='';$('firstPasswordForm').reset();updatePasswordStrength();window.scrollTo({top:0,behavior:'instant'});if(lmsExamToken)loadStudentNotifications().catch(err=>console.warn('Student notifications unavailable',err));setTimeout(showStudentPushPermissionIfNeeded,650)}
+ async function showFirstPasswordChange(studentId,tempPin,studentInfo){pendingPasswordStudentId=studentId;pendingTemporaryPin=tempPin;const firstPhoto=studentInfo?.photo||fallbackPhoto(studentInfo?.name||'MHSS Student');window.__mhssFirstLoginWelcome={name:studentInfo?.name||'',photo:firstPhoto};$('studentBrandPhoto').src='logo.png';$('wGreet').dataset.studentName=studentInfo?.name||'';$('wGreet').dataset.gender=studentInfo?.gender||'';$('loginNotice').textContent=lang==='am'?'መግባት ተረጋግጧል። አካውንትዎን ለመጠበቅ አዲስ የይለፍ ቃል ይፍጠሩ።':'Access verified. Create a new password to secure your account.';$('loginNotice').className='notice show success';$('welcome').classList.add('hidden');$('portal').classList.remove('hidden');$('firstPasswordModal').classList.remove('hidden');$('firstPasswordNotice').className='notice';$('firstPasswordForm').reset();updatePasswordStrength();$('newStudentPassword').focus()}
  $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginBtn');btn.disabled=true;$('loginBtnText').textContent=t('loading');$('loginNotice').className='notice';try{const {data,error}=await supabase.functions.invoke('mhss-student-portal',{body:{action:'student_login',student_id:$('studentId').value.trim(),pin:$('pin').value.trim()}});if(error)throw error;if(data?.error)throw new Error(data.error);if(!data?.success)throw new Error(t('badLogin'));if(data.must_change_password){await showFirstPasswordChange(data.student_id,$('pin').value.trim(),data.student);return}await completeStudentLogin(data)}catch(err){let message=err.message||t('badLogin');try{const j=await err.context?.json();if(j?.error)message=j.error}catch{}showNotice(message)}finally{btn.disabled=false;$('loginBtnText').textContent=t('login')}});
  function updatePasswordStrength(){const value=$('newStudentPassword').value;const checks=[value.length>=8,/\d/.test(value),/[^A-Za-z0-9\s]/.test(value)];const score=checks.filter(Boolean).length;const level=!value?0:score===1?1:score===2?2:3;const labels=lang==='am'?['—','ያልተሟላ','በከፊል ተሟልቷል','ተሟልቷል']:['—','Incomplete','Almost ready','Complete'];$('passwordStrengthValue').textContent=labels[level];$('passwordStrengthValue').style.color=['#e6c65e','#e36c65','#e6ad55','#54c48b'][level];$('passwordStrengthValue').parentElement.nextElementSibling.dataset.level=String(level);['ruleLength','ruleNumber','ruleSymbol'].forEach((id,i)=>$(id).classList.toggle('pass',checks[i]));const confirm=$('confirmStudentPassword').value,match=$('passwordMatchHint');match.className='password-match-hint';if(confirm){if(value===confirm){match.textContent=lang==='am'?'የይለፍ ቃሎቹ ተመሳስለዋል።':'Passwords match.';match.classList.add('match')}else{match.textContent=lang==='am'?'የይለፍ ቃሎቹ አይመሳሰሉም።':'Passwords do not match.';match.classList.add('no-match')}}else match.textContent='';}
  $('newStudentPassword').addEventListener('input',updatePasswordStrength);$('confirmStudentPassword').addEventListener('input',updatePasswordStrength);
@@ -1190,12 +1326,19 @@ function updateExamLabels(){
 function examNotice(message,type='info'){const el=$('examNotice');el.textContent=message;el.className='exam-notice'+(type==='error'?' error':'');el.hidden=false}
 function clearExamNotice(){const el=$('examNotice');el.hidden=true;el.textContent='';el.className='exam-notice'}
 async function examApi(action,extra={}){if(!lmsExamToken)throw new Error(exT('noToken'));const {data,error}=await lmsSupabase.functions.invoke('lms-student-exams',{body:{action,token:lmsExamToken,...extra}});if(error){let message=error.message||'Request failed';try{const body=await error.context?.json();if(body?.error)message=body.error}catch{}throw new Error(message)}if(data?.error)throw new Error(data.error);return data||{}}
+async function examSecurityApi(action,extra={}){if(!lmsExamToken)throw new Error(exT('noToken'));const {data,error}=await lmsSupabase.functions.invoke('lms-exam-security',{body:{action,token:lmsExamToken,...extra}});if(error){let message=error.message||'Security request failed';try{const body=await error.context?.json();if(body?.error)message=body.error}catch{}throw new Error(message)}if(data?.error)throw new Error(data.error);return data||{}}
+function sendExamSecurityEvent(type){const id=examState.runner?.attempt?.id;if(!id||!navigator.onLine)return;examSecurityApi('event',{attempt_id:id,event_type:type,reported_at:new Date().toISOString()}).then(applyExamSecurityState).catch(()=>{});}
+function showExamSecurityPause(){if($('examSecurityPause'))return;const am=lang==='am',el=document.createElement('div');el.id='examSecurityPause';el.className='exam-modal-backdrop';el.style.zIndex='100500';el.innerHTML=`<section class="exam-confirm-modal" role="alertdialog" aria-modal="true"><div class="exam-confirm-icon">⏸</div><h3>${am?'ፈተናው ለጊዜው ቆሟል':'Examination Paused'}</h3><p>${am?'የደህንነት ግምገማ እየተደረገ ነው። አስተዳዳሪ እስኪፈቅድ ድረስ ይጠብቁ።':'A security review is in progress. Please wait for an administrator to resume your examination.'}</p><div class="exam-modal-warning">${am?'መልሶችዎ ተቀምጠዋል። ይህ መልዕክት እስኪጠፋ ድረስ ፈተናውን መቀጠል አይቻልም።':'Your saved answers are preserved. You cannot continue until the administrator resumes the attempt.'}</div></section>`;document.body.appendChild(el)}
+function applyExamSecurityState(state){if(!examState.runner||!state)return;if(state.expires_at)examState.runner.attempt.expires_at=state.expires_at;const warningCount=Number(state.warning_count??examState.runner.attempt.security_warning_count??0);if(warningCount>Number(examState.securitySeenWarningCount||0)){examState.securitySeenWarningCount=warningCount;if(state.security_state!=='paused'&&state.security_state!=='terminated')examNotice(lang==='am'?`የደህንነት ማስጠንቀቂያ ${warningCount}፦ እባክዎ በፈተናው ገጽ ላይ ይቆዩ።`:`Security warning ${warningCount}: Please remain on the examination page.`,'error')}examState.runner.attempt.security_warning_count=warningCount;examState.runner.attempt.security_state=state.security_state||'normal';if(state.security_state==='paused'){examState.securityPaused=true;examState.pausedRemainingMs=Math.max(0,new Date(state.expires_at).getTime()-Date.now());showExamSecurityPause();}else if(state.security_state==='terminated'){examState.securityPaused=true;showExamSecurityPause();const h=$('examSecurityPause');if(h){h.querySelector('h3').textContent=lang==='am'?'ፈተናው ተቋርጧል':'Attempt Terminated';h.querySelector('p').textContent=lang==='am'?'አስተዳዳሪው የፈተና ሙከራውን አቋርጠዋል።':'An administrator terminated this examination attempt.';}}else{examState.securityPaused=false;examState.pausedRemainingMs=null;$('examSecurityPause')?.remove();}updateExamClock();}
+async function pollExamSecurity(){if(!examState.runner)return;try{const state=await examSecurityApi('get_state',{attempt_id:examState.runner.attempt.id});applyExamSecurityState(state)}catch{}}
+function startExamSecurityPolling(){if(examState.securityPoll)clearInterval(examState.securityPoll);pollExamSecurity();examState.securityPoll=setInterval(pollExamSecurity,2500);}
+
 function examMarksStorageKey(attemptId){return 'mhss-exam-review:'+String(attemptId||'')}
 function loadExamMarks(attemptId){try{const raw=sessionStorage.getItem(examMarksStorageKey(attemptId));const ids=raw?JSON.parse(raw):[];return new Set(Array.isArray(ids)?ids.map(String):[])}catch{return new Set()}}
 function persistExamMarks(){const id=examState.runner?.attempt?.id;if(!id)return;try{sessionStorage.setItem(examMarksStorageKey(id),JSON.stringify([...examState.marked]))}catch{}}
 function clearExamMarks(attemptId){try{sessionStorage.removeItem(examMarksStorageKey(attemptId))}catch{}}
 function scheduleExamSaveRetry(){if(!examState.runner||!navigator.onLine||examState.submitting)return;if(examState.saveRetryTimer)clearTimeout(examState.saveRetryTimer);examState.saveRetryTimer=setTimeout(()=>{examState.saveRetryTimer=null;if(examState.runner)saveExamAnswers(false)},3000)}
-function resetExamWorkspace(){exitExamMode();$('examIntroModal')?.remove();$('examScoreModal')?.remove();if(examState.timer)clearInterval(examState.timer);if(examState.autosave)clearTimeout(examState.autosave);if(examState.periodicSave)clearInterval(examState.periodicSave);if(examState.timeoutRetry)clearTimeout(examState.timeoutRetry);if(examState.saveRetryTimer)clearTimeout(examState.saveRetryTimer);examState.exams=[];examState.selected=null;examState.runner=null;examState.answers={};examState.current=0;examState.history=[];examState.result=null;examState.receipt=null;examState.marked=new Set();examState.saveInFlight=null;examState.saveQueued=false;examState.submitting=false;if($('examResultPanel')){$('examResultPanel').hidden=true;$('examResultPanel').innerHTML=''}if($('examActiveCard')){$('examActiveCard').hidden=true;$('examActiveCard').innerHTML=''}if($('examList'))$('examList').innerHTML='';if($('examDetailPanel'))$('examDetailPanel').hidden=true;if($('examRunner'))$('examRunner').hidden=true;clearExamNotice()}
+function resetExamWorkspace(){exitExamMode();$('examIntroModal')?.remove();$('examScoreModal')?.remove();if(examState.timer)clearInterval(examState.timer);if(examState.autosave)clearTimeout(examState.autosave);if(examState.periodicSave)clearInterval(examState.periodicSave);if(examState.timeoutRetry)clearTimeout(examState.timeoutRetry);if(examState.securityPoll)clearInterval(examState.securityPoll);examState.securityPoll=null;$('examSecurityPause')?.remove();if(examState.saveRetryTimer)clearTimeout(examState.saveRetryTimer);examState.exams=[];examState.selected=null;examState.runner=null;examState.answers={};examState.current=0;examState.history=[];examState.result=null;examState.receipt=null;examState.marked=new Set();examState.saveInFlight=null;examState.saveQueued=false;examState.submitting=false;if($('examResultPanel')){$('examResultPanel').hidden=true;$('examResultPanel').innerHTML=''}if($('examActiveCard')){$('examActiveCard').hidden=true;$('examActiveCard').innerHTML=''}if($('examList'))$('examList').innerHTML='';if($('examDetailPanel'))$('examDetailPanel').hidden=true;if($('examRunner'))$('examRunner').hidden=true;clearExamNotice()}
 function localizedExam(value){if(typeof value==='string')return value;if(value&&typeof value==='object')return String((lang==='en'?(value.en||value.am):(value.am||value.en))??'');return ''}
 function sanitizeExamHtml(value){
  const input=String(value??'');if(!/[<>]/.test(input))return esc(input);
@@ -1265,7 +1408,7 @@ async function startStudentExam(){
  const pin=$('examPinInput').value.trim();if(!/^\d{4}$/.test(pin)){fail(lang==='am'?'4 አሃዝ PIN ያስገቡ።':'Enter the 4-digit PIN.');return}
  error.hidden=true;btn.disabled=true;btn.textContent=lang==='am'?'እየተረጋገጠ ነው…':'Verifying…';
  requestExamFullscreen();
- try{const data=await examApi('start_exam',{exam_id:exam.id,pin});if(!btn.isConnected)return;data.questions=normalizeExamQuestions(data.questions);rememberExamLetters(data.attempt.id,data.questions);examState.runner=data;examState.answers=data.answers||{};examState.current=0;examState.marked=loadExamMarks(data.attempt.id);examState.sidebarOpen=window.innerWidth>760;examState.saveStatus='saved';examState.previousRemaining=null;examState.lastSavedSnapshot=JSON.stringify(examState.answers);examState.warningShown=new Set();examState.receipt=null;$('examIntroModal')?.remove();$('examResultPanel').hidden=true;clearExamNotice();enterExamMode();renderExamRunner();startExamClock();$('examRunner').scrollTop=0}
+ try{const data=await examApi('start_exam',{exam_id:exam.id,pin});if(!btn.isConnected)return;data.questions=normalizeExamQuestions(data.questions);rememberExamLetters(data.attempt.id,data.questions);examState.runner=data;examState.answers=data.answers||{};examState.securitySeenWarningCount=0;try{const security=await examSecurityApi('get_state',{attempt_id:data.attempt.id});applyExamSecurityState(security)}catch{}examState.current=0;examState.marked=loadExamMarks(data.attempt.id);examState.sidebarOpen=window.innerWidth>760;examState.saveStatus='saved';examState.previousRemaining=null;examState.lastSavedSnapshot=JSON.stringify(examState.answers);examState.warningShown=new Set();examState.receipt=null;$('examIntroModal')?.remove();$('examResultPanel').hidden=true;clearExamNotice();enterExamMode();renderExamRunner();startExamClock();startExamSecurityPolling();$('examRunner').scrollTop=0}
  catch(e){leaveExamFullscreen();fail(e.message)}finally{if(btn.isConnected){btn.disabled=false;btn.textContent=exT(exam.has_in_progress?'continue':'start')+' →'}}
 }
 const EXAM_CELEBRATE_AT=80;
@@ -1328,28 +1471,28 @@ function openExamFinalConfirmation(){
 }
 function queueExamSave(){if(!examState.runner)return;examState.saveStatus=navigator.onLine?'saving':'offline';renderSaveStatus();if(examState.autosave)clearTimeout(examState.autosave);examState.autosave=setTimeout(()=>saveExamAnswers(false),700)}
 async function saveExamAnswers(showStatus=false){
- if(!examState.runner)return true;if(!navigator.onLine){examState.saveStatus='offline';renderSaveStatus();return false}
+ if(!examState.runner)return true;if(examState.securityPaused)return false;if(!navigator.onLine){examState.saveStatus='offline';renderSaveStatus();return false}
  if(examState.saveInFlight){examState.saveQueued=true;return examState.saveInFlight}
  const attemptId=examState.runner.attempt.id,snapshot=JSON.stringify(examState.answers);examState.saveStatus='saving';renderSaveStatus();
  examState.saveInFlight=(async()=>{let ok=false;try{await examApi('save_answers',{attempt_id:attemptId,answers:JSON.parse(snapshot)});examState.lastSavedSnapshot=snapshot;ok=true;examState.saveStatus=JSON.stringify(examState.answers)===snapshot?'saved':'saving'}catch(e){examState.saveStatus=navigator.onLine?'error':'offline';if(showStatus)examNotice(e.message,'error');if(navigator.onLine)scheduleExamSaveRetry()}finally{renderSaveStatus();examState.saveInFlight=null;if(examState.saveQueued){examState.saveQueued=false;setTimeout(()=>saveExamAnswers(false),250)}}return ok})();return await examState.saveInFlight;
 }
-function timerText(){const r=examState.runner;if(!r)return '--:--';const seconds=Math.max(0,Math.floor((new Date(r.attempt.expires_at).getTime()-Date.now())/1000));return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+function timerText(){const r=examState.runner;if(!r)return '--:--';const ms=examState.securityPaused?Number(examState.pausedRemainingMs??0):new Date(r.attempt.expires_at).getTime()-Date.now();const seconds=Math.max(0,Math.floor(ms/1000));return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
 function startExamClock(){if(examState.timer)clearInterval(examState.timer);if(examState.periodicSave)clearInterval(examState.periodicSave);const initial=Math.max(0,Math.floor((new Date(examState.runner.attempt.expires_at).getTime()-Date.now())/1000));examState.previousRemaining=initial;examState.timer=setInterval(updateExamClock,1000);examState.periodicSave=setInterval(()=>saveExamAnswers(false),15000);updateExamClock()}
-function updateExamClock(){const r=examState.runner;if(!r)return;const seconds=Math.max(0,Math.floor((new Date(r.attempt.expires_at).getTime()-Date.now())/1000));const el=$('examTimer');el?.classList.toggle('is-low',seconds<=300);if(el)el.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');const previous=examState.previousRemaining??seconds+1;for(const [limit,key] of [[600,'10'],[300,'5'],[60,'1']])if(previous>limit&&seconds<=limit&&!examState.warningShown.has(key)){examState.warningShown.add(key);examNotice(exT('warning'+key),'info')}examState.previousRemaining=seconds;if(seconds<=0&&!examState.submitting){if(examState.timer)clearInterval(examState.timer);submitStudentExam(true)}}
+function updateExamClock(){const r=examState.runner;if(!r)return;const seconds=Math.max(0,Math.floor((examState.securityPaused?Number(examState.pausedRemainingMs??0):new Date(r.attempt.expires_at).getTime()-Date.now())/1000));const el=$('examTimer');el?.classList.toggle('is-low',seconds<=300);if(el)el.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');if(examState.securityPaused){examState.previousRemaining=seconds;return}const previous=examState.previousRemaining??seconds+1;for(const [limit,key] of [[600,'10'],[300,'5'],[60,'1']])if(previous>limit&&seconds<=limit&&!examState.warningShown.has(key)){examState.warningShown.add(key);examNotice(exT('warning'+key),'info')}examState.previousRemaining=seconds;if(seconds<=0&&!examState.submitting){if(examState.timer)clearInterval(examState.timer);submitStudentExam(true)}}
 function renderSubmissionReceipt(receipt){
  const c=receipt.counts||{answered:0,unanswered:0};$('examRunner').hidden=false;$('examRunner').innerHTML=`<section class="exam-receipt"><div class="exam-receipt-check">✓</div><h2>${esc(exT('receiptTitle'))}</h2><p>${esc(exT('receiptSub'))}</p><div class="exam-receipt-card"><div><small>${esc(exT('receiptNumber'))}</small><strong>${esc(receipt.attemptId)}</strong></div><div><small>${esc(exT('examCourse'))}</small><strong>${esc(receipt.course||'—')}</strong></div><div><small>${esc(exT('resultTitle'))}</small><strong>${esc(receipt.title||'—')}</strong></div><div><small>${esc(exT('answeredCount'))}</small><strong>${c.answered}</strong></div><div><small>${esc(exT('unansweredCount'))}</small><strong>${c.unanswered}</strong></div><div><small>${esc(exT('submissionTime'))}</small><strong>${esc(examDate(receipt.submittedAt))}</strong></div><div><small>${esc(exT('resultStatus'))}</small><strong>${esc(receipt.manual?exT('underReview'):receipt.status==='graded'?exT('graded'):exT('submittedStatus'))}</strong></div></div><div class="exam-receipt-actions"><button type="button" class="btn btn-glass" id="receiptBackBtn">${esc(exT('backToExams'))}</button><button type="button" class="btn btn-gold" id="receiptResultBtn">${esc(exT('viewResult'))}</button></div></section>`;
  $('receiptBackBtn').onclick=()=>{$('examRunner').hidden=true;examState.receipt=null;loadStudentExams()};$('receiptResultBtn').onclick=()=>openStudentResult(receipt.attemptId);
 }
 async function flushExamSaves(){if(examState.autosave)clearTimeout(examState.autosave);for(let i=0;i<5;i++){if(examState.saveInFlight)await examState.saveInFlight;if(examState.autosave)clearTimeout(examState.autosave);if(examState.lastSavedSnapshot===JSON.stringify(examState.answers)&&examState.saveStatus==='saved')return true;examState.saveQueued=false;const ok=await saveExamAnswers(false);if(!ok)return false;if(examState.lastSavedSnapshot===JSON.stringify(examState.answers))return true}return false}
 async function submitStudentExam(timedOut=false){
- if(!examState.runner||examState.submitting)return;examState.submitting=true;
+ if(!examState.runner||examState.submitting||examState.securityPaused)return;examState.submitting=true;
  if(timedOut&&!navigator.onLine){examState.submitting=false;examState.saveStatus='offline';renderSaveStatus();examNotice(exT('connectionLost'),'error');return}
  if(!timedOut){const saved=await flushExamSaves();if(!saved){examState.submitting=false;examNotice(exT('saveFailed'),'error');return}}
  else { // Best-effort final flush: if it fails, the server still submits only its confirmed saved answers.
   await flushExamSaves();
  }
  const runner=examState.runner,counts=examCounts(),attemptId=runner.attempt.id;
- try{const result=await examApi('submit_exam',{attempt_id:attemptId,timed_out:timedOut});if(examState.timer)clearInterval(examState.timer);if(examState.periodicSave)clearInterval(examState.periodicSave);if(examState.autosave)clearTimeout(examState.autosave);if(examState.saveRetryTimer)clearTimeout(examState.saveRetryTimer);clearExamMarks(attemptId);examState.runner=null;examState.answers={};examState.submitting=false;examState.selected=null;exitExamMode();$('examRunner').hidden=true;$('examRunner').innerHTML='';showExamScorePopup({attemptId,title:runner.exam.title,manual:!!result.manual_review_required,counts});await loadStudentExams()}catch(e){examState.submitting=false;examNotice(e.message,'error');if(timedOut){if(examState.timeoutRetry)clearTimeout(examState.timeoutRetry);examState.timeoutRetry=setTimeout(()=>{if(examState.runner)submitStudentExam(true)},3000)}}
+ try{const result=await examApi('submit_exam',{attempt_id:attemptId,timed_out:timedOut});if(examState.timer)clearInterval(examState.timer);if(examState.securityPoll)clearInterval(examState.securityPoll);examState.securityPoll=null;$('examSecurityPause')?.remove();if(examState.periodicSave)clearInterval(examState.periodicSave);if(examState.autosave)clearTimeout(examState.autosave);if(examState.saveRetryTimer)clearTimeout(examState.saveRetryTimer);clearExamMarks(attemptId);examState.runner=null;examState.answers={};examState.submitting=false;examState.selected=null;exitExamMode();$('examRunner').hidden=true;$('examRunner').innerHTML='';showExamScorePopup({attemptId,title:runner.exam.title,manual:!!result.manual_review_required,counts});await loadStudentExams()}catch(e){examState.submitting=false;examNotice(e.message,'error');if(timedOut){if(examState.timeoutRetry)clearTimeout(examState.timeoutRetry);examState.timeoutRetry=setTimeout(()=>{if(examState.runner)submitStudentExam(true)},3000)}}
 }
 function renderExamHistory(){
  const rows=examState.history||[];if(!rows.length){$('examHistory').innerHTML=`<div class="empty">${esc(exT('historyEmpty'))}</div>`;return}
@@ -1376,9 +1519,14 @@ $('examTabs').addEventListener('click',e=>{const b=e.target.closest('[data-exam-
 $('examList').addEventListener('click',e=>{const resultBtn=e.target.closest('[data-result-view]');if(resultBtn){openStudentResult(resultBtn.dataset.resultView);return}const btn=e.target.closest('[data-exam-open]');if(!btn)return;const exam=examState.exams.find(x=>x.id===btn.dataset.examOpen);if(exam)renderExamDetails(exam)});
 $('examActiveCard').addEventListener('click',e=>{const btn=e.target.closest('[data-exam-open]');if(!btn)return;const exam=examState.exams.find(x=>x.id===btn.dataset.examOpen);if(exam)renderExamDetails(exam)});
 $('examHistory').addEventListener('click',e=>{const btn=e.target.closest('[data-result-view]');if(btn)openStudentResult(btn.dataset.resultView)});
-window.addEventListener('online',()=>{if(examState.runner){if(examState.saveRetryTimer)clearTimeout(examState.saveRetryTimer);examState.saveRetryTimer=null;examNotice(exT('connectionBack'));examState.saveStatus='saving';renderSaveStatus();if(timerText()==='00:00')submitStudentExam(true);else saveExamAnswers(false)}});
-window.addEventListener('offline',()=>{if(examState.runner){examState.saveStatus='offline';renderSaveStatus();examNotice(exT('connectionLost'),'error')}});
+window.addEventListener('online',()=>{if(examState.runner){if(examState.offlineDetected){sendExamSecurityEvent('internet_disconnect');examState.offlineDetected=false}sendExamSecurityEvent('reconnected');if(examState.saveRetryTimer)clearTimeout(examState.saveRetryTimer);examState.saveRetryTimer=null;examNotice(exT('connectionBack'));examState.saveStatus='saving';renderSaveStatus();if(timerText()==='00:00')submitStudentExam(true);else saveExamAnswers(false)}});
+window.addEventListener('offline',()=>{if(examState.runner){examState.offlineDetected=true;examState.saveStatus='offline';renderSaveStatus();examNotice(exT('connectionLost'),'error')}});
 window.addEventListener('beforeunload',e=>{if(examState.runner){e.preventDefault();e.returnValue=exT('leaveWarning')}});
+document.addEventListener('visibilitychange',()=>{if(!examState.runner)return;if(document.hidden)sendExamSecurityEvent('tab_hidden');else{sendExamSecurityEvent('returned_to_exam');requestExamFullscreen();}});
+document.addEventListener('fullscreenchange',()=>{if(examState.runner&&!examFullscreenActive())sendExamSecurityEvent('fullscreen_exit');else if(examState.runner&&examFullscreenActive())sendExamSecurityEvent('fullscreen_entered')});
+document.addEventListener('copy',e=>{if(examState.runner&&!examState.securityPaused){e.preventDefault();sendExamSecurityEvent('copy_attempt');examNotice(lang==='am'?'በፈተና ጊዜ Copy መጠቀም አይፈቀድም።':'Copying is disabled during the examination.','error')}} ,true);
+document.addEventListener('paste',e=>{if(examState.runner&&!examState.securityPaused){e.preventDefault();sendExamSecurityEvent('paste_attempt');examNotice(lang==='am'?'በፈተና ጊዜ Paste መጠቀም አይፈቀድም።':'Pasting is disabled during the examination.','error')}} ,true);
+document.addEventListener('contextmenu',e=>{if(examState.runner&&!examState.securityPaused){e.preventDefault();sendExamSecurityEvent('context_menu')}} ,true);
 document.addEventListener('keydown',e=>{if(!examState.runner)return;const tag=(e.target?.tagName||'').toLowerCase();if(['input','textarea','select'].includes(tag)||e.target?.isContentEditable)return;if(e.key==='ArrowLeft'){e.preventDefault();goExamQuestion(examState.current-1)}else if(e.key==='ArrowRight'){e.preventDefault();goExamQuestion(examState.current+1)}else if(e.key.toLowerCase()==='m'){e.preventDefault();const q=currentExamQuestion(),id=String(q.id);examState.marked.has(id)?examState.marked.delete(id):examState.marked.add(id);persistExamMarks();renderExamRunner()}else if(e.key==='Escape'){document.querySelector('.exam-image-modal')?.remove();document.querySelector('#examFinalModal')?.remove()}else if(/^[1-4]$/.test(e.key)&&currentExamQuestion()?.question_type==='multiple_choice'){const option=currentExamQuestion().options?.[Number(e.key)-1];if(option){examState.answers[String(currentExamQuestion().id)]={selected_option:option.key};queueExamSave();renderExamRunner()}}});
 setLang(lang);
 </script>
@@ -1477,15 +1625,8 @@ function splash(icon,title,sub,ms){
  const close=()=>{d.classList.add('out');setTimeout(()=>d.remove(),700)};
  d.onclick=close;document.body.appendChild(d);setTimeout(close,ms);
 }
-let seen=false;try{seen=sessionStorage.getItem('mhss-intro');sessionStorage.setItem('mhss-intro','1')}catch{}
-if(!seen&&!calm)splash('<img src="logo.png" alt="" onerror="this.style.visibility=\'hidden\'">','መሠረተ ሕይወት ሰንበት ት/ቤት','MESERETE HIWOT SUNDAY SCHOOL',2200);
-
-let closed=q('#portal').classList.contains('hidden');
-new MutationObserver(()=>{const now=q('#portal').classList.contains('hidden');
- if(closed&&!now){const first=window.__mhssFirstLoginWelcome;const welcomeName=first?.name||q('#studentName').textContent;splash('<img alt="">',en()?'Welcome!':'እንኳን ደህና መጣህ/ሽ!',welcomeName,2800);
-  const all=document.querySelectorAll('.lg-splash'),d=all[all.length-1];d.classList.add('hello');
-  const i=d.querySelector('img'),p=q('#studentPhoto');const welcomePhoto=first?.photo||p.src;i.onerror=()=>{i.onerror=null;i.src='logo.png'};i.src=welcomePhoto;if(!first)p.addEventListener('error',()=>{i.src=p.src},{once:true});if(first)setTimeout(()=>{if(window.__mhssFirstLoginWelcome===first)window.__mhssFirstLoginWelcome=null},3400);}
- closed=now;draw()}).observe(q('#portal'),{attributes:true,attributeFilter:['class']});
+/* Non-blocking welcome: avoid full-screen intro/login overlays that delay access to the portal. */
+window.__mhssFirstLoginWelcome=null;
 
 /* Login password accepts the temporary PIN and longer permanent passwords. */
 /* 4. የዕለቱ ጥቅስ፦ ከኢትዮጵያ ኦርቶዶክስ ተዋሕዶ መጽሐፍ ቅዱስ */
