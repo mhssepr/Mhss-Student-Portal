@@ -101,7 +101,7 @@ body.light .review-answer,body.light .review-grid input,body.light .review-grid 
 @media(max-width:720px){.review-grid{grid-template-columns:1fr}#resultsPage .stats{grid-template-columns:1fr}}
 
 /* PIN administration and live monitoring */
-.monitor-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.monitor-stat{padding:16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(22,41,67,.95),rgba(16,30,50,.95))}.monitor-stat small{color:var(--muted);font-size:10px}.monitor-stat strong{display:block;font-size:25px;margin-top:8px}.monitor-stat span{font-size:9px;color:var(--muted)}.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 0 4px rgba(131,214,165,.1)}.pin-note{border:1px solid rgba(212,175,55,.25);background:rgba(212,175,55,.07);border-radius:12px;padding:13px 15px;color:var(--muted);font-size:10px;line-height:1.7;margin:14px 0}.monitor-section{margin-top:18px}@media(max-width:850px){.monitor-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.monitor-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.monitor-stat{padding:16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(22,41,67,.95),rgba(16,30,50,.95))}.monitor-stat small{color:var(--muted);font-size:10px}.monitor-stat strong{display:block;font-size:25px;margin-top:8px}.monitor-stat span{font-size:9px;color:var(--muted)}.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 0 4px rgba(131,214,165,.1)}.pin-note{border:1px solid rgba(212,175,55,.25);background:rgba(212,175,55,.07);border-radius:12px;padding:13px 15px;color:var(--muted);font-size:10px;line-height:1.7;margin:14px 0}.monitor-section{margin-top:18px}.security-alert-badge{margin-left:auto;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#a94442;color:#fff;display:inline-grid;place-items:center;font-size:9px;font-weight:900}.security-alert-badge.hidden{display:none!important}.row-actions{display:flex;gap:5px;flex-wrap:wrap;min-width:245px}.row-actions button{padding:7px 8px;font-size:8px}.row-actions .danger{border:1px solid rgba(255,130,130,.28);background:rgba(255,130,130,.08);color:#ffb3ad;border-radius:8px;font-weight:800;cursor:pointer}.row-actions button:disabled{opacity:.35;cursor:not-allowed}@media(max-width:850px){.monitor-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Learning Materials module — scoped additions */
 .materials-layout{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(420px,1.3fr);gap:16px;align-items:start}
@@ -111,6 +111,53 @@ body.light .review-answer,body.light .review-grid input,body.light .review-grid 
 .materials-summary{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.materials-summary span{border:1px solid var(--line);background:var(--surface2);padding:7px 10px;border-radius:10px;font-size:10px;color:var(--muted)}
 .material-row-actions{display:flex;gap:6px;white-space:nowrap}.material-row-actions button{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--text);font-size:10px;font-weight:800}.material-status{display:inline-flex;padding:5px 8px;border-radius:8px;font-size:9px;font-weight:900;background:var(--surface2);color:var(--muted)}.material-status.published{color:var(--green)}
 @media(max-width:1050px){.materials-layout{grid-template-columns:1fr}}@media(max-width:600px){.materials-form-panel .fields{grid-template-columns:1fr}.materials-form-panel .field.full{grid-column:auto}}
+
+
+.communication-panel,.communication-history{margin-bottom:18px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.field{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:650;color:var(--text)}
+.field input,.field select,.field textarea,.search{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:var(--surface);color:var(--text);font:inherit;outline:none}
+.field textarea{resize:vertical;min-height:130px}
+.communication-body{margin-top:12px}
+.communication-actions,.communication-roster-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.communication-actions>span,.communication-roster-tools>span{font-size:12px;color:var(--muted)}
+.communication-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:320px;overflow:auto;padding:4px}
+.communication-student{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px;min-width:0;cursor:pointer}
+.communication-student input{accent-color:var(--gold);flex:0 0 auto}
+.communication-student-avatar{width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;overflow:hidden;flex:0 0 auto;font-weight:700}
+.communication-student-avatar img{width:100%;height:100%;object-fit:cover}
+.communication-student>span:last-child{min-width:0;display:flex;flex-direction:column;gap:2px}
+.communication-student b,.communication-student small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.communication-student small{font-size:11px;color:var(--muted)}
+.secondary{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:9px 12px;cursor:pointer}
+@media(max-width:760px){.formgrid,.communication-roster{grid-template-columns:1fr}.communication-actions{align-items:stretch;flex-direction:column}.communication-actions button{width:100%}}
+
+
+/* MHSS branded send-confirmation dialog */
+.mhss-confirm-backdrop{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:18px;background:rgba(7,13,25,.66);backdrop-filter:blur(8px)}
+.mhss-confirm-backdrop.hidden{display:none}
+.mhss-confirm-card{width:min(440px,100%);padding:27px;border:1px solid rgba(212,175,55,.35);border-radius:22px;background:var(--panel,#fff);color:var(--text,#172033);box-shadow:0 28px 90px rgba(0,0,0,.35);animation:mhssConfirmIn .22s ease-out}
+.mhss-confirm-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:rgba(212,175,55,.14);font-size:23px}
+.mhss-confirm-kicker{margin-top:17px;color:#b8922e;font-size:9px;font-weight:900;letter-spacing:.14em}
+.mhss-confirm-card h2{margin:7px 0;font-size:22px}.mhss-confirm-card p{margin:0;color:var(--muted,#687386);font-size:13px;line-height:1.7}
+.mhss-confirm-summary{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:18px 0;padding:13px 14px;border:1px solid var(--line,rgba(120,130,145,.2));border-radius:13px;background:var(--surface2,rgba(120,130,145,.07));font-size:12px}
+.mhss-confirm-summary strong{color:#b8922e}.mhss-confirm-actions{display:flex;justify-content:flex-end;gap:9px}.mhss-confirm-actions button{min-width:112px}
+@keyframes mhssConfirmIn{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+
+/* MHSS native security-action modal */
+.mhss-security-modal-backdrop{position:fixed;inset:0;z-index:100900;display:grid;place-items:center;padding:20px;background:rgba(10,16,28,.62);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);animation:mhssSecFade .16s ease-out}
+.mhss-security-modal{width:min(460px,100%);border:1px solid rgba(212,175,55,.28);border-radius:22px;background:var(--panel,#111f35);color:var(--text,#f5f7fb);box-shadow:0 28px 90px rgba(0,0,0,.28);padding:25px;animation:mhssSecRise .2s ease-out}
+.mhss-security-modal .mhss-sec-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:rgba(184,146,46,.13);color:var(--gold,#B8922E);font-size:23px;margin-bottom:15px}
+.mhss-security-modal h3{font-size:19px;line-height:1.35;margin:0 0 9px;font-weight:800}
+.mhss-security-modal p{font-size:14px;line-height:1.7;color:var(--muted,#647084);margin:0}
+.mhss-security-modal .mhss-sec-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:23px}
+.mhss-security-modal .mhss-sec-actions button{min-height:42px;padding:0 17px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer}
+.mhss-security-modal .mhss-sec-cancel{border:1px solid var(--line,rgba(255,255,255,.12));background:transparent;color:inherit}
+.mhss-security-modal .mhss-sec-confirm{border:0;background:var(--gold,#B8922E);color:#fff}
+.mhss-security-modal .mhss-sec-confirm.danger{background:#b83232}
+@keyframes mhssSecFade{from{opacity:0}to{opacity:1}}@keyframes mhssSecRise{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.mhss-security-modal-backdrop,.mhss-security-modal{animation:none}}
 
 </style>
 <style>
@@ -205,7 +252,7 @@ td.empty,.empty,.roster-empty{padding:44px 20px;font-size:13px;color:var(--muted
 .roster-item,.qitem,.review-question{border:1px solid var(--edge);border-radius:14px;background:var(--soft)}
 .qitem,.review-question{padding:18px}.roster-item:hover,.qitem:hover{border-color:rgba(212,175,55,.45)}
 .pin-note{border-radius:16px;padding:15px 18px;font-size:12px;line-height:1.7;margin-bottom:16px}
-.monitor-section{margin-top:18px}
+.monitor-section{margin-top:18px}.security-alert-badge{margin-left:auto;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#a94442;color:#fff;display:inline-grid;place-items:center;font-size:9px;font-weight:900}.security-alert-badge.hidden{display:none!important}.row-actions{display:flex;gap:5px;flex-wrap:wrap;min-width:245px}.row-actions button{padding:7px 8px;font-size:8px}.row-actions .danger{border:1px solid rgba(255,130,130,.28);background:rgba(255,130,130,.08);color:#ffb3ad;border-radius:8px;font-weight:800;cursor:pointer}.row-actions button:disabled{opacity:.35;cursor:not-allowed}
 .builder-progress>span>span{border:0;background:none;padding:0;min-height:0;box-shadow:none}
 .builder-grid{grid-template-columns:minmax(0,1fr);max-width:980px;margin:0 auto}#examForm>.builder-progress{max-width:980px;margin-left:auto;margin-right:auto}
 body.light .primary{color:#211a08}
@@ -350,10 +397,11 @@ body.light #builderPage .wizard-nav{background:#fff}
   <button class="active" data-page="overview"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span data-i18n="overview">Overview</span></button>
   <button data-page="exams"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8l3 3v13H5V4zM8 4v5h8V4M8 13h8M8 17h5"/></svg></span><span data-i18n="navExaminations">Examinations</span></button>
   <button data-page="results"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></span><span data-i18n="resultsReview">Results & Review</span></button>
+  <button data-page="communications"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 4zM8 9h8M8 13h5"/></svg></span><span data-i18n="communications">Communication Center</span></button>
   <button data-page="materials"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21zM4 5.5V21m4-13h8m-8 4h8"/></svg></span><span data-i18n="learningMaterials">Learning Materials</span></button>
   <button data-page="pins"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-4 4 3 3"/></svg></span><span data-i18n="examPins">Exam PINs</span></button>
   <button data-page="monitor"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8m-4-4v4"/></svg></span><span data-i18n="liveMonitoring">Live Monitoring</span></button>
-  <button class="locked" data-page="audit"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span data-i18n="auditLogs">Audit Logs</span></button>
+  <button data-page="audit"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span data-i18n="auditLogs">Audit Logs</span><span id="securityAlertBadge" class="security-alert-badge hidden">0</span></button>
  </nav>
  <div class="sidefoot"><div class="user"><div class="avatar" id="avatar">A</div><div class="usertext"><strong id="userName">Verifying session…</strong><small id="userRole">Administrator</small></div></div><button class="logout" id="logout"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M15 8l4 4-4 4m4-4H9"/></svg><span>Sign out</span></button></div>
 </aside>
@@ -484,9 +532,14 @@ body.light #builderPage .wizard-nav{background:#fff}
 <div class="monitor-stat"><small data-i18n="underReview">Under Review</small><strong id="monitorReview">—</strong><span data-i18n="manualReview">Waiting for manual grading</span></div>
 <div class="monitor-stat"><small data-i18n="graded24">Graded (24h)</small><strong id="monitorGraded">—</strong><span data-i18n="completedGrading">Grading completed</span></div></div>
 <div class="panel monitor-section"><div class="toolbar"><div><h2 style="font-size:14px;margin:0 0 5px"><span class="live-dot"></span><span data-i18n="activeAttempts">Active Examination Attempts</span></h2><span id="monitorRefreshed" style="font-size:10px;color:var(--muted)">—</span></div><button class="secondary" id="refreshMonitor" type="button">↻ <span data-i18n="refresh">Refresh</span></button></div>
-<div class="tablewrap"><table style="min-width:850px"><thead><tr><th data-i18n="exam">Examination</th><th data-i18n="studentId">Student ID</th><th data-i18n="attempt">Attempt</th><th data-i18n="startedAt">Started At</th><th data-i18n="elapsed">Elapsed</th><th data-i18n="attemptStatus">Status</th></tr></thead><tbody id="activeAttemptRows"><tr><td colspan="6" class="empty">Loading active attempts…</td></tr></tbody></table></div></div>
+<div class="tablewrap"><table style="min-width:1050px"><thead><tr><th data-i18n="exam">Examination</th><th data-i18n="studentId">Student ID</th><th data-i18n="attempt">Attempt</th><th data-i18n="startedAt">Started At</th><th data-i18n="elapsed">Elapsed</th><th>Security</th><th>Warnings</th><th>Admin Actions</th></tr></thead><tbody id="activeAttemptRows"><tr><td colspan="8" class="empty">Loading active attempts…</td></tr></tbody></table></div></div>
+<div class="panel monitor-section"><div class="sectiontitle" style="margin-top:0"><h2>Security Events · Last 24 Hours</h2><span>All administrators · auto-refresh</span></div><div class="tablewrap"><table style="min-width:850px"><thead><tr><th>Time</th><th>Examination</th><th>Student ID</th><th>Event</th><th>Severity</th><th>Warning</th><th>Details</th></tr></thead><tbody id="securityEventRows"><tr><td colspan="6" class="empty">Loading security events…</td></tr></tbody></table></div></div>
 <div class="panel monitor-section"><div class="sectiontitle" style="margin-top:0"><h2 data-i18n="recentActivity">Recent Activity · Last 24 Hours</h2><span data-i18n="recentActivityHint">Submitted, auto-submitted, under review and graded</span></div>
 <div class="tablewrap"><table style="min-width:850px"><thead><tr><th data-i18n="exam">Examination</th><th data-i18n="studentId">Student ID</th><th data-i18n="attempt">Attempt</th><th data-i18n="submittedAt">Submitted At</th><th data-i18n="attemptStatus">Status</th></tr></thead><tbody id="recentAttemptRows"><tr><td colspan="5" class="empty">Loading recent activity…</td></tr></tbody></table></div><div class="notice" id="monitorNotice" role="status" aria-live="polite"></div></div></section>
+<section id="auditPage" class="hidden">
+<div class="heading"><div><div class="eyebrow">EXAMINATION SECURITY</div><h1 data-i18n="auditLogs">Audit Logs</h1><p>Security events and administrator actions recorded for examination attempts.</p></div><button class="secondary" id="refreshSecurityAudit" type="button">↻ Refresh</button></div>
+<div class="panel monitor-section"><div class="toolbar"><div><h2 style="font-size:14px;margin:0 0 5px">Security Audit History</h2><span style="font-size:10px;color:var(--muted)">Last 24 hours · Read-only history</span></div></div><div class="tablewrap"><table style="min-width:900px"><thead><tr><th>Time</th><th>Examination</th><th>Student ID</th><th>Event</th><th>Severity</th><th>Warning #</th><th>Details</th></tr></thead><tbody id="securityAuditRows"><tr><td colspan="7" class="empty">Loading audit history…</td></tr></tbody></table></div></div>
+</section>
 <section id="materialsPage" class="hidden">
  <div class="heading"><div><div class="eyebrow">LEARNING CONTENT MANAGEMENT</div><h1 data-i18n="learningMaterials">Learning Materials</h1><p data-i18n="materialsIntro">Upload class-based notes, documents, images and videos for students.</p></div><div class="status">● LMS secure storage</div></div>
  <div class="materials-layout">
@@ -502,6 +555,7 @@ body.light #builderPage .wizard-nav{background:#fff}
      <div class="field full"><label for="materialDescription" data-i18n="materialDescription">Short Description</label><textarea id="materialDescription" maxlength="1000" placeholder="Optional description"></textarea></div>
      <div class="field full" id="materialContentField"><label for="materialContent" data-i18n="noteContent">Note Content *</label><textarea id="materialContent" rows="7" maxlength="30000" placeholder="Write the learning note here..."></textarea></div>
      <div class="field full hidden" id="materialFileField"><label for="materialFile" data-i18n="selectFile">Choose File *</label><input id="materialFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.jpg,.jpeg,.png,.webp,.gif,.mp4,.webm,.mov"><small class="grade-note" id="materialFileHint">PDF, office documents, images or videos · up to 500 MB.</small><div class="grade-note" id="materialExistingFile"></div></div>
+     <div class="field full"><label for="materialCover" data-i18n="materialCoverLabel">Cover Image (optional)</label><input id="materialCover" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small class="grade-note" data-i18n="materialCoverHint">Upload a book or material cover image (JPG, PNG, WebP, GIF; up to 5 MB).</small><div id="materialCoverPreview" class="grade-note"></div><label id="materialCoverRemoveLabel" class="hidden"><input type="checkbox" id="materialCoverRemove"> <span data-i18n="materialCoverRemove">Remove current cover</span></label></div>
      <div class="field"><label for="materialStatus" data-i18n="publicationStatus">Publication Status</label><select id="materialStatus"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></div>
     </div>
     <div class="form-actions"><button class="primary" id="saveMaterialBtn" type="submit" data-i18n="saveMaterial">Save Material</button><button class="secondary" id="cancelMaterialEdit" type="button" data-i18n="clearForm">Clear Form</button></div>
@@ -515,8 +569,41 @@ body.light #builderPage .wizard-nav{background:#fff}
   </div>
  </div>
 </section>
+<section id="communicationsPage" class="hidden">
+ <div class="heading"><div><div class="eyebrow">STUDENT COMMUNICATION</div><h1 data-i18n="communications">Communication Center</h1><p data-i18n="communicationsIntro">Send school announcements and messages to students using their existing Student Portal accounts.</p></div><div class="status">● Secure admin access</div></div>
+ <div class="panel communication-panel">
+  <div class="sectiontitle"><h2 data-i18n="composeMessage">Compose Message</h2><span data-i18n="existingAccountsOnly">Only active Student Portal accounts are eligible</span></div>
+  <div id="communicationNotice" class="notice"></div>
+  <div class="formgrid">
+   <label class="field"><span data-i18n="messageSubject">Subject</span><input id="communicationSubject" maxlength="140" placeholder="Announcement subject"></label>
+   <label class="field"><span data-i18n="messageAudience">Audience</span><select id="communicationTarget"><option value="all">All Students</option><option value="class">By Class</option><option value="selected">Selected Students</option></select></label>
+   <label class="field hidden" id="communicationClassWrap"><span data-i18n="targetClass">Class</span><select id="communicationClass"><option value="">Choose class</option></select></label>
+  </div>
+  <div id="communicationStudentsWrap" class="hidden">
+   <div class="sectiontitle"><h3 data-i18n="selectStudents">Select Students</h3><input id="communicationStudentSearch" class="search" placeholder="Search students"></div>
+   <div class="communication-roster-tools"><span id="communicationRosterCount">0 students</span><button type="button" class="secondary" id="communicationSelectVisible" data-i18n="selectVisible">Select visible</button><button type="button" class="secondary" id="communicationClearSelected" data-i18n="clearSelection">Clear selection</button></div>
+   <div id="communicationRoster" class="communication-roster"><div class="empty">Load recipients to begin.</div></div>
+  </div>
+  <label class="field communication-body"><span data-i18n="messageBody">Message</span><textarea id="communicationBody" rows="6" maxlength="30000" placeholder="Write your announcement or message…"></textarea></label>
+  <div class="communication-actions"><span data-i18n="bilingualNotice">Student notifications appear in the portal in English or Amharic.</span><button type="button" id="communicationSend" class="primary" data-i18n="sendNotification">Send Notification</button></div>
+ </div>
+ <div class="panel communication-history">
+  <div class="sectiontitle"><div><h2 data-i18n="notificationHistory">Notification History</h2><p class="hint" data-i18n="historyHint">Review delivery and read counts for previous announcements.</p></div><button type="button" class="secondary" id="communicationRefresh" data-i18n="refresh">Refresh</button></div>
+  <div class="tablewrap"><table style="min-width:760px"><thead><tr><th data-i18n="messageSubject">Subject</th><th data-i18n="audience">Audience</th><th data-i18n="recipients">Recipients</th><th data-i18n="read">Read</th><th data-i18n="sent">Sent</th></tr></thead><tbody id="communicationHistoryRows"><tr><td colspan="5" class="empty">Open this page to load history.</td></tr></tbody></table></div>
+ </div>
+</section>
 <section id="placeholderPage" class="hidden"><div class="heading"><div><div class="eyebrow">EXAMINATION MANAGEMENT</div><h1 id="placeholderTitle">Module</h1><p>This module will be enabled in a later implementation stage.</p></div><div class="status">◷ Planned</div></div><div class="panel"><p class="hint" style="margin:0">This section is planned for a later stage. No unfinished action is presented as functional.</p></div></section>
 </main>
+</div>
+<div class="mhss-confirm-backdrop hidden" id="communicationConfirmModal" role="dialog" aria-modal="true" aria-labelledby="communicationConfirmTitle">
+ <section class="mhss-confirm-card">
+  <div class="mhss-confirm-icon">🔔</div>
+  <div class="mhss-confirm-kicker">MHSS · STUDENT COMMUNICATION</div>
+  <h2 id="communicationConfirmTitle">Confirm notification</h2>
+  <p id="communicationConfirmText">Are you sure you want to send this notification?</p>
+  <div class="mhss-confirm-summary"><span id="communicationConfirmAudience">All Students</span><strong id="communicationConfirmCount">—</strong></div>
+  <div class="mhss-confirm-actions"><button type="button" class="secondary" id="communicationConfirmCancel">Cancel</button><button type="button" class="primary" id="communicationConfirmApprove">Confirm &amp; Send</button></div>
+ </section>
 </div>
 <script>
 (async()=>{
@@ -524,7 +611,7 @@ body.light #builderPage .wizard-nav{background:#fff}
  const SUPABASE_KEY='sb_publishable_WTKgQp0Aul8iShrFVD5xNg_jjzJRt5a';
  const $=id=>document.getElementById(id);
  let client,profile,questions=[],editingQuestionIndex=-1,roster=[],selectedStudentIds=new Set(),language=localStorage.getItem('mhss_lms_language')||'en';
- const pages={overview:'Overview',builder:'Create Examination',exams:'Examinations',pins:'Exam PINs',monitor:'Live Monitoring',audit:'Audit Logs',results:'Results & Review',materials:'Learning Materials'};
+ const pages={overview:'Overview',builder:'Create Examination',exams:'Examinations',pins:'Exam PINs',monitor:'Live Monitoring',audit:'Audit Logs',results:'Results & Review',materials:'Learning Materials',communications:'Communication Center'};
  const months=['መስከረም','ጥቅምት','ኅዳር','ታኅሣሥ','ጥር','የካቲት','መጋቢት','ሚያዝያ','ግንቦት','ሰኔ','ሐምሌ','ነሐሴ','ጳጉሜ'];
  const monthsEn=['Meskerem','Tikimt','Hidar','Tahsas','Tir','Yekatit','Megabit','Miyazya','Ginbot','Sene','Hamle','Nehase','Pagume'];
  const weekNames={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],am:['እሑድ','ሰኞ','ማክሰኞ','ረቡዕ','ሐሙስ','ዓርብ','ቅዳሜ']};
@@ -541,6 +628,28 @@ body.light #builderPage .wizard-nav{background:#fff}
  dict.en.noteContent='Note Content';dict.am.noteContent='የማስታወሻ ይዘት';dict.en.selectFile='Choose File';dict.am.selectFile='ፋይል ይምረጡ';dict.en.publicationStatus='Publication Status';dict.am.publicationStatus='የህትመት ሁኔታ';
  dict.en.saveMaterial='Save Material';dict.am.saveMaterial='መርጃውን አስቀምጥ';dict.en.materialsDirectory='Materials Directory';dict.am.materialsDirectory='የመርጃዎች ዝርዝር';dict.en.materialsDirectorySub='Manage uploaded content and publication status.';dict.am.materialsDirectorySub='የተጫኑ መርጃዎችንና የህትመት ሁኔታን ያስተዳድሩ።';
  dict.en.created='Created';dict.am.created='የተፈጠረበት';dict.en.actions='Actions';dict.am.actions='ተግባሮች';
+
+ dict.en.communications='Communication Center';dict.am.communications='የማሳወቂያ ማዕከል';
+ dict.en.communicationsIntro='Send school announcements and messages to students using their existing Student Portal accounts.';dict.am.communicationsIntro='በነባሩ የተማሪ ፖርታል መለያ ለተማሪዎች ማስታወቂያና መልዕክት ይላኩ።';
+ dict.en.composeMessage='Compose Message';dict.am.composeMessage='መልዕክት ያዘጋጁ';
+ dict.en.existingAccountsOnly='Only active Student Portal accounts are eligible';dict.am.existingAccountsOnly='ንቁ የተማሪ ፖርታል መለያ ያላቸው ተማሪዎች ብቻ';
+ dict.en.messageSubject='Subject';dict.am.messageSubject='ርዕስ';
+ dict.en.messageAudience='Audience';dict.am.messageAudience='ተቀባዮች';
+ dict.en.targetClass='Class';dict.am.targetClass='ክፍል';
+ dict.en.selectStudents='Select Students';dict.am.selectStudents='ተማሪዎችን ይምረጡ';
+ dict.en.selectVisible='Select visible';dict.am.selectVisible='የሚታዩትን ምረጥ';
+ dict.en.clearSelection='Clear selection';dict.am.clearSelection='ምርጫውን አጽዳ';
+ dict.en.messageBody='Message';dict.am.messageBody='መልዕክት';
+ dict.en.bilingualNotice='Student notifications appear in English or Amharic.';dict.am.bilingualNotice='የተማሪ ማሳወቂያዎች በእንግሊዝኛ ወይም በአማርኛ ይታያሉ።';
+ dict.en.sendNotification='Send Notification';dict.am.sendNotification='ማሳወቂያ ላክ';
+ dict.en.notificationHistory='Notification History';dict.am.notificationHistory='የማሳወቂያ ታሪክ';
+ dict.en.historyHint='Review delivery and read counts for previous announcements.';dict.am.historyHint='የቀደሙ ማስታወቂያዎችን የደረሱና የተነበቡ ብዛት ይመልከቱ።';
+ dict.en.refresh='Refresh';dict.am.refresh='አድስ';
+ dict.en.audience='Audience';dict.am.audience='ተቀባዮች';
+ dict.en.recipients='Recipients';dict.am.recipients='ተቀባዮች';
+ dict.en.read='Read';dict.am.read='የተነበቡ';
+ dict.en.sent='Sent';dict.am.sent='የተላከበት';
+
  function t(k){return dict[language]?.[k]??dict.en[k]??k;}
  function applyLanguage(){document.documentElement.lang=language==='am'?'am':'en';document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(dict[language][k])el.textContent=t(k);});document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));$('languageToggle').textContent=language==='en'?'አማ':'EN';$('themeToggle').textContent=document.body.classList.contains('light')?'☾ Dark':'☼ Light';$('crumb').textContent=t($('crumb').dataset.key||'overview');$('rosterSearch').placeholder=t('searchRoster');$('examSearch').placeholder=t('searchExams');const catLabels={textbook:language==='am'?'የመማሪያ መጽሐፍ':'Textbook',note:language==='am'?'ማስታወሻ':'Note',document:language==='am'?'ሰነድ':'Document',image:language==='am'?'ምስል':'Image',video:language==='am'?'ቪዲዮ':'Video',other:language==='am'?'ሌላ':'Other'};Array.from($('materialCategory').options).forEach(o=>{if(catLabels[o.value])o.textContent=catLabels[o.value]});refreshMonthLabels();}
  function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -550,24 +659,117 @@ body.light #builderPage .wizard-nav{background:#fff}
  const materialCategoryLabel=v=>({textbook:language==='am'?'የመማሪያ መጽሐፍ':'Textbook',note:language==='am'?'ማስታወሻ':'Note',document:language==='am'?'ሰነድ':'Document',image:language==='am'?'ምስል':'Image',video:language==='am'?'ቪዲዮ':'Video',other:language==='am'?'ሌላ':'Other'}[v]||v);
  const materialTypeLabel=v=>({note:language==='am'?'ማስታወሻ':'Study Note',pdf:'PDF',document:language==='am'?'ሰነድ':'Document',image:language==='am'?'ምስል':'Image',video:language==='am'?'ቪዲዮ':'Video'}[v]||v);
  function materialNotice(message,type='error'){showNotice('materialNotice',message,type)}
- function resetMaterialForm(){ $('materialForm').reset();$('materialId').value='';$('materialStatus').value='draft';$('materialType').value='note';$('materialCategory').value='note';$('materialFormTitle').textContent=t('addMaterial');$('saveMaterialBtn').textContent=t('saveMaterial');$('materialExistingFile').textContent='';$('materialFile').value='';syncMaterialFields();clearNotice('materialNotice'); }
+ dict.en.materialCoverLabel='Cover Image (optional)';dict.am.materialCoverLabel='የሽፋን ምስል (አማራጭ)';
+ dict.en.materialCoverHint='Upload a book or material cover image (JPG, PNG, WebP, GIF; up to 5 MB).';dict.am.materialCoverHint='የመጽሐፉን ወይም የመርጃውን ሽፋን ያስገቡ (JPG, PNG, WebP, GIF፤ እስከ 5 MB)።';
+ dict.en.materialCoverRemove='Remove current cover';dict.am.materialCoverRemove='ያለውን ሽፋን አስወግድ';
+ $('materialCover').addEventListener('change',()=>{const f=$('materialCover').files[0];$('materialCoverPreview').textContent=f?f.name:'';});
+ function resetMaterialForm(){ $('materialForm').reset();$('materialId').value='';$('materialStatus').value='draft';$('materialType').value='note';$('materialCategory').value='note';$('materialFormTitle').textContent=t('addMaterial');$('saveMaterialBtn').textContent=t('saveMaterial');$('materialExistingFile').textContent='';$('materialFile').value='';$('materialCover').value='';$('materialCoverRemove').checked=false;$('materialCoverRemoveLabel').classList.add('hidden');$('materialCoverPreview').textContent='';syncMaterialFields();clearNotice('materialNotice'); }
  function syncMaterialFields(){const note=$('materialType').value==='note';$('materialContentField').classList.toggle('hidden',!note);$('materialFileField').classList.toggle('hidden',note);$('materialContent').required=note;$('materialFile').required=!note&&!$('materialId').value;}
  function renderMaterials(){const rows=$('materialsRows');const counts={total:learningMaterials.length,published:learningMaterials.filter(x=>x.status==='published').length,drafts:learningMaterials.filter(x=>x.status==='draft').length};$('materialsSummary').innerHTML=`<span>${language==='am'?'ጠቅላላ':'Total'}: ${counts.total}</span><span>${language==='am'?'የታተሙ':'Published'}: ${counts.published}</span><span>${language==='am'?'Draft':'Drafts'}: ${counts.drafts}</span>`;if(!learningMaterials.length){rows.innerHTML=`<tr><td colspan="7" class="empty">${language==='am'?'እስካሁን ምንም መርጃ አልተጨመረም።':'No learning materials have been added yet.'}</td></tr>`;return;}rows.innerHTML=learningMaterials.map(m=>`<tr><td><strong>${esc(m.title)}</strong><div class="grade-note">${esc(m.original_filename||m.description||'')}</div></td><td>${esc(m.target_grade)}</td><td>${esc(materialCategoryLabel(m.category||'other'))}</td><td>${esc(materialTypeLabel(m.material_type))}</td><td><span class="material-status ${m.status==='published'?'published':''}">${esc(m.status)}</span></td><td>${new Date(m.created_at).toLocaleDateString()}</td><td><div class="material-row-actions"><button type="button" data-material-edit="${esc(m.id)}">${language==='am'?'አስተካክል':'Edit'}</button><button type="button" data-material-delete="${esc(m.id)}">${language==='am'?'ሰርዝ':'Delete'}</button></div></td></tr>`).join('');}
  async function loadMaterials(){ $('materialsRows').innerHTML='<tr><td colspan="7" class="empty">Loading materials…</td></tr>';const {data,error}=await client.from('lms_learning_materials').select('*').order('created_at',{ascending:false}).limit(500);if(error){$('materialsRows').innerHTML=`<tr><td colspan="7" class="empty">${esc(error.message)}</td></tr>`;return;}learningMaterials=data||[];renderMaterials();}
  $('materialType').addEventListener('change',syncMaterialFields);$('cancelMaterialEdit').addEventListener('click',resetMaterialForm);$('refreshMaterials').addEventListener('click',loadMaterials);
- $('materialsRows').addEventListener('click',async e=>{const edit=e.target.closest('[data-material-edit]'),del=e.target.closest('[data-material-delete]');if(edit){const m=learningMaterials.find(x=>x.id===edit.dataset.materialEdit);if(!m)return;$('materialId').value=m.id;$('materialTitle').value=m.title;$('materialGrade').value=m.target_grade;$('materialType').value=m.material_type;$('materialCategory').value=m.category||'other';$('materialDescription').value=m.description||'';$('materialContent').value=m.content_text||'';$('materialStatus').value=m.status;$('materialExistingFile').textContent=m.original_filename?((language==='am'?'ያለው ፋይል፦ ':'Current file: ')+m.original_filename):'';$('materialFormTitle').textContent=language==='am'?'መርጃ አስተካክል':'Edit Learning Material';$('saveMaterialBtn').textContent=language==='am'?'ለውጡን አስቀምጥ':'Save Changes';syncMaterialFields();$('materialFile').required=false;$('materialForm').scrollIntoView({behavior:'smooth',block:'start'});return;}if(del){const m=learningMaterials.find(x=>x.id===del.dataset.materialDelete);if(!m||!confirm((language==='am'?'ይህን መርጃ መሰረዝ ይፈልጋሉ? ':'Delete this material? ')+m.title))return;const {error}=await client.from('lms_learning_materials').delete().eq('id',m.id);if(error){materialNotice(error.message);return;}if(m.storage_path)await client.storage.from(MATERIAL_BUCKET).remove([m.storage_path]);learningMaterials=learningMaterials.filter(x=>x.id!==m.id);renderMaterials();resetMaterialForm();}});
- $('materialForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('saveMaterialBtn'),id=$('materialId').value||null,type=$('materialType').value,file=$('materialFile').files[0]||null,old=learningMaterials.find(x=>x.id===id);if(type==='note'&&!$('materialContent').value.trim()){materialNotice(language==='am'?'የማስታወሻውን ይዘት ያስገቡ።':'Enter the note content.');return;}if(type!=='note'&&!file&&!old?.storage_path){materialNotice(language==='am'?'ፋይል ይምረጡ።':'Choose a file to upload.');return;}if(file&&file.size>524288000){materialNotice(language==='am'?'ፋይሉ ከ500 MB መብለጥ የለበትም።':'File must be 500 MB or smaller.');return;}btn.disabled=true;let newPath=null;try{if(file){const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_').slice(-150);newPath=`materials/${crypto.randomUUID()}_${safeName}`;const {error:uploadError}=await client.storage.from(MATERIAL_BUCKET).upload(newPath,file,{contentType:file.type||'application/octet-stream',upsert:false});if(uploadError)throw uploadError;}const row={title:$('materialTitle').value.trim(),description:$('materialDescription').value.trim(),category:$('materialCategory').value,material_type:type,target_grade:$('materialGrade').value,content_text:type==='note'?$('materialContent').value.trim():null,storage_path:type==='note'?null:(newPath||old?.storage_path||null),original_filename:type==='note'?null:(file?.name||old?.original_filename||null),mime_type:type==='note'?null:(file?.type||old?.mime_type||null),file_size:type==='note'?null:(file?.size||old?.file_size||null),status:$('materialStatus').value,created_by:profile.id,updated_at:new Date().toISOString()};let result;if(id)result=await client.from('lms_learning_materials').update(row).eq('id',id).select().single();else result=await client.from('lms_learning_materials').insert(row).select().single();if(result.error)throw result.error;if(old?.storage_path&&(type==='note'||(newPath&&newPath!==old.storage_path)))await client.storage.from(MATERIAL_BUCKET).remove([old.storage_path]);resetMaterialForm();await loadMaterials();materialNotice(language==='am'?'መርጃው በተሳካ ሁኔታ ተቀምጧል።':'Material saved successfully.','success');}catch(error){if(newPath)await client.storage.from(MATERIAL_BUCKET).remove([newPath]);materialNotice(error?.message||'Could not save material.');}finally{btn.disabled=false;}});
+ $('materialsRows').addEventListener('click',async e=>{const edit=e.target.closest('[data-material-edit]'),del=e.target.closest('[data-material-delete]');if(edit){const m=learningMaterials.find(x=>x.id===edit.dataset.materialEdit);if(!m)return;$('materialCover').value='';$('materialCoverRemove').checked=false;$('materialCoverRemoveLabel').classList.toggle('hidden',!m.cover_path);$('materialCoverPreview').textContent=m.cover_path?(language==='am'?'ሽፋን አለ።':'Current cover saved.'):'';$('materialId').value=m.id;$('materialTitle').value=m.title;$('materialGrade').value=m.target_grade;$('materialType').value=m.material_type;$('materialCategory').value=m.category||'other';$('materialDescription').value=m.description||'';$('materialContent').value=m.content_text||'';$('materialStatus').value=m.status;$('materialExistingFile').textContent=m.original_filename?((language==='am'?'ያለው ፋይል፦ ':'Current file: ')+m.original_filename):'';$('materialFormTitle').textContent=language==='am'?'መርጃ አስተካክል':'Edit Learning Material';$('saveMaterialBtn').textContent=language==='am'?'ለውጡን አስቀምጥ':'Save Changes';syncMaterialFields();$('materialFile').required=false;$('materialForm').scrollIntoView({behavior:'smooth',block:'start'});return;}if(del){const m=learningMaterials.find(x=>x.id===del.dataset.materialDelete);if(!m||!confirm((language==='am'?'ይህን መርጃ መሰረዝ ይፈልጋሉ? ':'Delete this material? ')+m.title))return;const {error}=await client.from('lms_learning_materials').delete().eq('id',m.id);if(error){materialNotice(error.message);return;}if(m.storage_path)await client.storage.from(MATERIAL_BUCKET).remove([m.storage_path]);if(m.cover_path)await client.storage.from(MATERIAL_BUCKET).remove([m.cover_path]);learningMaterials=learningMaterials.filter(x=>x.id!==m.id);renderMaterials();resetMaterialForm();}});
+ $('materialForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('saveMaterialBtn'),id=$('materialId').value||null,type=$('materialType').value,file=$('materialFile').files[0]||null,old=learningMaterials.find(x=>x.id===id);if(type==='note'&&!$('materialContent').value.trim()){materialNotice(language==='am'?'የማስታወሻውን ይዘት ያስገቡ።':'Enter the note content.');return;}if(type!=='note'&&!file&&!old?.storage_path){materialNotice(language==='am'?'ፋይል ይምረጡ።':'Choose a file to upload.');return;}if(file&&file.size>524288000){materialNotice(language==='am'?'ፋይሉ ከ500 MB መብለጥ የለበትም።':'File must be 500 MB or smaller.');return;}const cover=$('materialCover').files[0]||null,removeCover=$('materialCoverRemove').checked;if(cover&&(!['image/jpeg','image/png','image/webp','image/gif'].includes(cover.type)||cover.size>5242880)){materialNotice(language==='am'?'ትክክለኛ ምስል ይምረጡ (እስከ 5 MB)።':'Choose a valid cover image up to 5 MB.');return;}btn.disabled=true;let newPath=null,newCoverPath=null;try{if(cover){const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'}[cover.type];newCoverPath=`covers/${crypto.randomUUID()}.${ext}`;const {error}=await client.storage.from(MATERIAL_BUCKET).upload(newCoverPath,cover,{contentType:cover.type,upsert:false});if(error)throw error;}if(file){const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_').slice(-150);newPath=`materials/${crypto.randomUUID()}_${safeName}`;const {error:uploadError}=await client.storage.from(MATERIAL_BUCKET).upload(newPath,file,{contentType:file.type||'application/octet-stream',upsert:false});if(uploadError)throw uploadError;}const row={cover_path:newCoverPath||(removeCover?null:old?.cover_path||null),title:$('materialTitle').value.trim(),description:$('materialDescription').value.trim(),category:$('materialCategory').value,material_type:type,target_grade:$('materialGrade').value,content_text:type==='note'?$('materialContent').value.trim():null,storage_path:type==='note'?null:(newPath||old?.storage_path||null),original_filename:type==='note'?null:(file?.name||old?.original_filename||null),mime_type:type==='note'?null:(file?.type||old?.mime_type||null),file_size:type==='note'?null:(file?.size||old?.file_size||null),status:$('materialStatus').value,created_by:profile.id,updated_at:new Date().toISOString()};let result;if(id)result=await client.from('lms_learning_materials').update(row).eq('id',id).select().single();else result=await client.from('lms_learning_materials').insert(row).select().single();if(result.error)throw result.error;if(old?.cover_path&&old.cover_path!==row.cover_path)await client.storage.from(MATERIAL_BUCKET).remove([old.cover_path]);if(old?.storage_path&&(type==='note'||(newPath&&newPath!==old.storage_path)))await client.storage.from(MATERIAL_BUCKET).remove([old.storage_path]);resetMaterialForm();await loadMaterials();materialNotice(language==='am'?'መርጃው በተሳካ ሁኔታ ተቀምጧል።':'Material saved successfully.','success');}catch(error){if(newPath)await client.storage.from(MATERIAL_BUCKET).remove([newPath]);if(newCoverPath)await client.storage.from(MATERIAL_BUCKET).remove([newCoverPath]);materialNotice(error?.message||'Could not save material.');}finally{btn.disabled=false;}});
  syncMaterialFields();
+
+ let communicationStudents=[],communicationSelected=new Set(),communicationRosterLoaded=false;
+ const communicationCall=async(action,payload={})=>{
+  const {data,error}=await client.functions.invoke('lms-communications',{body:{action,...payload}});
+  if(error){let message=error.message;try{const body=await error.context?.json();if(body?.error)message=body.error}catch{}throw new Error(message);}
+  if(data?.error)throw new Error(data.error);
+  return data||{};
+ };
+ function communicationNotice(message,type='error'){
+  const el=$('communicationNotice');el.textContent=message;el.className='notice show '+type;
+ }
+ function renderCommunicationRoster(){
+  const q=($('communicationStudentSearch').value||'').trim().toLowerCase();
+  const rows=communicationStudents.filter(s=>`${s.name||''} ${s.id||''} ${s.class_name||''}`.toLowerCase().includes(q));
+  $('communicationRosterCount').textContent=`${rows.length} ${language==='am'?'ተማሪዎች':'students'} · ${communicationSelected.size} ${language==='am'?'ተመርጠዋል':'selected'}`;
+  $('communicationRoster').innerHTML=rows.length?rows.map(s=>`<label class="communication-student"><input type="checkbox" data-communication-student="${esc(s.id)}" ${communicationSelected.has(String(s.id))?'checked':''}><span class="communication-student-avatar">${s.photo?`<img src="${esc(s.photo)}" alt="">`:(esc((s.name||'?').slice(0,1)))}</span><span><b>${esc(s.name||'Student')}</b><small>${esc(s.class_name||'—')} · ${esc(s.id)}</small></span></label>`).join(''):`<div class="empty">${language==='am'?'ተማሪ አልተገኘም።':'No students found.'}</div>`;
+  $('communicationRoster').querySelectorAll('[data-communication-student]').forEach(input=>input.addEventListener('change',()=>{const id=input.dataset.communicationStudent;if(input.checked)communicationSelected.add(id);else communicationSelected.delete(id);renderCommunicationRoster();}));
+ }
+ async function loadCommunicationRecipients(){
+  if(communicationRosterLoaded)return;
+  $('communicationRoster').innerHTML=`<div class="empty">${language==='am'?'ተቀባዮችን በመጫን ላይ…':'Loading eligible students…'}</div>`;
+  try{
+   const data=await communicationCall('admin_list_student_recipients');
+   communicationStudents=Array.isArray(data.students)?data.students:[];
+   const classes=Array.isArray(data.classes)?data.classes:[];
+   $('communicationClass').innerHTML=`<option value="">${language==='am'?'ክፍል ይምረጡ':'Choose class'}</option>`+classes.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+   communicationRosterLoaded=true;renderCommunicationRoster();
+  }catch(error){
+   $('communicationRoster').innerHTML=`<div class="empty">${esc(error.message||'Could not load student list.')}</div>`;
+   communicationNotice((language==='am'?'የተማሪ ዝርዝር መጫን አልተቻለም፦ ':'Could not load student list: ')+(error.message||'Unknown error'));
+  }
+ }
+ async function loadCommunicationHistory(){
+  $('communicationHistoryRows').innerHTML=`<tr><td colspan="5" class="empty">${language==='am'?'በመጫን ላይ…':'Loading history…'}</td></tr>`;
+  try{
+   const data=await communicationCall('admin_campaigns_list',{limit:100});
+   const rows=data.campaigns||[];
+   $('communicationHistoryRows').innerHTML=rows.length?rows.map(c=>`<tr><td><b>${esc(c.subject|| (language==='am'?'ርዕስ የለውም':'No subject'))}</b><small style="display:block;color:var(--muted)">${esc(c.sender_name||'')}</small></td><td>${esc(c.recipient_mode==='all'?(language==='am'?'ሁሉም ተማሪዎች':'All Students'):c.recipient_mode==='class'?(c.target_class||'Class'):(language==='am'?'የተመረጡ ተማሪዎች':'Selected Students'))}</td><td>${Number(c.recipient_count)||0}</td><td>${Number(c.read_count)||0} / ${Number(c.recipient_count)||0}</td><td>${c.created_at?new Date(c.created_at).toLocaleString(language==='am'?'am-ET':'en-ET'):''}</td></tr>`).join(''):`<tr><td colspan="5" class="empty">${language==='am'?'ገና ማሳወቂያ አልተላከም።':'No notifications have been sent yet.'}</td></tr>`;
+  }catch(error){$('communicationHistoryRows').innerHTML=`<tr><td colspan="5" class="empty">${esc(error.message)}</td></tr>`;}
+ }
+ $('communicationTarget').addEventListener('change',()=>{
+  const mode=$('communicationTarget').value;
+  $('communicationClassWrap').classList.toggle('hidden',mode!=='class');
+  $('communicationStudentsWrap').classList.toggle('hidden',mode!=='selected');
+  if(mode==='selected')loadCommunicationRecipients();
+ });
+ $('communicationStudentSearch').addEventListener('input',renderCommunicationRoster);
+ $('communicationSelectVisible').addEventListener('click',()=>{
+  const q=($('communicationStudentSearch').value||'').trim().toLowerCase();
+  communicationStudents.filter(s=>`${s.name||''} ${s.id||''} ${s.class_name||''}`.toLowerCase().includes(q)).forEach(s=>communicationSelected.add(String(s.id)));
+  renderCommunicationRoster();
+ });
+ $('communicationClearSelected').addEventListener('click',()=>{communicationSelected.clear();renderCommunicationRoster();});
+ $('communicationRefresh').addEventListener('click',loadCommunicationHistory);
+ let pendingCommunicationPayload=null;
+ function closeCommunicationConfirm(){ $('communicationConfirmModal').classList.add('hidden'); pendingCommunicationPayload=null; }
+ $('communicationConfirmCancel').addEventListener('click',closeCommunicationConfirm);
+ $('communicationConfirmModal').addEventListener('click',e=>{if(e.target===$('communicationConfirmModal'))closeCommunicationConfirm()});
+ $('communicationSend').addEventListener('click',()=>{
+  const mode=$('communicationTarget').value;
+  const subject=$('communicationSubject').value.trim(),body=$('communicationBody').value.trim();
+  if(!body){communicationNotice(language==='am'?'እባክዎ መልዕክቱን ያስገቡ።':'Please enter a message.');return;}
+  if(mode==='class'&&!$('communicationClass').value){communicationNotice(language==='am'?'ክፍል ይምረጡ።':'Please choose a class.');return;}
+  if(mode==='selected'&&!communicationSelected.size){communicationNotice(language==='am'?'ቢያንስ አንድ ተማሪ ይምረጡ።':'Select at least one student.');return;}
+  const audience=mode==='all'?(language==='am'?'ሁሉም ተማሪዎች':'All Students'):mode==='class'?$('communicationClass').value:(language==='am'?'የተመረጡ ተማሪዎች':'Selected Students');
+  const count=mode==='all'?roster.length:mode==='class'?roster.filter(x=>x.class_name===$('communicationClass').value).length:communicationSelected.size;
+  pendingCommunicationPayload={subject,body,target_type:mode};
+  if(mode==='class')pendingCommunicationPayload.class_name=$('communicationClass').value;
+  if(mode==='selected')pendingCommunicationPayload.student_ids=[...communicationSelected];
+  $('communicationConfirmAudience').textContent=audience;
+  $('communicationConfirmCount').textContent=count?`${count} ${language==='am'?'ተማሪዎች':'students'}`:(mode==='all'?'All active accounts':'—');
+  $('communicationConfirmText').textContent=language==='am'?'ይህን መልዕክት ለተመረጡት ተቀባዮች መላክ ይፈልጋሉ?':'Please confirm that you want to send this message to the selected audience.';
+  $('communicationConfirmTitle').textContent=language==='am'?'ማሳወቂያ ማረጋገጫ':'Confirm notification';
+  $('communicationConfirmCancel').textContent=language==='am'?'ይቅር':'Cancel';
+  $('communicationConfirmApprove').textContent=language==='am'?'አረጋግጥና ላክ':'Confirm & Send';
+  $('communicationConfirmModal').classList.remove('hidden');
+ });
+ $('communicationConfirmApprove').addEventListener('click',async()=>{
+  if(!pendingCommunicationPayload)return;
+  const btn=$('communicationConfirmApprove');btn.disabled=true;btn.textContent=language==='am'?'በመላክ ላይ…':'Sending…';
+  try{
+   const result=await communicationCall('admin_send_student_notification',pendingCommunicationPayload);
+   closeCommunicationConfirm();
+   communicationNotice(`${language==='am'?'ማሳወቂያው ተልኳል። ተቀባዮች':'Notification sent. Recipients'}: ${result.recipient_count||0}`, 'success');
+   $('communicationSubject').value='';$('communicationBody').value='';communicationSelected.clear();renderCommunicationRoster();await loadCommunicationHistory();
+  }catch(error){closeCommunicationConfirm();communicationNotice(error.message||'Could not send notification.');}
+  finally{btn.disabled=false;btn.textContent=language==='am'?'አረጋግጥና ላክ':'Confirm & Send';}
+ });
+
  function setPage(page){
-  const visiblePages=['overview','builder','exams','results','pins','monitor','materials'];
+  const visiblePages=['overview','builder','exams','results','pins','monitor','audit','materials','communications'];
   visiblePages.forEach(p=>$(p+'Page').classList.toggle('hidden',p!==page));
   if(page==='builder'){$('pinReveal').classList.add('hidden');showBuilderStep(1);}
   $('placeholderPage').classList.toggle('hidden',visiblePages.includes(page)||!pages[page]);
   if(!visiblePages.includes(page)&&pages[page])$('placeholderTitle').textContent=pages[page];
-  const crumbKey=page==='builder'?'createExam':page==='pins'?'examPins':page==='monitor'?'liveMonitoring':page==='materials'?'learningMaterials':page;
+  const crumbKey=page==='builder'?'createExam':page==='pins'?'examPins':page==='monitor'?'liveMonitoring':page==='audit'?'auditLogs':page==='materials'?'learningMaterials':page;
   $('crumb').dataset.key=crumbKey;$('crumb').textContent=page==='builder'?t('createExam'):t(crumbKey)||pages[page]||'Overview';
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page||(page==='builder'&&b.dataset.page==='exams')));
-  if(page==='exams')loadExams();if(page==='overview')loadStats();if(page==='results')loadResultAttempts();if(page==='pins')loadPins();if(page==='monitor')loadMonitoring();if(page==='materials')loadMaterials();
+  if(page==='exams')loadExams();if(page==='overview')loadStats();if(page==='results')loadResultAttempts();if(page==='pins')loadPins();if(page==='monitor')loadMonitoring();if(page==='audit')loadSecurityMonitoring();if(page==='materials')loadMaterials();if(page==='communications'){loadCommunicationRecipients();loadCommunicationHistory();}
  }
  document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
  $('languageToggle').addEventListener('click',()=>{language=language==='en'?'am':'en';localStorage.setItem('mhss_lms_language',language);applyLanguage();renderRoster();renderQuestionList();});
@@ -655,18 +857,27 @@ body.light #builderPage .wizard-nav{background:#fff}
   if(!rows.length){$('pinRows').innerHTML='<tr><td colspan="6" class="empty">'+esc(t('noPins'))+'</td></tr>';return;}
   $('pinRows').innerHTML=rows.map(p=>{const e=p.exam||{},state=p.state||'revoked',usage=(p.usage_count??0)+' / '+(p.max_uses??'∞');return '<tr><td><strong>'+esc(e.title||'Examination')+'</strong><div class="review-status">'+esc(e.grade_level||'—')+' · '+esc(e.course_name||'—')+'</div></td><td><span class="badge '+(state==='active'?'on':'off')+'">'+esc(pinStateLabel(state))+'</span></td><td>'+esc(dateLabel(p.valid_from))+'</td><td>'+esc(dateLabel(p.valid_until))+'</td><td>'+esc(usage)+'</td><td>'+esc(dateLabel(p.created_at))+'</td></tr>';}).join('');
  }
- async function loadMonitoring(){
+ async function securityInvoke(body){const {data,error}=await client.functions.invoke('lms-exam-security',{body});if(error){let message=error.message||'Security request failed';try{const x=await error.context?.json();if(x?.error)message=x.error}catch{}throw new Error(message)}if(data?.error)throw new Error(data.error);return data||{}}
+ const securityEventName={tab_hidden:'Tab left / page hidden',window_blur:'Browser focus lost',copy_attempt:'Copy attempt blocked',paste_attempt:'Paste attempt blocked',context_menu:'Context menu blocked',fullscreen_exit:'Full-screen exited',internet_disconnect:'Internet disconnected',reconnected:'Internet reconnected',returned_to_exam:'Returned to examination',fullscreen_entered:'Full-screen entered',admin_resume:'Admin resumed',admin_pause:'Admin paused',admin_terminate:'Admin terminated',admin_final_warning:'Admin final warning'};
+ function securityBadge(state){return state==='paused'?'<span class="badge off">PAUSED · REVIEW</span>':state==='terminated'?'<span class="badge off">TERMINATED</span>':'<span class="badge on">NORMAL</span>'}
+ function renderSecurityEvents(rows,target){const el=$(target);if(!el)return;if(!rows?.length){el.innerHTML='<tr><td colspan="7" class="empty">No security events in the last 24 hours.</td></tr>';return}el.innerHTML=rows.map(x=>{const e=x.lms_exams||{};return '<tr><td>'+esc(dateLabel(x.created_at))+'</td><td><strong>'+esc(e.title||'Examination')+'</strong><div class="review-status">'+esc(e.grade_level||'—')+' · '+esc(e.course_name||'—')+'</div></td><td><span class="code">'+esc(x.student_erp_id||'—')+'</span></td><td>'+esc(securityEventName[x.event_type]||String(x.event_type||'Event').replaceAll('_',' '))+'</td><td><span class="badge '+(x.severity==='warning'||x.severity==='critical'?'off':'on')+'">'+esc(String(x.severity||'info').toUpperCase())+'</span></td><td>'+esc(x.warning_number??'—')+'</td><td>'+esc(x.details?.actor_name||x.details?.source||'—')+'</td></tr>'}).join('')}
+ async function loadSecurityMonitoring(){try{const data=await securityInvoke({action:'admin_list'});const rows=data.attempts||[],events=data.events||[];const alertCount=events.filter(x=>x.severity==='warning'||x.severity==='critical').length+rows.filter(a=>a.security_state==='paused').length;const alertBadge=$('securityAlertBadge');if(alertBadge){alertBadge.textContent=String(Math.min(99,alertCount));alertBadge.classList.toggle('hidden',alertCount===0)}const activeIds=new Set(rows.map(a=>a.id));window.__mhssSecurityEvents=events;const tbody=$('activeAttemptRows');if(tbody){const base=window.__mhssActiveAttempts||[];const attempts=base.filter(a=>activeIds.has(a.id));const byId=new Map(rows.map(a=>[a.id,a]));tbody.innerHTML=attempts.length?attempts.map(a=>{const sec=byId.get(a.id)||{},e=a.lms_exams||sec.lms_exams||{};return '<tr><td><strong>'+esc(e.title||'Examination')+'</strong><div class="review-status">'+esc(e.grade_level||'—')+' · '+esc(e.course_name||'—')+'</div></td><td><span class="code">'+esc(a.student_erp_id||'—')+'</span></td><td>'+esc(a.attempt_number)+'</td><td>'+esc(dateLabel(a.started_at))+'</td><td>'+esc(elapsedLabel(a.started_at))+'</td><td>'+securityBadge(sec.security_state)+'</td><td><strong>'+esc(sec.security_warning_count??0)+'</strong> / 2</td><td><div class="row-actions"><button class="secondary" type="button" data-security-action="resume" data-attempt="'+esc(a.id)+'" '+(sec.security_state!=='paused'?'disabled':'')+'>Resume</button><button class="secondary" type="button" data-security-action="final_warning" data-attempt="'+esc(a.id)+'">Final Warning</button><button class="secondary" type="button" data-security-action="pause" data-attempt="'+esc(a.id)+'" '+(sec.security_state==='paused'?'disabled':'')+'>Pause</button><button class="danger" type="button" data-security-action="terminate" data-attempt="'+esc(a.id)+'">Terminate</button></div></td></tr>'}).join(''):'<tr><td colspan="8" class="empty">No active examination attempts.</td></tr>';}renderSecurityEvents(events.slice(0,100),'securityEventRows');renderSecurityEvents(events.slice(0,300),'securityAuditRows');}catch(e){$('securityEventRows').innerHTML='<tr><td colspan="7" class="empty">'+esc(e.message)+'</td></tr>';if($('securityAuditRows'))$('securityAuditRows').innerHTML='<tr><td colspan="7" class="empty">'+esc(e.message)+'</td></tr>'}}
+ function closeSecurityActionModal(){document.getElementById('mhssSecurityActionModal')?.remove()}
+ function showSecurityActionModal({title,message,confirmText,cancelText='Cancel',danger=false,onConfirm}){closeSecurityActionModal();const am=language==='am',el=document.createElement('div');el.id='mhssSecurityActionModal';el.className='mhss-security-modal-backdrop';el.innerHTML=`<section class="mhss-security-modal" role="alertdialog" aria-modal="true" aria-labelledby="mhssSecurityModalTitle"><div class="mhss-sec-icon">${danger?'⚠':'◇'}</div><h3 id="mhssSecurityModalTitle">${esc(title)}</h3><p>${esc(message)}</p><div class="mhss-sec-actions"><button type="button" class="mhss-sec-cancel">${esc(cancelText)}</button><button type="button" class="mhss-sec-confirm${danger?' danger':''}">${esc(confirmText)}</button></div></section>`;document.body.appendChild(el);el.querySelector('.mhss-sec-cancel').addEventListener('click',closeSecurityActionModal);el.addEventListener('click',e=>{if(e.target===el)closeSecurityActionModal()});el.querySelector('.mhss-sec-confirm').addEventListener('click',async()=>{const b=el.querySelector('.mhss-sec-confirm');b.disabled=true;b.textContent=am?'በመፈጸም ላይ…':'Processing…';try{await onConfirm();closeSecurityActionModal()}catch(e){closeSecurityActionModal();showSecurityActionModal({title:am?'ስህተት ተፈጥሯል':'Action failed',message:e?.message|| (am?'እርምጃውን መፈጸም አልተቻለም።':'The action could not be completed.'),confirmText:am?'ዝጋ':'Close',cancelText:am?'':'',onConfirm:async()=>{}})}});el.querySelector('.mhss-sec-confirm').focus()}
+ async function runSecurityAction(action,id){const am=language==='am';const copy={resume:{title:am?'ፈተናውን ይቀጥሉ?':'Resume examination?',message:am?'የተማሪው ፈተና እንደገና እንዲቀጥል ይፈቅዳሉ?':'Allow the student to continue the examination?',ok:am?'አዎ፣ ቀጥል':'Yes, resume'},pause:{title:am?'ፈተናውን ያቁሙ?':'Pause examination?',message:am?'የተማሪው ፈተና ለጊዜው እንዲቆም ይፈልጋሉ?':'Temporarily pause this student’s examination?',ok:am?'ፈተናውን አቁም':'Pause attempt'},final_warning:{title:am?'የመጨረሻ ማስጠንቀቂያ ይስጡ?':'Issue final warning?',message:am?'ለተማሪው የመጨረሻ ማስጠንቀቂያ እንዲላክ ያረጋግጡ።':'Send the student a final warning about further security violations?',ok:am?'ማስጠንቀቂያ ስጥ':'Issue warning'},terminate:{title:am?'ፈተናውን ያቋርጡ?':'Terminate examination?',message:am?'ይህ የፈተና ሙከራ ይቋረጣል፤ ይህን እርምጃ መመለስ አይቻልም።':'This examination attempt will be terminated. This action cannot be undone.',ok:am?'አቋርጥ':'Terminate'}};const c=copy[action]||{title:am?'እርምጃን ያረጋግጡ':'Confirm action',message:am?'ይህን እርምጃ ይፈጽማሉ?':'Are you sure you want to continue?',ok:am?'አረጋግጥ':'Confirm'};showSecurityActionModal({title:c.title,message:c.message,confirmText:c.ok,cancelText:am?'ተወው':'Cancel',danger:action==='terminate',onConfirm:async()=>{await securityInvoke({action:'admin_action',attempt_id:id,admin_action:action});await loadMonitoring();await loadSecurityMonitoring();}})}
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-security-action]');if(b)runSecurityAction(b.dataset.securityAction,b.dataset.attempt)});
+  async function loadMonitoring(){
   $('activeAttemptRows').innerHTML='<tr><td colspan="6" class="empty">Loading active attempts…</td></tr>';
   const {data,error}=await monitorInvoke({action:'list_monitoring'});
   if(error||data?.error){const msg=data?.error||error?.message||t('unknownError');$('activeAttemptRows').innerHTML='<tr><td colspan="6" class="empty">'+esc(msg)+'</td></tr>';$('recentAttemptRows').innerHTML='<tr><td colspan="5" class="empty">'+esc(msg)+'</td></tr>';return;}
   const z=data.summary||{};$('monitorActive').textContent=String(z.active??0);$('monitorSubmitted').textContent=String(z.submitted??0);$('monitorReview').textContent=String(z.under_review??0);$('monitorGraded').textContent=String(z.graded??0);
-  const active=data.active||[],recent=data.recent||[];
+  const active=data.active||[],recent=data.recent||[];window.__mhssActiveAttempts=active;
   $('activeAttemptRows').innerHTML=active.length?active.map(a=>{const e=a.lms_exams||{};return '<tr><td><strong>'+esc(e.title||'Examination')+'</strong><div class="review-status">'+esc(e.grade_level||'—')+' · '+esc(e.course_name||'—')+'</div></td><td><span class="code">'+esc(a.student_erp_id||'—')+'</span></td><td>'+esc(a.attempt_number)+'</td><td>'+esc(dateLabel(a.started_at))+'</td><td>'+esc(elapsedLabel(a.started_at))+'</td><td><span class="badge on">IN PROGRESS</span></td></tr>';}).join(''):'<tr><td colspan="6" class="empty">'+esc(t('noActiveAttempts'))+'</td></tr>';
   $('recentAttemptRows').innerHTML=recent.length?recent.map(a=>{const e=a.lms_exams||{};return '<tr><td><strong>'+esc(e.title||'Examination')+'</strong><div class="review-status">'+esc(e.grade_level||'—')+' · '+esc(e.course_name||'—')+'</div></td><td><span class="code">'+esc(a.student_erp_id||'—')+'</span></td><td>'+esc(a.attempt_number)+'</td><td>'+esc(dateLabel(a.submitted_at))+'</td><td><span class="badge '+(a.status==='graded'?'on':'off')+'">'+esc(a.status.replaceAll('_',' ').toUpperCase())+'</span></td></tr>';}).join(''):'<tr><td colspan="5" class="empty">'+esc(t('noRecentAttempts'))+'</td></tr>';
-  $('monitorRefreshed').textContent=(language==='am'?'መጨረሻ የታደሰበት፦ ':'Last refreshed: ')+dateLabel(data.refreshed_at);
+  $('monitorRefreshed').textContent=(language==='am'?'መጨረሻ የታደሰበት፦ ':'Last refreshed: ')+dateLabel(data.refreshed_at);loadSecurityMonitoring();
  }
- $('refreshPins').addEventListener('click',loadPins);$('pinSearch').addEventListener('input',renderPins);$('refreshMonitor').addEventListener('click',loadMonitoring);
- setInterval(()=>{if(!$('monitorPage').classList.contains('hidden'))loadMonitoring();},15000);
+ $('refreshPins').addEventListener('click',loadPins);$('pinSearch').addEventListener('input',renderPins);$('refreshMonitor').addEventListener('click',loadMonitoring);$('refreshSecurityAudit').addEventListener('click',loadSecurityMonitoring);
+ setInterval(()=>{if(!$('monitorPage').classList.contains('hidden'))loadMonitoring();},15000);setInterval(()=>{if(profile&&!document.hidden)loadSecurityMonitoring();},15000);
 
  async function loadResultAttempts(){
   $('resultRows').innerHTML='<tr><td colspan="8" class="empty">Loading submissions…</td></tr>';
